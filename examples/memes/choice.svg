@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="560" viewBox="0 0 880 560">
+  <!-- Original artwork for cc-paperum (MIT). Two panels: one option rejected, one chosen. -->
+  <rect width="880" height="560" fill="#2b2b33"/>
+  <rect x="8" y="8" width="426" height="544" fill="#f6d5d1"/>
+  <rect x="446" y="8" width="426" height="544" fill="#d6efd9"/>
+  <rect x="24" y="24" width="394" height="190" fill="#ffffff"/>
+  <rect x="462" y="24" width="394" height="190" fill="#ffffff"/>
+  <circle cx="221" cy="390" r="125" fill="#d9423a"/>
+  <path d="M160 329 L282 451 M282 329 L160 451" stroke="#fff" stroke-width="34" stroke-linecap="round"/>
+  <circle cx="659" cy="390" r="125" fill="#2e9e4f"/>
+  <path d="M595 392 L644 440 L729 342" stroke="#fff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

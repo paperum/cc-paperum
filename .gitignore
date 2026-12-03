@@ -1,0 +1,10 @@
+node_modules/
+.DS_Store
+.show
+.env
+*.log
+evals/results.json
+evals/blind/
+
+# Runtime files written by the mod
+.claude/

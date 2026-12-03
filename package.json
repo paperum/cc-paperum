@@ -1,0 +1,14 @@
+{
+  "name": "cc-paperum",
+  "version": "0.1.0",
+  "description": "A Claude Code mod that draws small moving explainer panels beside the chat",
+  "type": "module",
+  "scripts": {
+    "eval": "node evals/run.js",
+    "blind": "node evals/blind.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

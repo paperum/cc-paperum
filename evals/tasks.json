@@ -1,0 +1,22 @@
+[
+  { "id": "overview", "scene": "overview", "source": "docs: common workflows", "prompt": "give me an overview of this codebase", "point": "It reads a few key files, not all, and draws the map." },
+  { "id": "find", "scene": "find", "source": "docs: common workflows", "prompt": "find the files that handle user authentication", "point": "Search cuts 412 files down to the 3 that matter." },
+  { "id": "bug", "scene": "bug", "source": "docs: common workflows", "prompt": "I'm seeing an error when I run npm test. fix it", "point": "The test shows the symptom. The cause is 3 calls away." },
+  { "id": "refactor", "scene": "refactor", "source": "docs: common workflows", "prompt": "refactor utils.js to modern JS, keep the same behavior", "point": "The shape changes. The tests stay green the whole time." },
+  { "id": "cover", "scene": "cover", "source": "docs: common workflows", "prompt": "find functions not covered by tests and add tests", "point": "It finds the untested functions and fills the holes." },
+  { "id": "pr", "scene": "pr", "source": "docs: common workflows", "prompt": "create a pr", "point": "The PR text is written from the real commits." },
+  { "id": "commit", "scene": "commit", "source": "docs: best practices", "prompt": "commit my changes with a descriptive message", "point": "Many small changes become one message that says why." },
+  { "id": "conflict", "scene": "conflict", "source": "docs: best practices", "prompt": "rebase on main and resolve the merge conflicts", "point": "Both sides changed one line. It keeps both intents." },
+  { "id": "lint", "scene": "lint", "source": "docs: best practices", "prompt": "run the linter and fix all the errors", "point": "Run, fix, run again. Stop only at zero." },
+  { "id": "tdd", "scene": "tdd", "source": "docs: best practices", "prompt": "write the tests first, then code until they pass", "point": "Tests come first and fail. Code grows until all pass." },
+  { "id": "plan", "scene": "plan", "source": "docs: plan mode", "prompt": "plan the migration of our auth system to OAuth2", "point": "It reads and plans. Nothing changes before your yes." },
+  { "id": "review", "scene": "review", "source": "docs: /review", "prompt": "/review", "point": "Every line is read. Only real risks are flagged." },
+  { "id": "subagents", "scene": "subagents", "source": "docs: subagents", "prompt": "use subagents to investigate how token refresh works", "point": "Helpers read a lot. Only short summaries come back." },
+  { "id": "init", "scene": "init", "source": "docs: /init", "prompt": "/init", "point": "Learn the repo once. Every later session starts with it." },
+  { "id": "history", "scene": "history", "source": "docs: best practices", "prompt": "look through git history: why is this API built this way?", "point": "The reason is in an old commit message." },
+  { "id": "screenshot", "scene": "screenshot", "source": "docs: best practices", "prompt": "[image] implement this design, then compare a screenshot", "point": "Build, take a screenshot, compare, repeat." },
+  { "id": "compact", "scene": "compact", "source": "docs: /compact", "prompt": "/compact", "point": "Old turns shrink to a summary. Key facts stay." },
+  { "id": "upgrade", "scene": "upgrade", "source": "docs: common workflows", "prompt": "upgrade lodash to v5 and fix what breaks", "point": "One version bump breaks callers in a wave. Fixes follow." },
+  { "id": "issue", "scene": "issue", "source": "docs: best practices", "prompt": "fix GitHub issue #123", "point": "First reproduce the bug. Then the fix can be proven." },
+  { "id": "perf", "scene": "perf", "source": "docs: common workflows", "prompt": "this endpoint is slow. make it faster", "point": "Measure first. One function held 80% of the time." }
+]

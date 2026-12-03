@@ -1,0 +1,6 @@
+{
+ "name": "cc-paperum",
+ "version": "0.1.0",
+ "description": "A pane that plays a small moving diagram explaining one point of a Claude Code task",
+ "types": "./types/index.d.ts"
+}
