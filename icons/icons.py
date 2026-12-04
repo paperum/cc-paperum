@@ -49,7 +49,6 @@ if __name__ == '__main__':
     json.dump(data, open(os.path.join(here, 'icons.json'), 'w'))
     js = ('// Color icons for the pane, 12 cells x 6 rows (12 x 12 pixels as half-blocks). Written by icons/icons.py.\n'
           '// Each row is hex, 4 digits a cell: the 256-color index of the top pixel, then of the bottom pixel; 00 = empty.\n'
-          f'export const ICONS = {json.dumps(data["flat"], separators=(",", ":"))};\n'
-          f'export const EMOJI_ICONS = {json.dumps(data["emoji"], separators=(",", ":"))};\n')
-    for d in ('src', 'mod/hooks'): open(os.path.join(here, '..', d, 'icons.js'), 'w').write(js)
+          f'export const ICONS = {json.dumps(data["flat"], separators=(",", ":"))};\n')
+    open(os.path.join(here, '..', 'mod/hooks', 'icons.js'), 'w').write(js)
     print(len(js), 'bytes')

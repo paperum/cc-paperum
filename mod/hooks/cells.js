@@ -1,6 +1,6 @@
 // Canvas cells as Text rows. Shared by the hooks module and the ZOOM Client module (zoomclient.tsx).
 
-export const DEF = 0x01000000; // the terminal's default color
+const DEF = 0x01000000; // the terminal's default color
 const RGB = {
   red: 0xe05555, green: 0x3fb950, yellow: 0xd29922, cyan: 0x39a0c0,
   magenta: 0xb070d0, blue: 0x5080e0, dim: 0x808080, black: 0x101010, white: 0xe8e8e8,

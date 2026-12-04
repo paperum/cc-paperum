@@ -4,16 +4,14 @@
 // to meme_pics.js (see examples/memes/choice.svg) and one entry to PICKS.
 import { MEME_PICS } from './meme_pics.js';
 
-const ON = 'bold x231 on-x16'; // words on a photo: white on black
 const PAPER = 'bold x16 on-x255'; // words in the meme's own white box: black on white
 
 // A box is [slot, x0, y0, x1, y1, style] in fractions of the picture. One slot may have several boxes
 // (the same text in each). Words are the meme's own text: [x, y, text, style].
-export const PICKS = {
+const PICKS = {
   choice: { name: 'Choice (example)', means: 'one option was rejected and another chosen', slots: ['the rejected option', 'the chosen option'],
     boxes: [[0, 0.03, 0.04, 0.47, 0.36, PAPER], [1, 0.53, 0.04, 0.97, 0.36, PAPER]] },
 };
-void ON;
 
 // A box in cells of its picture: left, top, width, rows.
 function cells(key, b) {
@@ -97,7 +95,7 @@ function numbersIn(text) {
 
 const str = (v, max) => (typeof v === 'string' ? v.split('\n').join(' ').trim().slice(0, max) : '');
 
-// Checks a reply against the boxes and the source. Returns a one-panel story for memeStoryScene,
+// Checks a reply against the boxes and the source. Returns a one-panel story for memeStoryStill,
 // or throws with the reason (the caller shows nothing then).
 export function fitPick(text, source, only) {
   const raw = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1));

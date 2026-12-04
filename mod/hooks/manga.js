@@ -23,7 +23,7 @@ function wrap(text, w) {
 // Rows of panels: a weight-3 panel fills a row alone; the others share a row (up to 3), width by
 // weight. Each row is as tall as its longest text needs. When the rows do not fit, the oldest
 // rows leave the page; their panels get no box. Spare lines go to the last row.
-export function mangaLayout(panels, W, H) {
+function mangaLayout(panels, W, H) {
   const rows = [];
   for (const [i, p] of panels.entries()) {
     const last = rows.at(-1);

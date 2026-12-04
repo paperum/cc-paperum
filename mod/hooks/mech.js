@@ -70,14 +70,14 @@ function params(kind, raw, notes) {
 export const mechSystem = 'You are a fast JSON writer. You never reason, plan or think before the answer. Your reply is the JSON object and nothing else, started at once.';
 
 // The parts for a decision: what was chosen, against what, and what tipped it.
-export const DECIDE_KINDS = [
+const DECIDE_KINDS = [
   ' switch {"pick": 0|1, "ways": ["<max 9>", "<max 9>"]}   a choice between two ways: the picked way runs on, the other ends closed. No pick = not decided yet',
   ' sieve  {"strict": 0-1, "caught": number, "passed": number} a check and how strict it is: a finer mesh catches more. Only numbers the source gives',
   ' scale  {"left": "<max 12>", "right": "<max 12>", "wins": "left"|"right"} two sides weighed; the side that won goes down. No wins = not weighed yet',
   ' clutch {"on": 0-2, "names": ["<max 5>"]}               one drive, up to 3 wheels; only the engaged wheel turns: one at a time',
 ];
 
-export const mechFormat = [
+const mechFormat = [
   'Answer with JSON only, in this shape:',
   '{"show": "motion"|"still", "title": "<max 50 chars>", "point": "<the one point to remember, max 60 chars>",',
   ' "facts": ["<one thing the viewer must see: a property of the problem or of the fix, max 60 chars>"],',
@@ -107,8 +107,8 @@ export const mechFormat = [
 // history = the earlier asks and answers of the session, oldest first. whole = draw the task map:
 // the thing the current task works on, with the part it changes marked. A session that moves to a
 // different thing gets a new map ("new"), so a game task is not drawn as the mod built before it.
-// part = the ◉ part of the task map ({label, files}): 4 ZOOM shows its inside (approved 2026-12-02).
-export const ZOOM_GOAL = (label) => `Show the inside of the part '${label}' as this task changes it: what goes in, what it does, what comes out.`;
+// part = the ◉ part of the task map ({label, files}): ZOOM shows its inside.
+const ZOOM_GOAL = (label) => `Show the inside of the part '${label}' as this task changes it: what goes in, what it does, what comes out.`;
 export function mechPrompt({ task, steps = [], answer = '', history = [], whole = false, part }) {
   const goal = whole
     ? 'Design a small machine of the thing being built in the current task, the code or product, as it stands now: its main parts and how they act together when it runs. The title names that thing. If the current task goes on with the thing of the earlier asks, also when it only tracks, checks or reports that work, build it from all of them, oldest first; if it starts building a different thing, build it from the current task only. Each part is a piece of that thing that runs or holds data when it is used, not a word of the current ask. How the session tracked, checked or reported its work is not a part.'
@@ -145,7 +145,7 @@ export function mechPrompt({ task, steps = [], answer = '', history = [], whole 
 // The task map alone: only what the map draws (parts, files, worded pipes, here, new). The full machine
 // format (facts, kinds, beats) made the map call take about 20 s for fields the map never drew.
 const MAP_GOAL = 'Design a small machine of the thing being built in the current task, the code or product, as it stands now: its main parts and how they act together when it runs. The title names that thing. If the current task goes on with the thing of the earlier asks, also when it only tracks, checks or reports that work, build it from all of them, oldest first; if it starts building a different thing, build it from the current task only. Each part is a piece of that thing that runs or holds data when it is used, not a word of the current ask. How the session tracked, checked or reported its work is not a part.';
-// The HOW panel draws each part as an emoji in a box and each pipe as an arrow with an emoji (approved 2026-12-02).
+// Each part and pipe gets an emoji.
 const MAP_ICONS = 'Give each part and each pipe one emoji that shows what it is or what flows.';
 export function mapPrompt({ task, steps = [], answer = '', history = [] }) {
   return [

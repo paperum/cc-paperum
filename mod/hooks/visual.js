@@ -6,10 +6,7 @@
 //   arrow    a thick arrow that grows: this leads to that
 //   flow     chips joined by arrows, coming in one by one: a chain of steps
 //   bars     labelled bars that fill: how much, compared
-//   counter  a big number that counts up
 //   icon     a small 3x3 picture of a thing: doc, table, person, model, board, game
-//   burst    speed lines from both sides: the twist of the story
-//   vs       a belief struck out, the fact beside it
 import { cl, ez, typed } from './canvas.js';
 
 const FONT = {
@@ -96,11 +93,6 @@ export function bars(cv, x, y, w, rows, p = 1, labelW = 8) {
   });
 }
 
-/** A big number that counts up to n. */
-export function counter(cv, x, y, n, p = 1, c = 'bold', fmt = (v) => v.toLocaleString('en-US')) {
-  return big(cv, x, y, fmt(Math.round(n * ez(cl(p)))), c);
-}
-
 const ICONS = {
   doc: ['┏━┓', '┃≡┃', '┗━┛'],
   table: ['┏┳┓', '┣╋┫', '┗┻┛'],
@@ -112,18 +104,6 @@ const ICONS = {
 /** A small 3 x 3 picture of a thing. A mark (one character) can replace its middle. */
 export function icon(cv, x, y, kind, c = 'bold', mark) {
   ICONS[kind].forEach((row, r) => cv.put(x, y + r, r === 1 && mark ? row[0] + mark + row[2] : row, c));
-}
-
-/** Speed lines rushing in from both sides toward a middle gap of width gap. */
-export function burst(cv, x, y, w, gap, p = 1, rows = 3) {
-  const s = ez(cl(p));
-  const side = Math.floor((w - gap) / 2);
-  for (let r = 0; r < rows; r++) {
-    const len = Math.round(s * (side - Math.abs(r - (rows - 1) / 2) * 2));
-    if (len <= 0) continue;
-    cv.put(x + side - len, y + r, '━'.repeat(len), 'bold red');
-    cv.put(x + side + gap, y + r, '━'.repeat(len), 'bold red');
-  }
 }
 
 /** A short text that types out. */

@@ -23,8 +23,6 @@ export const SAMPLE_STORY = {
   ],
 };
 
-export const storyFrames = (s) => s.panels.length * 80; // 4 s a panel at 50 ms a frame
-
 // A picture's row packs 13 characters a cell: block, then text and back color as 6 hex digits each.
 const cellAt = (row, c) => [row[13 * c], `#${row.slice(13 * c + 1, 13 * c + 7)} on-#${row.slice(13 * c + 7, 13 * c + 13)}`];
 
@@ -39,32 +37,19 @@ function wrap(lines, w) {
   return out;
 }
 
-export function memeStoryScene(cv, t, s) {
-  const n = s.panels.length;
-  const at = Math.min(n - 1, Math.floor(t * n));
-  const local = t * n - at; // 0..1 inside this panel
-  cv.put(0, 0, s.title, 'bold');
-  if (n > 1) {
-    cv.put(s.title.length + 3, 0, `step ${at + 1} of ${n}`, 'dim');
-    cv.put(STORY_W - 2 * n - 1, 0, s.panels.map((_, i) => (i === at ? '●' : '○')).join(' '), 'bold yellow');
-  }
-  drawPanel(cv, 1, s.panels[at], local, at === n - 1 ? s.point : '');
-}
-
 // The width the story is drawn at and the scale of its pictures: STORY_W and 1, unless memeStoryStill is
 // asked to fit a smaller pane.
 let SW = STORY_W, SCALE = 1;
 
-// The whole story as one still picture (2026-12-02): every step at once, one under the other, each drawn
+// The whole story as one still picture: every step at once, one under the other, each drawn
 // whole with its labels and caption. Nothing comes in or goes away.
-// w, h: the room it must fit whole (user 2026-12-03: "the meme should always be seen full"). The pictures
+// w, h: the room it must fit whole, so the meme is always seen in full. The pictures
 // are made smaller, in steps of 5%, until the story fits w x h (at least 30% of their size).
 export function memeStoryStill(s, w = STORY_W, h = Infinity) {
   SW = Math.min(STORY_W, w);
   const n = s.panels.length;
   const tallAt = () => 2 + s.panels.reduce((a, p) => a + (n > 1 ? 1 : 0) + panelHeight(p, s.point) + 1, 0);
-  // The step's text goes to the right of its picture (user 2026-12-03: "showing the steps to the right of
-  // the images"): the pictures are first made narrow enough to leave SIDE columns, then smaller till it fits h.
+  // The step's text goes to the right of its picture: the pictures are first made narrow enough to leave SIDE columns, then smaller till it fits h.
   const widest = Math.max(...s.panels.map((p) => MEME_PICS[p.pic].w));
   let tall = 0;
   for (SCALE = Math.min(1, Math.floor(20 * (SW - SIDE - 2) / widest) / 20); ; SCALE = +(SCALE - 0.05).toFixed(2)) {

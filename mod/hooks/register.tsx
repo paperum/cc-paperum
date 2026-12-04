@@ -11,35 +11,29 @@ import type { Manga } from './manga.js'
 import { ACCENTS, accent, busiestPart, doingScene, pageHeight, PAGE_H, PAGE_W, pageScene, partOf, plainStep, sameThing, setAccent, waitScene, ZOOM_TOP, zoomRows } from './page.js'
 import { fitProductFlow, productFlowPrompt, productFrames, productScene } from './product.js'
 import type { Product } from './product.js'
-import type { PlanItem } from './page.js'
 import { tasks } from './tasks.js'
 import { MEME_H, MEME_W, MEMES } from './memes.js'
 import { memeStoryStill, SAMPLE_STORY, STORY_H, STORY_W, type MemeStory } from './memestory.js'
 import { fitPick, memePickPrompt } from './memepick.js'
-import { memeFrames, memeScene } from './meme.js'
-import { ASK_WORDS, askPrompt, fitFlowLines, FLOW_BATCH, flowReader, FLOWS_H, flowsCanvas, flowsPrompt, nowCanvas } from './flows.js'
-import type { Meme } from './meme.js'
+import { ASK_WORDS, askPrompt, fitFlowLines, FLOW_BATCH, flowReader, flowsCanvas, flowsPrompt, nowCanvas } from './flows.js'
 import type { Cost } from '../types'
 
 const PANE = 'cc-paperum'
-const KEY = 'view'
-const W = PAGE_W
-// The docked pane asks to be as wide as the engine allows (45% of the terminal; user 2026-12-03 "increase pane
-// width"). A width the person dragged the dock to still wins.
+// The docked pane asks to be as wide as the engine allows. A width the person dragged the dock to still wins.
 const PANE_COLS = 400
-// One page: the whole map (still), the task machine (the only part that moves), the live step (still).
-const H = PAGE_H
 const TICK_MS = 50
 const HOLD = 50 // frames the end state stays
 const EVERY_MS = 12000 // while a task runs, a new picture at most this often
 const FILE_TOOLS = ['Edit', 'MultiEdit', 'Write', 'NotebookEdit'] // tools that change a file
 // The picture made for the current task, and how long the model took to write it.
-// scene: an emoji meme scene (demos only). pick: the real meme picture of the task, made by its own
-// call and shown after the mechanism as one still picture (all its panels at once).
-type Pic = { story: Mech; secs: string; scene?: Meme; pick?: MemeStory }
+// pick: the task's meme picture, made by its own call and drawn still under the page.
+type Pic = { story: Mech; secs: string; pick?: MemeStory }
 const PICK_FRAMES = 40 // the picture, then its labels and caption come in over 2 s, then it holds
 // All frames of the task picture: the mechanism, then its meme when there is one.
-const picFrames = (p: Pic): number => mechFrames(p.story) + (p.pick ? PICK_FRAMES : p.scene ? memeFrames(p.scene) : 0)
+const picFrames = (p: Pic): number => mechFrames(p.story) + (p.pick ? PICK_FRAMES : 0)
+const SAMPLE_FRAMES = 90
+// The last frame of what plays now: the task picture, else a sample.
+const endFrame = (): number => (live && !samples ? picFrames(live) : SAMPLE_FRAMES)
 let lastPick: MemeStory | undefined // the last real meme of this session, for /motion story
 let taskPic: Pic | undefined
 // Level 2: the map of the thing the current task builds, still, under the session row.
@@ -51,25 +45,21 @@ let newFor = ''
 let live: Pic | undefined // the task picture on screen now
 // The session as a comic: one panel per step, told by an unseen narrator. Made when a turn ends.
 let comic: Manga | undefined
-// Subject level: one full task explained in motion. /motion <id> shows one; the next task picture replaces it.
-type Subject = { title: string; scene: (cv: Canvas, t: number) => void; frames?: number; titleAt?: (t: number) => string }
-// The built-in demos were project-specific and are not shipped. Add your own here.
-const SUBJECTS: Record<string, Subject> = {}
-let fixed: Subject | undefined
-// Files the mod writes go to the user's ~/.claude folder, which always exists.
-const HOME_DIR = `${typeof process !== 'undefined' && process.env?.HOME ? process.env.HOME : '.'}/.claude`
-const SHOW_FILE = `${HOME_DIR}/cc-paperum-show.txt`
+// Files the mod writes go to the user's ~/.claude folder, which always exists. HOME is read at session.start.
+let homeDir = '.'
+const file = (name: string): string => `${homeDir}/.claude/cc-paperum-${name}`
+const SHOW_FILE = 'show.txt' // a one-time ask, read when the mod loads (see session.start)
 // Open tabs claim different accent colors: a tab takes the first color no live tab holds, and renews its
 // claim every minute. A claim that is not renewed for 15 minutes is free again. With more tabs than colors,
 // the extra tabs pick by hash.
-const ACCENT_FILE = `${HOME_DIR}/cc-paperum-accents.json`
+const ACCENT_FILE = 'accents.json'
 let accentAt = 0
 async function claimAccent($: Pick<CoreEngineInterface, 'fs'>, id: string, force = false): Promise<void> {
   const now = Date.now()
   if (!force && now - accentAt < 60_000) return
   accentAt = now
   let book: Record<string, { n: number; at: number }> = {}
-  try { book = JSON.parse(await $.fs.read(ACCENT_FILE) as string) } catch { /* first claim */ }
+  try { book = JSON.parse(await $.fs.read(file(ACCENT_FILE)) as string) } catch { /* first claim */ }
   for (const k of Object.keys(book)) if (!(now - (book[k]?.at ?? 0) < 15 * 60_000)) delete book[k]
   const used = new Set(Object.entries(book).filter(([k]) => k !== id).map(([, v]) => v.n))
   const mine = book[id]?.n
@@ -77,15 +67,14 @@ async function claimAccent($: Pick<CoreEngineInterface, 'fs'>, id: string, force
   book[id] = { n: n ?? 0, at: now }
   if (n === undefined) setAccent(id)
   else setAccent(n)
-  void $.fs.write(ACCENT_FILE, JSON.stringify(book)).catch(() => undefined)
+  void $.fs.write(file(ACCENT_FILE), JSON.stringify(book)).catch(() => undefined)
 }
-const FIXED_FRAMES = 10 * 40 // 10 slots (8 panels, 2 page holds), 2 s each at 50 ms a frame
 let memes = false // /motion memes: the meme template pictures, 3 s each, big (the pane asks for more rows)
 let story = false // /motion story: a task told with real meme pictures, one per step (loops)
 let flows: Canvas | undefined // /motion flows: the flow language and its 15 families, until another /motion
-// Where the pane was last drawn (the person saw no pane while the engine said it was placed, 2026-12-02).
+// Where the pane was last drawn, for the /motion reply.
 let seen = { surface: '', placement: '', cols: 0, rows: 0, n: 0 }
-let bodyCols = W // the pane's width now, from its last render
+let bodyCols = PAGE_W // the pane's width now, from its last render
 const MEME_FRAMES = 60
 let hold = false // a demo picture from the .show file stays until the next prompt
 let wordsOnly = '' // set when the model chose no picture for the current task: words explain it better
@@ -102,21 +91,19 @@ let task = ''
 let steps: string[] = []
 let doing: string[] = [] // the same steps in plain words, for the panel while no picture is ready
 let agentNow = '' // 'thinking…' before the first step of a prompt, 'done' when the turn ended, '' working
-// Claude Code's own to-do list (TodoWrite, or TaskCreate/TaskUpdate), for the HOW row.
-let plan: PlanItem[] = []
+// Claude Code's to-do list tools: not steps of the work, so they draw nothing.
 const PLAN_TOOLS = ['TodoWrite', 'TaskCreate', 'TaskUpdate', 'TaskList', 'TaskGet']
 let lastAsk = 0
 // 1 WHAT: the product as its user sees it. Drawn again only when the product changes. prodNo = its frame.
 let product: { p: Product; secs: string } | undefined
 let prodNo = 0
 // 2 ZOOM: the task picture (live) plays once WHAT has stopped, rests ZOOM_REST frames, then plays again.
-// zoomNo = its frame. (It was panel 4 under HOW; HOW is gone, 2026-12-02.)
+// zoomNo = its frame.
 let zoomNo = 0
 // ZOOM is a Client (zoomclient.tsx) with its own frame clock: a frame of its picture does not run ui.render, so
-// the rest of the pane is not drawn again (NJJ-89: the pane showed 8 changes a second of the 20 asked for).
-// The hooks module decides when it plays; the Client posts { done } when the play and its rest are over.
-// zoomNo is then only the frame it shows while not playing: 0, or the end frame.
-const ZOOM_CLIENT = true
+// the rest of the pane is not drawn again (NJJ-89). The hooks module decides when it plays; the Client posts
+// { done } when the play and its rest are over. zoomNo is then the frame it shows while not playing.
+// A picture of 2 rows or less has no Client: it is drawn in the text, frame by frame.
 let zoomPlay = false
 let zoomEpoch = 0
 let zoomBand: { y: number; h: number; story: Mech } | undefined // set by grid(): where the Client sits
@@ -128,21 +115,21 @@ let prodBusy = false
 let prodAgain = false
 let showComic = false // /motion comic: the session comic in place of the page, until the next prompt
 
-// What the mod's own model calls cost this session. Haiku 5.5 list price, $ per 1M tokens, prompts
-// under 100K (claude-api skill, cached 2026-11-03). Cache read 0.1x and cache write 1.25x of input.
-// On a claude.ai login nothing is billed: this is the list price, not a bill.
-const PRICE = { in: 0.10, out: 0.50, read: 0.01, write: 0.125 }
-// Opus 5.5: $4 in, $20 out, cache read $0.20, 5-minute cache write 1.25x (claude-api skill, 2026-12-02).
-const OPUS_PRICE = { in: 4, out: 20, read: 0.20, write: 5 }
-// Sonnet 5.5: $2 in, $10 out, cache read $0.10, write 1.25x (claude-api skill models.md, 2026-12-03).
-const SONNET_PRICE = { in: 2, out: 10, read: 0.10, write: 2.5 }
+// What the mod's own model calls cost this session, at list price in $ per 1M tokens (prompts under 100K).
+// Cache read is 0.1x and cache write 1.25x of the input price. On a claude.ai login nothing is billed.
+const PRICES = {
+  haiku: { name: 'Haiku 5.5', in: 0.10, out: 0.50, read: 0.01, write: 0.125 },
+  sonnet: { name: 'Sonnet 5.5', in: 2, out: 10, read: 0.10, write: 2.5 },
+  opus: { name: 'Opus 5.5', in: 4, out: 20, read: 0.20, write: 5 },
+}
+const usd = (n: number): string => `$${n.toFixed(Math.round(n * 1000) % 10 ? 3 : 2)}`
 let cost: Cost = { calls: 0, tokIn: 0, tokOut: 0, usd: 0, by: {} }
 type Ask = Parameters<CoreEngineInterface['model']['complete']>[0]
 async function complete($: Pick<CoreEngineInterface, 'model'>, kind: string, req: Ask) {
   const r = await $.model.complete(req)
   if (r.isAnswered) {
     const u = r.usage
-    const p = req.model === 'opus' ? OPUS_PRICE : req.model === 'sonnet' ? SONNET_PRICE : PRICE
+    const p = PRICES[req.model === 'opus' || req.model === 'sonnet' ? req.model : 'haiku']
     const usd = (u.input_tokens * p.in + u.output_tokens * p.out + u.cache_read_input_tokens * p.read + u.cache_creation_input_tokens * p.write) / 1e6
     const k = (cost.by[kind] ??= { calls: 0, usd: 0 })
     k.calls++
@@ -154,19 +141,26 @@ async function complete($: Pick<CoreEngineInterface, 'model'>, kind: string, req
   }
   return r
 }
+// A call that gave no usable answer: counted in the cost document, not shown in the chat.
+function countFail(kind: string): void {
+  (cost.by[kind] ??= { calls: 0, usd: 0 }).calls++
+}
 const money = (usd: number): string => '$' + (usd < 0.01 ? usd.toFixed(4) : usd.toFixed(2))
 const tok = (n: number): string => (n >= 1000 ? (n / 1000).toFixed(1) + 'k' : String(n))
 
 // The cost goes to a document, not to the pane. It is rewritten after each save.
-const COST_DOC = `${HOME_DIR}/cc-paperum-cost.md`
+const COST_DOC = 'cost.md'
 // The last model answer that was not valid JSON, with its length, to see why.
-const BAD_DOC = `${HOME_DIR}/cc-paperum-bad-answer.txt`
+function badAnswer($: Pick<CoreEngineInterface, 'fs'>, what: string, err: unknown, r: { text: string; usage: { output_tokens: number } }): void {
+  const head = `${new Date().toISOString()} ${what} ${(err as Error).message} out_tokens=${r.usage.output_tokens} chars=${r.text.length}`
+  void $.fs.write(file('bad-answer.txt'), `${head}\n${r.text}\n`).catch(() => undefined)
+}
 const started = new Date().toISOString().slice(0, 16).replace('T', ' ')
 function costDoc(): string {
   return [
     '# What cc-paperum costs',
     '',
-    'Written by the mod itself. It counts the tokens of every small-model call the pane makes and prices them at list price.',
+    'Written by the mod itself. It counts the tokens of every model call the pane makes and prices them at list price.',
     '',
     `- Session started: ${started} (UTC). Updated: ${new Date().toISOString().slice(0, 16).replace('T', ' ')} (UTC).`,
     `- Calls: ${cost.calls}. Tokens in: ${tok(cost.tokIn)}. Tokens out: ${tok(cost.tokOut)}.`,
@@ -178,9 +172,8 @@ function costDoc(): string {
     '',
     '## How it is priced',
     '',
-    '- Model: Haiku, except `product` (WHAT) and `scene` (meme fill), which use Opus 5.5 at $4 in, $20 out per 1M tokens.',
-    '- Haiku 5.5 list price per 1M tokens: $0.10 in, $0.50 out (claude-api reference, cached 2026-11-03).',
-    '- Cache read $0.01 and cache write $0.125: worked out as 0.1x and 1.25x of the input price.',
+    '- Models: Opus for `product`; Sonnet for `scene`, `flows` and `ask`; Haiku for the rest.',
+    ...Object.values(PRICES).map(p => `- ${p.name} per 1M tokens: ${usd(p.in)} in, ${usd(p.out)} out, cache read ${usd(p.read)}, cache write ${usd(p.write)}.`),
     '- On a claude.ai login nothing is billed. This is the list price, not a bill.',
     '- The count covers this session. A new session starts again from 0.',
     '',
@@ -193,100 +186,94 @@ const KINDS: Record<string, string> = {
   scene: 'real meme picture of the main change, shown after the picture',
   comic: 'session comic when a turn ends',
   product: 'WHAT picture: the product as its user sees it',
-  flows: 'NOW block of /motion flows: families of work, one batch of steps every 30 s',
+  flows: 'NOW block: families of work, one batch of steps every 30 s',
+  ask: 'NOW block: the person\'s asks in short',
 }
+
+// This task's steps that changed a file.
+const changedSteps = (list = steps): string[] => list.filter(s => FILE_TOOLS.includes(s.split(' ')[0] ?? ''))
+
+// The pane, opened or brought back; rows asks for a taller pane (the meme views).
+const openPane = ($: Pick<CoreEngineInterface, 'ui'>, rows?: number) => $.ui.open({ id: PANE, title: 'cc-paperum', columns: PANE_COLS, ...(rows ? { rows } : {}) })
 
 // The map part being built now: the map's ◉ part, else the part of the last step.
 function herePart(): { label: string; files?: string[] } | undefined {
   const m = bigPic?.story
-  const id = busiestPart(m, steps.filter(s => FILE_TOOLS.includes(s.split(' ')[0] ?? ''))) ?? m?.here ?? partOf(m, steps.at(-1) ?? '')
+  const id = busiestPart(m, changedSteps()) ?? m?.here ?? partOf(m, steps.at(-1) ?? '')
   return (m?.parts as { id: string; label: string; files?: string[] }[] | undefined)?.find(p => p.id === id)
 }
 function nowPart(): string {
   return herePart()?.label ?? ''
 }
 
-// Story and memes are drawn as colored text too: a Raster did not show in the person's
-// Apple Terminal dock while text did (2026-12-02).
+// The pane's cells. Every view is colored text: a Raster did not show in Apple Terminal's dock.
 function grid(): Canvas {
   zoomBand = undefined
   if (flows) return flows
   if (story) return storyCanvas()
   if (memes) return memeCanvas()
-  // The meme no longer takes over the pane after the picture: it waits for /motion story (2026-12-02).
   const one = samples ? (tasks[sample] ?? tasks[0]!) : undefined
-  // A sample, a subject, a demo picture or the comic: one big picture with its title, not the page.
-  if (one || fixed || (live && hold) || (showComic && comic)) {
-    const cv = new Canvas(W, MECH_H + 2)
-    const t = one ? Math.min(1, frameNo / 90) : fixed ? Math.min(1, frameNo / (fixed.frames ?? FIXED_FRAMES)) : live ? Math.min(1, frameNo / mechFrames(live.story)) : 1
-    const title = one ? one.prompt : fixed ? (fixed.titleAt?.(t) ?? fixed.title) : live ? live.story.title : 'the session so far'
-    cv.put(0, 0, title.slice(0, W), 'bold')
+  // A sample, a demo picture or the comic: one big picture with its title, not the page.
+  if (one || (live && hold) || (showComic && comic)) {
+    const cv = new Canvas(PAGE_W, MECH_H + 2)
+    const t = one ? Math.min(1, frameNo / SAMPLE_FRAMES) : live ? Math.min(1, frameNo / mechFrames(live.story)) : 1
+    const title = one ? one.prompt : live ? live.story.title : 'the session so far'
+    cv.put(0, 0, title.slice(0, PAGE_W), 'bold')
     const sub = new Canvas(MECH_W, MECH_H)
     if (one) scenes[one.scene]?.(sub, t, one.params || {})
-    else if (fixed) fixed.scene(sub, t)
     else if (live) mechScene(sub, t, live.story)
     else mangaScene(sub, 1, comic!)
     for (let y = 0; y < MECH_H; y++) for (let x = 0; x < MECH_W; x++) cv.g[y + 2]![x + 1] = sub.g[y]![x]!
     return cv
   }
-  // ZOOM is as tall as its picture: the page fits the screen (2026-12-02).
+  // ZOOM is as tall as its picture, so the page fits the screen.
   const zs = live?.story
   if (zs && zoomFor !== zs) { zoomFor = zs; zoomH = zoomRows((c, t) => mechScene(c, t, zs)) }
-  const cv = new Canvas(W, zs ? pageHeight(zoomH) : H)
+  const cv = new Canvas(PAGE_W, zs ? pageHeight(zoomH) : PAGE_H)
+  const client = !!zs && zoomH > 2
   pageScene(cv, {
     whole: bigPic?.story,
-    mapBusy: busy.big,
-    plan,
-    doing,
-    state: agentNow,
     tasks: things,
-    changed: steps.filter(s => FILE_TOOLS.includes(s.split(' ')[0] ?? '')),
+    changed: changedSteps(),
     title: product?.p.title || bigPic?.story.title || task.split('\n').join(' ') || undefined,
     note: prodBusy ? (product ? 'updating…' : '') : product ? `made in ${product.secs} s` : '',
     step: steps.at(-1) ?? '',
-    stepText: doing.at(-1),
     zoom: !!task,
     // 2 ZOOM: the task picture, else Claude Code's steps while it is on the way.
     zoomTitle: live?.story.title,
     zoomCaption: !!live,
     memeReady: !!live?.pick,
     drawZoom: live
-      ? ZOOM_CLIENT && zoomH > 2 ? () => undefined : c => mechScene(c, Math.min(1, zoomNo / mechFrames(live!.story)), live!.story)
+      ? client ? () => undefined : c => mechScene(c, Math.min(1, zoomNo / mechFrames(live!.story)), live!.story)
       : c => doingScene(c, doing, busy.task, agentNow || (wordsOnly ? 'working · ' + wordsOnly : busy.task || doing.length ? '' : 'waiting'), 0),
     // 1 WHAT: the product picture, else the ☺ that waits for it.
     drawWhat: product ? c => productScene(c, prodNo, product!.p) : c => waitScene(c, '', prodBusy, frameNo),
   })
-  if (ZOOM_CLIENT && zs && zoomH > 2) zoomBand = { y: ZOOM_TOP + 1, h: zoomH - 2, story: zs }
-  // 4 MEME under the page (2026-12-02): the task's meme, a scroll down from the page. A still picture:
-  // every step at once, one under the other. Wider than the page (STORY_W); a narrower pane cuts its right side.
-  // The NOW block of the flows under the page (the person, 2026-12-03: "add it to the panel"), then the meme.
-  // At most FLOWS_H lines in all.
+  if (client) zoomBand = { y: ZOOM_TOP + 1, h: zoomH - 2, story: zs }
+  // 3 NOW (the log) and 4 MEME (the task's meme, a still picture) beside or under the page. Every panel keeps
+  // its place; no panel replaces another. NOW goes right of the page when NOW_MIN columns are left there, else
+  // under it; then MEME goes right when MEME_MIN columns are left, else under the rest. The meme is drawn
+  // whole, fit to the pane's width; a short pane scrolls down to it.
   const pick = live?.pick
-  // Every panel keeps its place; no panel ever replaces another (user 2026-12-03: "replacing constantly is
-  // disturbing. dont use it"). The panels flow by the pane's width, each placed where it fits:
-  // NOW to the right of the pictures when NOW_MIN columns are left there, else under them; then the MEME to
-  // the right when MEME_MIN columns are left, else under the rest. The meme is drawn whole, fit to the pane's
-  // width (user 2026-12-03: "the meme should always be seen full"); a short pane scrolls down to it.
   const rows = Math.max(20, seen.rows || 40)
-  const nowW = Math.min(W, bodyCols - W - 2)
+  const nowW = Math.min(PAGE_W, bodyCols - PAGE_W - 2)
   const nowRight = nowW >= NOW_MIN
-  const now = nowCanvas(nowRight ? nowW : W, flowBatch)
-  // The page's empty bottom rows are cut, so NOW under it starts one row after its last drawn row (user
-  // 2026-12-03: "remove the gap").
+  const now = nowCanvas(nowRight ? nowW : PAGE_W, flowBatch)
+  // The page's empty bottom rows are cut, so NOW under it starts one row after its last drawn row.
   let ph = cv.g.length
   while (ph > 1 && cv.g[ph - 1]!.every(([ch]) => ch === ' ')) ph--
   const nh = now.g.length
   const leftH = nowRight ? Math.max(ph, nh) : ph + 1 + nh
-  const leftW = nowRight ? W + 2 + nowW : W
+  const leftW = nowRight ? PAGE_W + 2 + nowW : PAGE_W
   const room = bodyCols - leftW - 2
   const memeRight = room >= MEME_MIN
   const mc = pick ? stillOf(pick, memeRight ? room : Math.max(30, Math.min(bodyCols, STORY_W)), rows - 1) : undefined
   const mh = mc ? mc.g.length + 1 : 0
   const all = new Canvas(Math.max(leftW, mc ? (memeRight ? leftW + 2 + mc.w : mc.w) : 0),
     mc && memeRight ? Math.max(leftH, mh) : leftH + (mc ? 1 + mh : 0))
-  paste(all, cv, 0, 0, W)
-  if (nowRight) paste(all, now, W + 2, 0, nowW)
-  else paste(all, now, 0, ph + 1, W)
+  paste(all, cv, 0, 0, PAGE_W)
+  if (nowRight) paste(all, now, PAGE_W + 2, 0, nowW)
+  else paste(all, now, 0, ph + 1, PAGE_W)
   if (!mc) return all
   const [mx, my] = memeRight ? [leftW + 2, 0] : [0, leftH + 1]
   all.put(mx, my, ' 4 MEME ', `bold black ${accent.on}`)
@@ -310,8 +297,10 @@ let stillFor: MemeStory | undefined
 let stillCv: Canvas | undefined
 function stillOf(s: MemeStory, w = STORY_W, h = Infinity): Canvas {
   const key = `${w}x${h}`
-  if (stillFor !== s || stillKey !== key || !stillCv) { stillFor = s; stillKey = key; stillCv = memeStoryStill(s, w, h) }
-  return stillCv
+  if (stillFor === s && stillKey === key && stillCv) return stillCv
+  stillFor = s
+  stillKey = key
+  return (stillCv = memeStoryStill(s, w, h))
 }
 
 // JSON round trip: the host refuses props that hold `undefined` (it drops those keys here).
@@ -348,7 +337,7 @@ function memeCanvas(): Canvas {
   return cv
 }
 
-// The meme story view: the same still picture as under the page, every step at once (2026-12-02).
+// The meme story view: the same still picture as under the page, every step at once.
 // It tells the current task's meme when there is one, else a sample.
 function storyCanvas(): Canvas {
   return stillOf(live?.pick ?? lastPick ?? SAMPLE_STORY, Math.max(30, bodyCols), Math.max(20, seen.rows || 40))
@@ -359,16 +348,15 @@ const asks = { task: 0, big: 0 }
 // The session's memory lives in $.state: a reload of the mod starts the module's variables over.
 const SAVED = { plugin: 'cc-paperum', key: 'saved' } as const
 function save($: Pick<CoreEngineInterface, 'state' | 'fs'>): void {
-  if (cost.calls) void $.fs.write(COST_DOC, costDoc()).catch(() => undefined)
-  // The log is saved here too: a save without it wiped it, and the log was gone after a reload (2026-12-03).
+  if (cost.calls) void $.fs.write(file(COST_DOC), costDoc()).catch(() => undefined)
+  // The log is saved here too, or it is gone after a reload.
   void $.state.set(SAVED, { history, task, cost, tasks: things, ...(flowBatch ? { flows: { lines: flowLines, oldest: flowOldest, at: flowAt, asks: flowBatch.asks, last: flowBatch.last } } : {}), ...(product ? { product: product.p } : {}), ...(comic ? { comic } : {}), ...(bigPic ? { big: bigPic as unknown as { story: object; secs: string } } : {}), ...(taskPic ? { zoom: { story: taskPic.story as unknown as object, secs: taskPic.secs, ...(taskPic.pick ? { pick: taskPic.pick as unknown as object } : {}) } } : {}) })
 }
 
 // Asks the small model to write a picture; a newer ask of the same kind wins over an older one.
 // The first picture is shown at once. If the check finds problems, one repair replaces it.
-// One drawing of each kind at a time. A newer ask used to throw the running one away: with a tool
-// call every few seconds and a picture taking longer than EVERY_MS, no picture reached the pane until
-// the task was over (2026-12-02 test). Now a newer ask waits and runs once, with the latest steps.
+// One drawing of each kind at a time. A newer ask waits and runs once, with the latest steps. (Throwing the
+// running one away meant no picture reached the pane while tool calls came faster than a picture.)
 const busy = { task: false, big: false }
 const again: { task?: string; big?: string } = {}
 function draw($: Pick<CoreEngineInterface, 'model' | 'ui' | 'clock' | 'state' | 'fs' | 'http' | 'env' | 'session'>, answer: string, whole = false): void {
@@ -379,7 +367,7 @@ function draw($: Pick<CoreEngineInterface, 'model' | 'ui' | 'clock' | 'state' | 
   }
   busy[kind] = true
   const mine = ++asks[kind]
-  // 4 ZOOM shows the inside of the ◉ part (approved 2026-12-02); before the map has one, the whole task.
+  // ZOOM shows the inside of the ◉ part; before the map has one, the whole task.
   const here = whole ? undefined : herePart()
   const input = { task, steps, answer, history: [...history], whole, part: here && { label: here.label, files: here.files } }
   drawing++
@@ -395,9 +383,8 @@ function draw($: Pick<CoreEngineInterface, 'model' | 'ui' | 'clock' | 'state' | 
       try {
         story = whole ? fitMap(r.text) : fitMech(r.text)
       } catch (err) {
-        // A broken answer (2026-12-02: "Expected '}'"): keep it to see why, then ask once more.
-        const note = `${new Date().toISOString()} ${whole ? 'map' : 'picture'} ${(err as Error).message} out_tokens=${r.usage.output_tokens} chars=${r.text.length}\n${r.text}\n`
-        void $.fs.write(BAD_DOC, note).catch(() => undefined)
+        // A broken answer: keep it to see why, then ask once more.
+        badAnswer($, whole ? 'map' : 'picture', err, r)
         if (retry) return ask(prompt, false)
         throw err
       }
@@ -432,7 +419,6 @@ function draw($: Pick<CoreEngineInterface, 'model' | 'ui' | 'clock' | 'state' | 
       } else {
         taskPic = pic
         live = pic
-        fixed = undefined
         wordsOnly = ''
         frameNo = 0
         zoomNo = 0
@@ -441,7 +427,7 @@ function draw($: Pick<CoreEngineInterface, 'model' | 'ui' | 'clock' | 'state' | 
         save($)
       }
       samples = false
-      void $.ui.open({ id: PANE, title: 'cc-paperum', columns: PANE_COLS })
+      void openPane($)
     }
     try {
       // Is a picture worth it here, and moving or still? A short separate ask, run beside the drawing.
@@ -454,7 +440,7 @@ function draw($: Pick<CoreEngineInterface, 'model' | 'ui' | 'clock' | 'state' | 
       // the wrong scene: facts eval e3 37/52 vs e2 40/52). A failed check shows no meme.
       const source = [...input.history, input.task, ...input.steps, input.answer].join('\n')
       // A meme is for the main change: a task that changed no file gets none.
-      const changed = input.steps.some(s => FILE_TOOLS.includes(s.split(' ')[0] ?? ''))
+      const changed = changedSteps(input.steps).length > 0
       // The meme is on demand: drawn for a task that changed a file, shown only by /motion story.
       // One model call picks a template (or "none") and fills its boxes; a failed check shows nothing.
       const sceneAsk = whole || !changed ? Promise.resolve(undefined) : (async () => {
@@ -513,7 +499,7 @@ function draw($: Pick<CoreEngineInterface, 'model' | 'ui' | 'clock' | 'state' | 
 // The comic of the session so far; a newer ask wins over an older one.
 let comicAsk = 0
 
-// The NOW block of /motion flows (the person, 2026-12-03): the session read in batches of FLOW_BATCH rows,
+// The NOW block: the session read in batches of FLOW_BATCH rows,
 // the next batch every FLOW_MS while the page is shown. Sonnet finds the families of work in a batch and draws
 // each; a last family that does not end in the batch is left out, and the next batch starts at its first row.
 // The rows come from the session transcript (flowRows), so they hold the whole session and survive a reload.
@@ -527,7 +513,7 @@ let flowSeen = 0 // the session's rows at the last call: a short batch is read a
 let flowBusy = false
 const FLOW_MS = 30000
 // The transcript is read in parts from where the last read ended: one read takes at most 4 MiB, and a long
-// session's transcript was 132 MB (the NOW block never showed, 2026-12-03).
+// session's transcript can be over 100 MB.
 let flowRd = flowReader()
 let flowOff = 0
 const FLOW_CHUNK = 2 * 1024 * 1024
@@ -549,9 +535,8 @@ function nextFlows($: Pick<CoreEngineInterface, 'model' | 'ui' | 'state' | 'fs' 
         flowOff += length
       }
       const rows = flowRd.rows()
-      // The log starts at the current steps and walks back into the past (user 2026-12-03: "make the log have
-      // in focus always from current to prev, and the past is scrollable like in a terminal"). The first batch
-      // is the newest FLOW_BATCH rows. Then each call reads new rows when there are any, else the batch just
+      // The log starts at the current steps and walks back into the past, which scrolls like a terminal.
+      // The first batch is the newest FLOW_BATCH rows. Then each call reads new rows when there are any, else the batch just
       // before the oldest read, until the session's start. All batches are kept, newest first.
       if (!flowAt) flowAt = flowOldest = Math.max(1, rows.length - FLOW_BATCH + 1)
       const fresh = rows.length >= flowAt && rows.length !== flowSeen
@@ -562,16 +547,11 @@ function nextFlows($: Pick<CoreEngineInterface, 'model' | 'ui' | 'state' | 'fs' 
       const last = first + part.length - 1
       const short = fresh && part.length < FLOW_BATCH
       if (fresh) flowSeen = rows.length
-      // 16000 tokens, not 4000: Sonnet's thinking used them all and the reply had no text ("no NOW block
-      // (empty-reply)" lines in the chat, 2026-12-03). A failed read is not shown in the chat: the same
-      // rows are read again at the next tick. Failures are counted in the cost document instead.
+      // 16000 tokens: with 4000, Sonnet's thinking used them all and the reply had no text. A failed read is
+      // not shown in the chat: the same rows are read again at the next tick.
       const flowsCall = () => complete($, 'flows', { model: 'sonnet', prompt: flowsPrompt(part, first), effort: 'low', maxTokens: 16000, timeoutMs: 90000 })
       let r = await flowsCall()
-      if (!r.isAnswered) {
-        const k = (cost.by[`flows failed: ${r.reason}`] ??= { calls: 0, usd: 0 })
-        k.calls++
-        return
-      }
+      if (!r.isAnswered) return countFail(`flows failed: ${r.reason}`)
       // A broken reply is asked once more before it counts as a failure (same as the map and picture calls).
       try {
         fitFlowLines(r.text, first, last)
@@ -579,17 +559,13 @@ function nextFlows($: Pick<CoreEngineInterface, 'model' | 'ui' | 'state' | 'fs' 
         const again = await flowsCall()
         if (again.isAnswered) r = again
       }
-      // A reply that is not valid JSON (2026-12-03: "Expected '}'" in the chat every 30 s, as the same rows
-      // are read again each tick) is handled like an unanswered call: counted in the cost document, not shown
-      // in the chat. The broken reply is kept in BAD_DOC to see why.
+      // A reply that is still not valid JSON is handled like an unanswered call. The reply is kept to see why.
       let got: ReturnType<typeof fitFlowLines>
       try {
         got = fitFlowLines(r.text, first, last)
       } catch (err) {
-        const k = (cost.by['flows failed: bad-json'] ??= { calls: 0, usd: 0 })
-        k.calls++
-        void $.fs.write(BAD_DOC, `${new Date().toISOString()} flows rows ${first}-${last} ${(err as Error).message} out_tokens=${r.usage.output_tokens} chars=${r.text.length}\n${r.text}\n`).catch(() => undefined)
-        return
+        countFail('flows failed: bad-json')
+        return badAnswer($, `flows rows ${first}-${last}`, err, r)
       }
       if (fresh) {
         // A full batch where no family ends moves on anyway; a short one waits for more rows.
@@ -600,8 +576,7 @@ function nextFlows($: Pick<CoreEngineInterface, 'model' | 'ui' | 'state' | 'fs' 
       const ask = (s: string, i: number) => (s.startsWith('ASKED: ') ? [{ at: i + 1, text: s.slice('ASKED: '.length) }] : [])
       const inRead = rows.flatMap(ask).filter(a => a.at >= flowOldest)
       const before = rows.slice(0, flowOldest - 1).flatMap(ask).slice(-1)
-      // Asks in short, only where needed (user 2026-12-03: "summarize only long or multiple user requests"):
-      // asks with no family between them make one group, shown as one ☺ line. A group of one ask of at most
+      // Asks in short, only where needed: asks with no family between them make one group, shown as one ☺ line. A group of one ask of at most
       // ASK_WORDS words shows as typed; any other group gets one Sonnet call over all its asks, kept by the
       // group's rows. At most ASK_WORDS words; a longer answer is cut. No answer: the asks as typed.
       // Eval: evals/facts/asksummary.mjs a2 (single asks), 36/40 within 8 words, all 40 true to the request.
@@ -660,16 +635,15 @@ function drawProduct($: Pick<CoreEngineInterface, 'model' | 'ui' | 'clock' | 'st
   }
   prodBusy = true
   drawing++
-  const changed = steps.filter(s => FILE_TOOLS.includes(s.split(' ')[0] ?? ''))
-  // The files this task changed name the product (2026-12-02): without them a session about two products drew the other one.
+  const changed = changedSteps()
+  // The files this task changed name the product: without them a session about two products drew the other one.
   const files = [...new Set(changed.map(s => s.split(' ').slice(1).join(' ')))]
   const input = { task, steps: changed, answer, history: [...history], files }
   void (async () => {
     const t0 = await $.clock.now()
     try {
       for (const last of [false, true]) {
-        // Opus for WHAT (user 2026-12-02): ~$0.03 a task at list price. Opus 5.5 always thinks: room for it.
-        // One picture with the flow or relations moving through it (user 2026-12-03: "not to change images but to represent flow").
+        // Opus for WHAT: about $0.03 a task at list price. Opus 5.5 always thinks: maxTokens leaves room for it.
         const r = await complete($, 'product', { model: 'opus', prompt: productFlowPrompt(input), system: mechSystem, effort: 'low', maxTokens: 8000, timeoutMs: 120000 })
         if (!r.isAnswered) return void $.ui.log(`no product picture (${r.reason})`)
         try {
@@ -677,7 +651,7 @@ function drawProduct($: Pick<CoreEngineInterface, 'model' | 'ui' | 'clock' | 'st
           prodNo = 0
           return
         } catch (err) {
-          void $.fs.write(BAD_DOC, `${new Date().toISOString()} product ${(err as Error).message} chars=${r.text.length}\n${r.text}\n`).catch(() => undefined)
+          badAnswer($, 'product', err, r)
           if (last) throw err
         }
       }
@@ -697,6 +671,7 @@ function drawProduct($: Pick<CoreEngineInterface, 'model' | 'ui' | 'clock' | 'st
 
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
+    homeDir = (await $.env.get('HOME').catch(() => undefined)) || '.'
     await $.command.register({
       name: 'motion',
       description: 'Moving explainer pane. /motion memes shows the meme pictures, /motion story shows the meme of the current task (else a sample). /motion stop shows still end frames, /motion play moves again; /motion plays 20 samples, /motion task goes back, /motion comic shows the session comic, /motion cost shows what the pane cost, /motion flows shows the flow language and its 15 families',
@@ -716,12 +691,10 @@ export const register: Register = on => {
       comic = value.comic
       bigPic = value.big as unknown as Pic | undefined
       things = value.tasks ?? []
-      // A saved picture of the old kind (frames that change) is dropped and drawn again as one picture with
-      // its flow (2026-12-03: "i still see changing images").
+      // A saved picture of the old kind (frames, no path) is drawn again as one picture with its flow.
       if (value.product?.path) product = { p: value.product as Product, secs: 'before' }
       else if (value.product && task) drawProduct($)
-      // 4 ZOOM keeps its picture over a reload: before, it fell back to "reading the task…" until the next
-      // prompt (2026-12-02). Shown still, at its last frame; WHAT and ZOOM do not play again.
+      // ZOOM keeps its picture over a reload, shown still at its last frame; WHAT and ZOOM do not play again.
       if (value.zoom) {
         taskPic = { story: value.zoom.story as unknown as Mech, secs: value.zoom.secs, ...(value.zoom.pick ? { pick: value.zoom.pick as unknown as MemeStory } : {}) }
         lastPick = taskPic.pick
@@ -736,62 +709,48 @@ export const register: Register = on => {
         flowLines = value.flows.lines
         flowOldest = value.flows.oldest
         flowAt = value.flows.at
-        flowBatch = { lines: flowLines, first: flowOldest, last: value.flows.last, asks: value.flows.asks ?? [] }      }
+        flowBatch = { lines: flowLines, first: flowOldest, last: value.flows.last, asks: value.flows.asks ?? [] }
+      }
     }
-    void $.ui.open({ id: PANE, title: 'cc-paperum', columns: PANE_COLS })
-    // A one-time ask to play a subject when the mod loads: the file names it and is then emptied.
-    const ask = await $.fs.read(SHOW_FILE).catch(() => '')
-    if (ask.trim() === 'story') {
+    void openPane($)
+    // A one-time ask when the mod loads: the file names a view (story, memes, flows) or holds a ready
+    // picture as JSON ({story}), shown until the next prompt. The file is then emptied.
+    const ask = (await $.fs.read(file(SHOW_FILE)).catch(() => '') as string).trim()
+    if (['story', 'memes', 'flows'].includes(ask) || ask.startsWith('{')) void $.fs.write(file(SHOW_FILE), '').catch(() => undefined)
+    if (ask === 'story') {
       story = true
       frameNo = 0
-      void $.ui.open({ id: PANE, title: 'cc-paperum', columns: PANE_COLS, rows: STORY_H + 2 })
-      void $.fs.write(SHOW_FILE, '').catch(() => undefined)
+      void openPane($, STORY_H + 2)
     }
-    if (ask.trim() === 'flows') {
-      flows = flowsCanvas(STORY_W, flowBatch)
-      nextFlows($)
-      void $.fs.write(SHOW_FILE, '').catch(() => undefined)
-    }
-    // The NOW block moves on one batch every FLOW_MS; it is on the task page and on the flows page.
-    nextFlows($)
-    $.clock.every(FLOW_MS, () => nextFlows($))
-    if (ask.trim() === 'memes') {
+    if (ask === 'memes') {
       memes = true
       frameNo = 0
-      void $.ui.open({ id: PANE, title: 'cc-paperum', columns: PANE_COLS, rows: MEME_H + 2 })
-      void $.fs.write(SHOW_FILE, '').catch(() => undefined)
+      void openPane($, MEME_H + 2)
     }
-    // A ready picture as JSON ({story, scene}): shown as the task picture until the next prompt.
-    if (ask.trim().startsWith('{')) {
+    if (ask === 'flows') flows = flowsCanvas(STORY_W, flowBatch)
+    if (ask.startsWith('{')) {
       try {
-        const p = JSON.parse(ask) as { story: Mech; scene?: Meme }
-        live = { story: p.story, scene: p.scene, secs: 'demo' }
+        live = { story: (JSON.parse(ask) as { story: Mech }).story, secs: 'demo' }
         hold = true
         samples = false
-        fixed = undefined
         frameNo = 0
       } catch { /* not a picture */ }
-      void $.fs.write(SHOW_FILE, '').catch(() => undefined)
     }
-    if (SUBJECTS[ask.trim()]) {
-      fixed = SUBJECTS[ask.trim()]
-      frameNo = 0
-      void $.fs.write(SHOW_FILE, '').catch(() => undefined)
-    }
+    // The NOW block moves on one batch every FLOW_MS.
+    nextFlows($)
+    $.clock.every(FLOW_MS, () => nextFlows($))
     $.clock.every(TICK_MS, () => {
-      const last = fixed && !samples ? (fixed.frames ?? FIXED_FRAMES) : live && !samples ? picFrames(live) : 90
+      const last = endFrame()
       // A picture plays once and then stays on its end frame. Only the samples loop.
       if (!still) {
         // The waiting ☺ walks for as long as the picture is on the way.
         if (frameNo < last || samples || memes || story || (!live && drawing > 0)) frameNo++
         // WHAT and ZOOM take turns, so only one panel moves at a time: WHAT plays, then ZOOM plays and rests
-        // on its end frame, then WHAT plays again. (Before 2026-12-03 WHAT played once and then stood still:
-        // "why the WHAT has no motion?") With no ZOOM picture, WHAT rests ZOOM_REST and plays again.
-        // (HOW is gone, 2026-12-02: ZOOM showed the same, and better.)
+        // on its end frame, then WHAT plays again. With no ZOOM picture, WHAT rests ZOOM_REST and plays again.
         const pf = product ? productFrames(product.p) : 0
         if (product && prodNo <= pf) {
           if (++prodNo > pf) zoomNo = 0
-        } else if (live && !hold && ZOOM_CLIENT && zoomBand) {
+        } else if (live && !hold && zoomBand) {
           // The Client plays ZOOM and posts { done } (ui.message below). Only the start is decided here.
           if (zoomPlay) { /* playing */ }
           else if (zoomNo === 0) { zoomPlay = true; zoomEpoch++ }
@@ -823,21 +782,16 @@ export const register: Register = on => {
     task = text
     hold = false
     story = false
-    // flows stays while Claude works (the person, 2026-12-03); only another /motion leaves it.
-    // A new prompt does not remove the picture (the person, 2026-12-03: "a new prompt should not remove the
-    // image, just a new image or words should"). It stays until a new picture or the words replace it.
-    // This undoes the 2026-12-02 rule that showed the status at once.
+    // flows stays while Claude works; only another /motion leaves it.
+    // The picture stays until a new picture or the words replace it.
     doing = []
     wordsOnly = ''
     agentNow = 'thinking…'
     if (!live) frameNo = 0
-    // A to-do list that is all done belongs to the task before.
-    if (plan.every(p => p.status === 'completed')) plan = []
     history.push('ASKED: ' + text.slice(0, 400))
     save($)
     steps = []
-    // 0: the first real step draws at once. Nothing is drawn from the prompt alone (user 2026-12-03: the
-    // panels are not allowed to guess); until a step happens they show "waiting".
+    // 0: the first real step draws at once. Nothing is drawn from the prompt alone: the panels do not guess.
     lastAsk = 0
     showComic = false
 
@@ -850,24 +804,10 @@ export const register: Register = on => {
     const what = f.file_path ?? f.command ?? f.pattern ?? f.description ?? ''
     steps.push(`${e.tool} ${String(what)}`.slice(0, 120))
     if (steps.length > 200) steps = steps.slice(-100)
-    if (f.agentId === undefined && PLAN_TOOLS.includes(e.tool)) {
-      // The to-do list: TodoWrite sends it whole; TaskCreate adds one (its id is in the result).
-      const r = await next(e)
-      if (e.tool === 'TodoWrite' && Array.isArray(f.todos)) {
-        plan = (f.todos as { content: string; status: string }[]).map((t, i) => ({ id: String(i), text: t.content, status: t.status }))
-      } else if (e.tool === 'TaskCreate') {
-        const id = (r.result as { task?: { id?: string } } | undefined)?.task?.id
-        if (id) plan = [...plan, { id, text: String(f.subject ?? ''), status: 'pending' }]
-      } else if (e.tool === 'TaskUpdate') {
-        const st = f.status as string | undefined
-        plan = st === 'deleted' ? plan.filter(p => p.id !== f.taskId) : plan.map(p => (p.id === f.taskId ? { ...p, status: st ?? p.status, text: (f.subject as string | undefined) ?? p.text } : p))
-      }
-      return r
-    }
-    if (f.agentId === undefined) {
+    if (f.agentId === undefined && !PLAN_TOOLS.includes(e.tool)) {
       doing = [...doing.slice(-20), plainStep(e.tool, f)]
       agentNow = ''
-      // 4 ZOOM follows the work: a new task picture at most every EVERY_MS.
+      // ZOOM follows the work: a new task picture at most every EVERY_MS.
       const now = await $.clock.now()
       if (task && now - lastAsk > EVERY_MS) {
         lastAsk = now
@@ -876,7 +816,7 @@ export const register: Register = on => {
         if (steps.length === 1) draw($, '', true)
       }
       // WHAT is drawn when the first file of the task is touched: the files name the product.
-      if (task && FILE_TOOLS.includes(e.tool) && steps.filter(s => FILE_TOOLS.includes(s.split(' ')[0] ?? '')).length === 1) drawProduct($)
+      if (task && FILE_TOOLS.includes(e.tool) && changedSteps().length === 1) drawProduct($)
     }
 
     return next(e)
@@ -889,7 +829,7 @@ export const register: Register = on => {
       draw($, e.answer)
       draw($, e.answer, true)
       // The product changed when the turn changed a file.
-      if (!product || steps.some(s => FILE_TOOLS.includes(s.split(' ')[0] ?? ''))) drawProduct($, e.answer)
+      if (!product || changedSteps().length) drawProduct($, e.answer)
       void drawComic($, e.answer)
       history.push('ANSWERED: ' + e.answer.trim().slice(0, 600))
       if (history.length > 60) history = history.slice(-40)
@@ -899,11 +839,11 @@ export const register: Register = on => {
     return next(e)
   })
 
-  // The reply says when the pane is open but not drawn (the person saw nothing, 2026-12-02).
+  // The reply also says when the pane is open but not drawn.
   on('command.run', { command: 'motion' }, async ($, e) => {
    const out = await (async (): Promise<{ text: string }> => {
     const id = e.args.trim()
-    await $.ui.open({ id: PANE, title: 'cc-paperum', columns: PANE_COLS })
+    await openPane($)
     frameNo = 0
     // The flow language: 20 symbols and the 15 flow families of real sessions, still.
     flows = id === 'flows' ? flowsCanvas(STORY_W, flowBatch) : undefined
@@ -914,7 +854,7 @@ export const register: Register = on => {
     }
     if (id === 'stop' || id === 'play') {
       still = id === 'stop'
-      if (still) frameNo = fixed && !samples ? (fixed.frames ?? FIXED_FRAMES) : live && !samples ? picFrames(live) : 90 // the end frame carries the point
+      if (still) frameNo = endFrame() // the end frame carries the point
       shown = ''
 
       return { text: still ? 'Stopped. The pane shows the end frame of each picture. /motion play starts it again.' : 'Playing.' }
@@ -922,28 +862,20 @@ export const register: Register = on => {
     if (id === 'cost') {
       const rows = Object.entries(cost.by).map(([k, v]) => `  ${k.padEnd(8)} ${String(v.calls).padStart(4)} calls  ${money(v.usd)}`)
 
-      return { text: [`cc-paperum this session: ${cost.calls} Haiku calls, ${tok(cost.tokIn)} tokens in, ${tok(cost.tokOut)} out, ${money(cost.usd)} at list price.`, ...rows, `A claude.ai login bills $0; this is the list price. Written to ${COST_DOC}.`].join('\n') }
+      return { text: [`cc-paperum this session: ${cost.calls} model calls, ${tok(cost.tokIn)} tokens in, ${tok(cost.tokOut)} out, ${money(cost.usd)} at list price.`, ...rows, `A claude.ai login bills $0; this is the list price. Written to ${file(COST_DOC)}.`].join('\n') }
     }
-    if (SUBJECTS[id]) {
-      samples = false
-      story = false
-      fixed = SUBJECTS[id]
-
-      return { text: `Showing the "${id}" task in motion. Your next picture replaces it.` }
-    }
-    fixed = undefined
     story = id === 'story'
     if (story) {
       samples = false
       memes = false
-      await $.ui.open({ id: PANE, title: 'cc-paperum', columns: PANE_COLS, rows: STORY_H + 2 })
+      await openPane($, STORY_H + 2)
       const s = live?.pick ?? lastPick
       return { text: s ? `Showing this task's meme: ${s.title}. Your next prompt goes back.` : 'No meme for a task yet: showing a sample story. Your next prompt goes back.' }
     }
     memes = id === 'memes'
     if (memes) {
       samples = false
-      await $.ui.open({ id: PANE, title: 'cc-paperum', columns: PANE_COLS, rows: MEME_H + 2 })
+      await openPane($, MEME_H + 2)
       return { text: `Showing ${MEMES.length} meme pictures, 3 s each, in full color. /motion task goes back.` }
     }
     if (id === 'comic') {
@@ -1020,7 +952,7 @@ export const register: Register = on => {
 
     return (
       <Box flexDirection="column">
-        <Box key={KEY} flexDirection="column">
+        <Box key="view" flexDirection="column">
               {(() => {
                 const cv = grid()
                 const band = zoomBand

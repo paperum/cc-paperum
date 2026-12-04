@@ -7,12 +7,12 @@ const PANE = {
 
 for (const mode of ['story', 'memes'] as const) {
   test(`/motion ${mode} draws a picture in the pane`, async ($, on) => {
-    on('command.register', () => ({ value: {} }))
+    on('command.register', () => ({ value: { command: 'motion' } }))
     on('ui.open', () => ({ value: { isPlaced: true } }))
-    on('ui.panes', () => ({ value: [{ id: 'cc-paperum', title: 'cc-paperum', isShown: true, isFocused: false }] }))
+    on('ui.panes', () => ({ value: [{ id: 'cc-paperum', title: 'cc-paperum', isShown: true, isFocused: false, isPlaced: true }] }))
     on('session.start', (_, e) => ({ cwd: e.cwd }))
     await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true })
-    await $.command.run({ command: 'motion', args: mode })
+    await $.command.run({ command: 'motion', args: mode, origin: { kind: 'composer' }, presentation: { isFullscreen: false, columns: 89 } })
     const ui = await $.ui.mount({ ...PANE, surface: 'terminal' })
     // Drawn as colored text (a Raster did not show in Apple Terminal's dock): many cells have a full-color background.
     const all = await ui.findAll({ type: 'Text' })

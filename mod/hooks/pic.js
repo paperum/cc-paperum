@@ -3,7 +3,8 @@
 import { ICONS } from './icons.js';
 import { clean } from './slots.js';
 
-export const PIC_W = 12, PIC_H = 6;
+export const PIC_W = 12;
+const PIC_H = 6;
 // Name -> what it stands for, as the prompt lists them.
 export const PICS = {
   done: 'a check mark: passed, works, fixed', fail: 'a red X: failed, wrong', stop: 'a stop sign: blocked, limit, no way out',
