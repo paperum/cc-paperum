@@ -11,6 +11,29 @@ SIZE = 15
 font = ImageFont.truetype(FONT, SIZE)
 bold = ImageFont.truetype(FONT, SIZE, index=1) if FONT.endswith('.ttc') else font
 CW = round(font.getlength('M'))
+# Emoji and symbols the mono font lacks come from fallback fonts (macOS), else they stay blank.
+EMOJI_FONT = '/System/Library/Fonts/Apple Color Emoji.ttc'
+SYMBOL_FONT = next((p for p in ['/System/Library/Fonts/Apple Symbols.ttf'] if __import__('os').path.exists(p)), None)
+symbols = ImageFont.truetype(SYMBOL_FONT, SIZE) if SYMBOL_FONT else font
+_emoji = {}
+
+def emoji(ch):
+    """A 2-cell image of one emoji, or None."""
+    if ch not in _emoji:
+        try:
+            ef = ImageFont.truetype(EMOJI_FONT, 160)
+            im = Image.new('RGBA', (200, 200), (0, 0, 0, 0))
+            ImageDraw.Draw(im).text((0, 0), ch, font=ef, embedded_color=True)
+            box = im.getbbox()
+            s = min(2 * CW, round(SIZE * 1.15))
+            _emoji[ch] = im.crop(box).resize((s, s), Image.LANCZOS) if box else None
+        except OSError:
+            _emoji[ch] = None
+    return _emoji[ch]
+
+def has(f, ch):
+    try: return f.getmask(ch).getbbox() is not None and f.getbbox(ch) != f.getbbox('\uffff')
+    except Exception: return False
 CH = round(SIZE * 1.2)
 PAD = 14
 BG, FG, DIM = (30, 30, 36), (225, 225, 230), (125, 125, 135)
@@ -53,10 +76,20 @@ def render(lines):
     img = Image.new('RGB', (w * CW + 2 * PAD, len(lines) * CH + 2 * PAD), BG)
     d = ImageDraw.Draw(img)
     for y, l in enumerate(lines):
-        for x, (ch, fg, b, bg) in enumerate(parse(l)):
+        cells = parse(l)
+        for x, (ch, fg, b, bg) in enumerate(cells):
             px, py = PAD + x * CW, PAD + y * CH
             if bg: d.rectangle([px, py, px + CW, py + CH], fill=bg)
-            if ch != ' ': d.text((px, py), ch, fill=fg, font=bold if b and (ch.isalnum() or ch in "▸.,:()") else font)
+            if ch in (' ', '\ufe0f'): continue
+            base = ch
+            # The canvas writes an emoji as its character and U+FE0F: two cells.
+            if ord(ch) >= 0x1f000 or (x + 1 < len(cells) and cells[x + 1][0] == '\ufe0f'):
+                e = emoji(ch)
+                if e: img.paste(e, (px + (2 * CW - e.width) // 2, py + (CH - e.height) // 2), e)
+                continue
+            f = bold if b and (ch.isalnum() or ch in "▸.,:()") else font
+            if not has(font, base): f = symbols
+            d.text((px, py), base, fill=fg, font=f)
     return img
 
 def main():
@@ -76,4 +109,5 @@ def main():
         imgs[int(len(imgs) * 0.7)].save(f'{out}/{name}.png')
         print(name, len(imgs), 'frames')
 
-main()
+if __name__ == '__main__':
+    main()
