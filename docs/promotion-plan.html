@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>cc-paperum promotion plan</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>
+  :root{--bg:#fafaf7;--fg:#1d1d1f;--mut:#666;--line:#ddd;--acc:#7c5cff;--q:#fff}
+  @media (prefers-color-scheme:dark){:root{--bg:#18181b;--fg:#e8e8ea;--mut:#a0a0a8;--line:#333;--acc:#a48bff;--q:#232327}}
+  body{max-width:900px!important;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,system-ui,sans-serif;max-width:900px;margin:0 auto;padding:24px 16px 80px}
+  a{color:var(--acc)} h1{font-size:1.8em} h2{margin-top:2.2em;border-top:1px solid var(--line);padding-top:1em}
+  table{border-collapse:collapse;width:100%;font-size:14px;display:block;overflow-x:auto}
+  td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+  code{background:var(--line);padding:1px 5px;border-radius:4px;font-size:.9em}
+  blockquote{position:relative;background:var(--q);border:1px solid var(--line);border-left:4px solid var(--acc);margin:12px 0;padding:10px 16px 10px 16px;border-radius:6px}
+  blockquote .copy{position:absolute;top:8px;inset-inline-end:8px;font:13px system-ui;padding:4px 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+  blockquote .copy.ok{background:var(--acc);color:#fff}
+  .thumb{display:block;max-width:220px;max-height:220px;margin-top:6px;border:1px solid var(--line);border-radius:4px}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 id="promotion-plan-for-cc-paperum-v2">Promotion plan for cc-paperum
+(v2)</h1>
+<p>Written 4 Dec 2026. It replaces the day plan in <a
+href="promotion.md">promotion.md</a>. The post texts are still in <a
+href="promotion.md">promotion.md</a> and <a
+href="social-media.md">social-media.md</a>.</p>
+<h2 id="what-we-learned-so-far">What we learned so far</h2>
+<ul>
+<li>The first posts on X, LinkedIn and a WhatsApp group got <strong>0
+replies</strong>.</li>
+<li>GitHub: <strong>1 visitor (from X), 1 star</strong>. People who see
+it can like it. Very few see it.</li>
+<li>The message is not clear in 3 seconds. The posts say what the tool
+<em>is</em>, not what the user <em>gets</em>.</li>
+<li>Install needs a clone and a flag on <strong>every start</strong>
+(<code>--plugin-dir</code>). Many people will stop there.</li>
+<li>We know nobody who uses Claude Code yet. We must find the first
+users.</li>
+</ul>
+<h2 id="the-idea-of-this-plan">The idea of this plan</h2>
+<ol type="1">
+<li><strong>Fix the message and the install first.</strong> Without
+this, every post wastes a one-time chance.</li>
+<li><strong>Find 5 real users, one at a time</strong>, and learn from
+them. Ask for help, not attention.</li>
+<li><strong>Launch fully only after that.</strong> Show HN and Reddit
+give one chance each.</li>
+</ol>
+<p><strong>The message for every post:</strong> <em>See what your AI
+agent is doing, without reading the code.</em></p>
+<hr />
+<h2 id="phase-0-fix-the-basics-fri-4-dec--mon-7-dec">Phase 0: Fix the
+basics (Fri 4 Dec – Mon 7 Dec)</h2>
+<p>No posting in this phase.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Task</th>
+<th>Who</th>
+<th>Done when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td>New first line in the README: "See what your AI agent is doing,
+without reading the code."</td>
+<td>Claude</td>
+<td>The line is at the top</td>
+</tr>
+<tr>
+<td>0.2</td>
+<td>Short clip, 8–10 s, with two captions: "What Claude Code writes" and
+"What I see". Put it at the top of the README.</td>
+<td>Claude</td>
+<td><code>docs/media/short-captioned.mp4</code> and a GIF exist</td>
+</tr>
+<tr>
+<td>0.3</td>
+<td>One-command install: add
+<code>.claude-plugin/marketplace.json</code>, test
+<code>/plugin marketplace add paperum/cc-paperum</code> and
+<code>/plugin install cc-paperum</code></td>
+<td>Claude + you</td>
+<td>Install works in a clean session</td>
+</tr>
+<tr>
+<td>0.4</td>
+<td>Paste the new <code>plugin.json</code> (author, homepage, keywords).
+The JSON is in promotion.md.</td>
+<td>You</td>
+<td><code>claude plugin validate ./mod</code> has no warning</td>
+</tr>
+<tr>
+<td>0.5</td>
+<td>README: say clearly that the terminal needs ~110 columns</td>
+<td>Claude</td>
+<td>Line added</td>
+</tr>
+<tr>
+<td>0.6</td>
+<td>GitHub: add topics, upload <code>social-preview.png</code></td>
+<td>You</td>
+<td>Link cards show the panels</td>
+</tr>
+<tr>
+<td>0.7</td>
+<td>X bio: "Making AI agents draw what they do.
+github.com/paperum/cc-paperum"</td>
+<td>You</td>
+<td>Bio updated</td>
+</tr>
+<tr>
+<td>0.8</td>
+<td>Join communities (only join, no posting): <a
+href="https://www.squid-club.com/join">Squid Club form</a> (waiting
+list), <a href="https://www.claudecodecommunity.org/">Claude Code
+Community WhatsApp</a>, <a
+href="https://www.meetup.com/claude-israel-user-group/">Claude Israel
+User Group</a>, the Hebrew "Claude Code" Facebook group, the
+r/ClaudeCode Discord</td>
+<td>You</td>
+<td>Joined or on the list</td>
+</tr>
+<tr>
+<td>0.9</td>
+<td>Commit and push all of this</td>
+<td>Claude, after you say yes</td>
+<td>On GitHub</td>
+</tr>
+</tbody>
+</table>
+<h2 id="phase-1-find-the-first-5-users-tue-8-dec--sun-20-dec">Phase 1:
+Find the first 5 users (Tue 8 Dec – Sun 20 Dec)</h2>
+<p><strong>Goal:</strong> 5 people install it, and 3 give written
+feedback.</p>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Action</th>
+<th>Text</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tue 8 Dec, 15:00–17:00 IL</td>
+<td><strong>r/ClaudeAI tester request.</strong> Attach the captioned
+clip. Stay online 2 hours and reply to all.</td>
+<td>"Looking for 3 people to try a small Claude Code mod" (below)</td>
+</tr>
+<tr>
+<td>Wed 9 Dec</td>
+<td><strong>r/ClaudeCode Discord</strong>, feedback channel</td>
+<td>Same request, shorter</td>
+</tr>
+<tr>
+<td>Thu 10 Dec</td>
+<td><strong>Hebrew Facebook group "Claude Code"</strong> (read the rules
+first)</td>
+<td>Hebrew request (below)</td>
+</tr>
+<tr>
+<td>When admitted</td>
+<td><strong>Squid Club WhatsApp</strong>: read a few days, help others,
+then post the request once</td>
+<td>Hebrew request</td>
+</tr>
+<tr>
+<td>Every day, 15 min</td>
+<td><strong>X:</strong> search "Claude Code" (Latest tab), reply where
+people can't follow the agent. Attach the short clip. Link only in a
+second reply.</td>
+<td>Pain line + fix line</td>
+</tr>
+<tr>
+<td>Twice a week</td>
+<td>Comment on posts by Claude Code plugin builders (list in
+social-media.md)</td>
+<td>Useful comments, not ads</td>
+</tr>
+<tr>
+<td>After each tester</td>
+<td>Ask them 3 questions (below). Write the answers in a GitHub
+issue.</td>
+<td></td>
+</tr>
+<tr>
+<td>Sat 19 – Sun 20 Dec</td>
+<td><strong>Fix the top 3 problems</strong> testers found</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tester request (English):</strong></p>
+<blockquote>
+<p><strong>Title:</strong> Looking for 3 people to try a small Claude
+Code mod and tell me what's confusing</p>
+<p>I built a mod that draws what Claude Code is doing, beside the chat:
+the product, the part being changed, and a plain-words log (clip
+below).</p>
+<p>I don't know anyone else who uses Claude Code, so I can't tell if it
+makes sense to others. Would 3 people try it for 5 minutes and tell me
+honestly what's confusing?</p>
+<p><a
+href="https://github.com/paperum/cc-paperum">https://github.com/paperum/cc-paperum</a>
+(MIT, early prototype)</p>
+</blockquote>
+<p><strong>Tester request (Hebrew):</strong></p>
+<blockquote>
+<p>היי, בניתי תוסף קטן ל-Claude Code שמצייר ליד הצ'אט מה הסוכן עושה: את
+המוצר, את החלק שמשתנה, ויומן במילים פשוטות (סרטון מצורף).</p>
+<p>מחפש 3 אנשים שינסו אותו 5 דקות ויגידו לי בכנות מה לא ברור. קוד פתוח,
+אב-טיפוס ראשון: <a
+href="https://github.com/paperum/cc-paperum">https://github.com/paperum/cc-paperum</a></p>
+</blockquote>
+<p><strong>3 questions for each tester:</strong></p>
+<ol type="1">
+<li>After 5 seconds of the clip, before trying: what do you think it
+does?</li>
+<li>Where did install or first use get stuck?</li>
+<li>Would you keep it on? Why or why not?</li>
+</ol>
+<p><strong>Rule:</strong> if 2 of 3 testers can't say what it does after
+the clip, fix the clip and the first line before Phase 3.</p>
+<h2
+id="phase-2-show-it-live-and-prepare-the-launch-mon-21-dec--sun-3-jan">Phase
+2: Show it live and prepare the launch (Mon 21 Dec – Sun 3 Jan)</h2>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thu 17 Dec or later</td>
+<td><strong>awesome-claude-code:</strong> the repo is now 14 days old.
+Submit via the web form only (text in promotion.md).</td>
+</tr>
+<tr>
+<td>Mon 21 Dec, 18:00–20:00</td>
+<td><strong>Tel Aviv Claude Meetup</strong> (<a
+href="https://allai.events/event/tel-aviv--claude-meetup">details</a>).
+Ask the organizers for a 2-minute "show what you built" slot. Bring a
+laptop with a wide terminal and a QR code to the repo. Collect 3
+contacts who want to try it.</td>
+</tr>
+<tr>
+<td>After the fixes</td>
+<td><strong>Official plugin directory:</strong> submit
+(claude.ai/directory/manage → Submit new → Plugin bundle, path
+<code>mod</code>). Review takes time, so submit before the launch.</td>
+</tr>
+<tr>
+<td>After the fixes</td>
+<td><strong>Indexes:</strong> ClaudePluginHub, Claude Marketplaces,
+ComposioHQ awesome-claude-plugins (see promotion.md). These bring slow,
+steady visitors.</td>
+</tr>
+<tr>
+<td>24 Dec – 3 Jan</td>
+<td><strong>Holidays: little traffic.</strong> No big posts. Polish the
+README, write the dev.to article, prepare the launch posts with tester
+quotes.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>2-minute demo script for the meetup:</strong></p>
+<ol type="1">
+<li>(15 s) "Claude Code writes faster than I can read. Who else feels
+this?"</li>
+<li>(60 s) Run a small task live, like "make tic tac toe". Point at
+WHAT, then ZOOM, then NOW.</li>
+<li>(30 s) "It's open source. One command to install." Show the QR
+code.</li>
+<li>(15 s) "I'm looking for 3 people to try it this week. Talk to me
+after."</li>
+</ol>
+<h2 id="phase-3-full-launch-tue-5-jan--fri-22-jan-2027">Phase 3: Full
+launch (Tue 5 Jan – Fri 22 Jan 2027)</h2>
+<p>Only if Phase 1 worked: testers understood it and install works. Use
+the improved posts, with real tester quotes.</p>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Place</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tue 5 Jan</td>
+<td><strong>r/ClaudeAI</strong> full post</td>
+<td>Not the same text as the tester post. Lead with the new message and
+clip.</td>
+</tr>
+<tr>
+<td>Tue 5 Jan</td>
+<td><strong>LinkedIn</strong> (English)</td>
+<td><strong>Link in the first comment</strong>, not in the post. Ask 3–5
+people to comment in the first hour.</td>
+</tr>
+<tr>
+<td>Thu 7 Jan</td>
+<td><strong>X thread</strong></td>
+<td>Short clip in post 1, link in a reply</td>
+</tr>
+<tr>
+<td>Tue 12 Jan, 16:00–17:00 IL</td>
+<td><strong>Show HN</strong></td>
+<td>Text in promotion.md. Stay online 3 hours and answer every
+comment.</td>
+</tr>
+<tr>
+<td>Thu 14 Jan</td>
+<td><strong>r/ClaudeCode</strong></td>
+<td>The "how I built it" text (social-media.md)</td>
+</tr>
+<tr>
+<td>Mon 18 Jan</td>
+<td><strong>r/commandline</strong></td>
+<td>Lead with the terminal art, not AI. Read the rules first.</td>
+</tr>
+<tr>
+<td>Wed 20 Jan</td>
+<td><strong>r/vibecoding</strong></td>
+<td>Read the rules first</td>
+</tr>
+<tr>
+<td>Thu 21 Jan</td>
+<td><strong>Console.dev</strong> email</td>
+<td>Text in promotion.md</td>
+</tr>
+<tr>
+<td>Fri 22 Jan</td>
+<td><strong>dev.to article</strong></td>
+<td>"How I made Claude Code draw what it's doing"</td>
+</tr>
+<tr>
+<td>Optional</td>
+<td>Bluesky, Mastodon, Threads, Shorts, TikTok, Reels</td>
+<td>Low value without followers. Post once with hashtags if you have
+time.</td>
+</tr>
+</tbody>
+</table>
+<p>Reddit: one subreddit at a time, new words each time, never two on
+the same day.</p>
+<h2 id="phase-4-keep-it-alive-from-late-january">Phase 4: Keep it alive
+(from late January)</h2>
+<ul>
+<li><strong>Every week:</strong> one "build in public" post on X and
+LinkedIn: a new picture it drew, a fix, a tester quote.</li>
+<li><strong>Every release:</strong> a GitHub release with a short clip.
+Post it.</li>
+<li><strong>Every issue or comment:</strong> answer within a day.</li>
+<li><strong>Every month:</strong> check the numbers (below) and drop
+channels that bring nothing.</li>
+</ul>
+<h2 id="numbers-to-check">Numbers to check</h2>
+<p>Check every Sunday. GitHub keeps traffic for 14 days only, so write
+the numbers down.</p>
+<p>Command:
+<code>gh api repos/paperum/cc-paperum/traffic/popular/referrers</code>
+and <code>.../traffic/views</code>, or the repo's Insights → Traffic
+page.</p>
+<table>
+<thead>
+<tr>
+<th>Week</th>
+<th>Visitors (unique)</th>
+<th>Top source</th>
+<th>Stars</th>
+<th>Testers</th>
+<th>Feedback</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4 Dec</td>
+<td>1</td>
+<td>X</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>13 Dec</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>20 Dec</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>27 Dec</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>10 Jan</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>24 Jan</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Targets</strong> (modest, for an early prototype):</p>
+<ul>
+<li>By 20 Dec: 5 testers, 3 written feedbacks.</li>
+<li>By 24 Jan: 50 stars, 10 people using it, listed in the official
+directory.</li>
+</ul>
+<h2 id="risks">Risks</h2>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reddit hides posts from new or low-karma accounts</td>
+<td>Comment helpfully in r/ClaudeAI for a few days before posting. Check
+the post shows when logged out.</td>
+</tr>
+<tr>
+<td>The directory rejects or delays the mod</td>
+<td>Submit early. Make the README say what the mod sends (only Claude
+Code's own model calls).</td>
+</tr>
+<tr>
+<td>A recording shows private text</td>
+<td>Watch every new clip to the end before posting.</td>
+</tr>
+<tr>
+<td>Testers can't install it</td>
+<td>Fix install before Phase 3. Do not launch with a broken
+install.</td>
+</tr>
+<tr>
+<td>Still no reactions after Phase 1</td>
+<td>The idea may need a different audience. Try r/vibecoding and
+non-programmers who use agents, before the full launch.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="links">Links</h2>
+<ul>
+<li>Post texts: <a href="promotion.md">promotion.md</a>, <a
+href="social-media.md">social-media.md</a></li>
+<li>Israeli groups: <a href="https://www.squid-club.com/join">Squid
+Club</a>, <a
+href="https://www.meetup.com/claude-israel-user-group/">Claude Israel
+User Group</a>, <a
+href="https://allai.events/event/tel-aviv--claude-meetup">Tel Aviv
+meetup 21 Dec</a></li>
+<li>International: <a href="https://www.claudecodecommunity.org/">Claude
+Code Community WhatsApp</a>, <a
+href="https://discord.com/servers/r-claudecode-1530578814713856011">r/ClaudeCode
+Discord</a></li>
+<li>Tracking: Linear NJJ-100</li>
+</ul>
+<script>
+document.querySelectorAll('blockquote').forEach(q=>{
+  q.setAttribute('dir','auto');
+  const b=document.createElement('button');b.className='copy';b.textContent='Copy';
+  b.onclick=()=>{const c=q.cloneNode(true);c.querySelector('.copy').remove();
+    navigator.clipboard.writeText(c.innerText.trim()).then(()=>{b.textContent='Copied';b.classList.add('ok');setTimeout(()=>{b.textContent='Copy';b.classList.remove('ok')},1500)})};
+  q.prepend(b)});
+const media=/^(?:docs\/media\/)?([\w.-]+\.(mp4|gif|png))$/;
+document.querySelectorAll('code').forEach(c=>{
+  const m=c.textContent.match(media); if(!m||c.closest('a'))return;
+  const a=document.createElement('a');a.href='media/'+m[1];a.target='_blank';c.replaceWith(a);a.appendChild(c);
+  if(a.closest('table')&&a.closest('td')===a.closest('tr').cells[0]&&document.querySelector('h2').nextElementSibling){
+    const first=a.closest('table')===document.querySelectorAll('table')[0];
+    if(first){const t=m[2]==='mp4'?document.createElement('video'):document.createElement('img');
+      t.src='media/'+m[1];t.className='thumb';if(m[2]==='mp4'){t.muted=true;t.loop=true;t.autoplay=true;t.playsInline=true}
+      a.parentNode.appendChild(t)}}
+});
+document.querySelectorAll('a[href^="http"]').forEach(a=>a.target='_blank');
+</script>
+</body>
+</html>

@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>cc-paperum social kit</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <style>
+  :root{--bg:#fafaf7;--fg:#1d1d1f;--mut:#666;--line:#ddd;--acc:#7c5cff;--q:#fff}
+  @media (prefers-color-scheme:dark){:root{--bg:#18181b;--fg:#e8e8ea;--mut:#a0a0a8;--line:#333;--acc:#a48bff;--q:#232327}}
+  body{max-width:900px!important;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,system-ui,sans-serif;max-width:900px;margin:0 auto;padding:24px 16px 80px}
+  a{color:var(--acc)} h1{font-size:1.8em} h2{margin-top:2.2em;border-top:1px solid var(--line);padding-top:1em}
+  table{border-collapse:collapse;width:100%;font-size:14px;display:block;overflow-x:auto}
+  td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+  code{background:var(--line);padding:1px 5px;border-radius:4px;font-size:.9em}
+  blockquote{position:relative;background:var(--q);border:1px solid var(--line);border-left:4px solid var(--acc);margin:12px 0;padding:10px 16px 10px 16px;border-radius:6px}
+  blockquote .copy{position:absolute;top:8px;inset-inline-end:8px;font:13px system-ui;padding:4px 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--fg);cursor:pointer}
+  blockquote .copy.ok{background:var(--acc);color:#fff}
+  .thumb{display:block;max-width:220px;max-height:220px;margin-top:6px;border:1px solid var(--line);border-radius:4px}
+  </style>
+</head>
+<body>
+
+<h1 id="social-media-kit-for-cc-paperum">Social media kit for
+cc-paperum</h1>
+<p>Ready-to-paste posts for each network, with the file to attach. For
+directories, awesome lists, Hacker News and newsletters, see <a
+href="promotion.md">promotion.md</a>.</p>
+<p>Repo: <a
+href="https://github.com/paperum/cc-paperum">https://github.com/paperum/cc-paperum</a></p>
+<h2 id="media-all-in-docsmedia">Media (all in
+<code>docs/media/</code>)</h2>
+<p>All media come from real screen recordings or from the project's own
+icons. Nothing is mocked up.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Format</th>
+<th>Use on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>vertical-9x16.mp4</code></td>
+<td>1080x1920, 34 s, 1.0 MB</td>
+<td>YouTube Shorts, TikTok, Instagram Reels, Threads, LinkedIn
+mobile</td>
+</tr>
+<tr>
+<td><code>square-1x1.mp4</code></td>
+<td>1080x1080, 45 s, 0.9 MB</td>
+<td>Instagram feed, Mastodon, Bluesky, Facebook</td>
+</tr>
+<tr>
+<td><code>square-1x1.png</code></td>
+<td>1080x1080</td>
+<td>Same as above when a still image is better</td>
+</tr>
+<tr>
+<td><code>paperum-explained.mp4</code></td>
+<td>1920x1066, 45 s, 1.9 MB</td>
+<td>X, LinkedIn desktop, YouTube</td>
+</tr>
+<tr>
+<td><code>paperum-explained.gif</code></td>
+<td>900x500</td>
+<td>Reddit, Discord</td>
+</tr>
+<tr>
+<td><code>social-preview.png</code></td>
+<td>1280x640</td>
+<td>Link card (set it on GitHub, then every link shows it)</td>
+</tr>
+<tr>
+<td><code>icon-picpage.png</code></td>
+<td>1024x1024</td>
+<td>Profile picture for a project account</td>
+</tr>
+</tbody>
+</table>
+<p>Sources: <code>vertical-9x16.mp4</code> is the pane-only recording
+from 3 Dec 15:30, cut before the macOS toolbar shows at the end. The
+others are from the 3 Dec 18:19 recording.</p>
+<p><strong>Alt text</strong> (paste it on every network that asks;
+Mastodon users expect it):</p>
+<blockquote>
+<p>Screen recording of a terminal. On the left, a Claude Code chat. On
+the right, three panels: WHAT shows the product being built, ZOOM shows
+a moving diagram of the part being changed, NOW shows a short log in
+plain words.</p>
+</blockquote>
+<p><strong>Project profile</strong> (if you make a project account; else
+post from your own):</p>
+<ul>
+<li>Name: <code>cc-paperum</code></li>
+<li>Bio (under 160 characters):
+<code>Moving pictures beside the Claude Code chat. Watch your agent, don't read it. Open source, MIT. Not affiliated with Anthropic.</code></li>
+<li>Link: <code>https://github.com/paperum/cc-paperum</code></li>
+<li>Picture: <code>icon-picpage.png</code></li>
+</ul>
+<h2 id="overview">Overview</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Network</th>
+<th>Post here</th>
+<th>Attach</th>
+<th>Limit</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>X (Twitter)</td>
+<td><a href="https://x.com/compose/post">x.com/compose/post</a></td>
+<td><code>paperum-explained.mp4</code></td>
+<td>280 per post</td>
+<td>Day 0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>LinkedIn (English)</td>
+<td><a href="https://www.linkedin.com/feed/">linkedin.com/feed</a> →
+Start a post</td>
+<td><code>paperum-explained.mp4</code></td>
+<td>3000</td>
+<td>Day 0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>LinkedIn / Facebook (Hebrew)</td>
+<td><a href="https://www.linkedin.com/feed/">linkedin.com/feed</a>, <a
+href="https://www.facebook.com/groups/feed/">facebook.com/groups</a></td>
+<td><code>vertical-9x16.mp4</code></td>
+<td>3000</td>
+<td>Day 1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Reddit r/ClaudeAI</td>
+<td><a href="https://www.reddit.com/r/ClaudeAI/submit">submit</a> · <a
+href="https://www.reddit.com/r/ClaudeAI/about/rules">rules</a></td>
+<td><code>paperum-explained.gif</code></td>
+<td>–</td>
+<td>Day 0</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Reddit r/ClaudeCode</td>
+<td><a href="https://www.reddit.com/r/ClaudeCode/submit">submit</a> · <a
+href="https://www.reddit.com/r/ClaudeCode/about/rules">rules</a></td>
+<td><code>paperum-explained.gif</code></td>
+<td>–</td>
+<td>Day 2</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Reddit r/commandline</td>
+<td><a href="https://www.reddit.com/r/commandline/submit">submit</a> ·
+<a
+href="https://www.reddit.com/r/commandline/about/rules">rules</a></td>
+<td><code>square-1x1.mp4</code></td>
+<td>–</td>
+<td>Day 4</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Reddit r/vibecoding</td>
+<td><a href="https://www.reddit.com/r/vibecoding/submit">submit</a> · <a
+href="https://www.reddit.com/r/vibecoding/about/rules">rules</a></td>
+<td><code>paperum-explained.gif</code></td>
+<td>–</td>
+<td>Day 5</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Bluesky</td>
+<td><a href="https://bsky.app">bsky.app</a></td>
+<td><code>square-1x1.mp4</code></td>
+<td>300</td>
+<td>Day 0</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Mastodon</td>
+<td><a href="https://fosstodon.org">fosstodon.org</a></td>
+<td><code>square-1x1.mp4</code></td>
+<td>500</td>
+<td>Day 0</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Threads</td>
+<td><a href="https://www.threads.com">threads.com</a></td>
+<td><code>vertical-9x16.mp4</code></td>
+<td>500</td>
+<td>Day 1</td>
+</tr>
+<tr>
+<td>11</td>
+<td>YouTube Shorts</td>
+<td><a href="https://www.youtube.com/upload">youtube.com/upload</a></td>
+<td><code>vertical-9x16.mp4</code></td>
+<td>title 100</td>
+<td>Day 1</td>
+</tr>
+<tr>
+<td>12</td>
+<td>TikTok</td>
+<td><a href="https://www.tiktok.com/upload">tiktok.com/upload</a></td>
+<td><code>vertical-9x16.mp4</code></td>
+<td>–</td>
+<td>Day 1</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Instagram Reels</td>
+<td><a href="https://www.instagram.com">instagram.com</a> → Create</td>
+<td><code>vertical-9x16.mp4</code></td>
+<td>2200</td>
+<td>Day 1</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Discord servers</td>
+<td><a
+href="https://discord.com/servers/r-claudecode-1530578814713856011">r/ClaudeCode
+server</a> · <a href="https://www.anthropic.com/discord">Anthropic
+server</a></td>
+<td><code>paperum-explained.gif</code></td>
+<td>2000</td>
+<td>Day 3</td>
+</tr>
+</tbody>
+</table>
+<p>Links to the repo and the files: <a
+href="https://github.com/paperum/cc-paperum">repo</a> · <a
+href="https://github.com/paperum/cc-paperum/tree/main/docs/media">media
+folder</a> · <a
+href="https://github.com/paperum/cc-paperum#readme">README</a>. The
+media links work only after you commit and push
+<code>docs/media/</code>.</p>
+<p>Post on Reddit <strong>one subreddit at a time</strong>, a few days
+apart, with new words each time. Reddit treats the same post in many
+subreddits as spam.</p>
+<hr />
+<h2 id="1-x-twitter">1. X (Twitter)</h2>
+<p><strong>Post here:</strong> <a
+href="https://x.com/compose/post">x.com/compose/post</a></p>
+<p>Attach <code>paperum-explained.mp4</code> to post 1,
+<code>zoom.gif</code> to post 2, <code>what.gif</code> to post 3.</p>
+<blockquote>
+<p>1/ Claude Code writes code faster than I can read it.</p>
+<p>So I made it draw me what it's doing, beside the chat.</p>
+<p>github.com/paperum/cc-paperum</p>
+</blockquote>
+<blockquote>
+<p>2/ ZOOM shows the inside of the part being changed, as a moving
+picture. Here: the win check of a tic tac toe game.</p>
+<p>Text cells only. Works in plain Apple Terminal.</p>
+</blockquote>
+<blockquote>
+<p>3/ WHAT shows the product as its user sees it. NOW logs the session
+in plain words.</p>
+<p>Early prototype. MIT. Not affiliated with Anthropic.</p>
+<p>What should it show next?</p>
+</blockquote>
+<h2 id="2-linkedin-english">2. LinkedIn (English)</h2>
+<p><strong>Post here:</strong> <a
+href="https://www.linkedin.com/feed/">linkedin.com/feed</a> → Start a
+post</p>
+<p>Tracked in NJJ-85. Upload <code>paperum-explained.mp4</code> as a
+video. Repo link first.</p>
+<blockquote>
+<p><a
+href="https://github.com/paperum/cc-paperum">https://github.com/paperum/cc-paperum</a></p>
+<p>AI agents understand us. We also need to understand them.</p>
+<p>When Claude Code works, I get a fast stream of code and logs. I can't
+read that fast. Most people can't.</p>
+<p>So I built cc-paperum, an open-source mod. It puts small moving
+pictures beside the chat:</p>
+<p>→ WHAT: the product, as its user sees it → ZOOM: the inside of the
+part that changes now → NOW: what happened, in plain words</p>
+<p>You don't read the code to follow your agent. You watch a picture of
+the problem.</p>
+<p>The name comes from the "Biblia pauperum", the picture Bible for
+people who could not read. Same idea, 600 years later, for code.</p>
+<p>Early prototype. MIT license. Not affiliated with Anthropic. What
+would you want to see while an agent works for you?</p>
+<p>#ClaudeCode #AIAgents #DeveloperTools #OpenSource</p>
+</blockquote>
+<h2 id="3-linkedin-or-facebook-hebrew">3. LinkedIn or Facebook
+(Hebrew)</h2>
+<p><strong>Post here:</strong> <a
+href="https://www.linkedin.com/feed/">linkedin.com/feed</a> · <a
+href="https://www.facebook.com/groups/feed/">your Facebook
+groups</a></p>
+<p>For your Hebrew network, and for Israeli developer groups you are
+already a member of. Upload <code>vertical-9x16.mp4</code>. Read each
+group's rules first.</p>
+<blockquote>
+<p><a
+href="https://github.com/paperum/cc-paperum">https://github.com/paperum/cc-paperum</a></p>
+<p>סוכני AI מבינים אותנו. גם אנחנו צריכים להבין אותם.</p>
+<p>כש-Claude Code עובד, רץ מולי זרם מהיר של קוד ולוגים. אני לא מספיק
+לקרוא.</p>
+<p>אז בניתי את cc-paperum, תוסף קוד פתוח. הוא מצייר תמונות קטנות שזזות,
+ליד הצ'אט:</p>
+<p>← WHAT: המוצר, כמו שהמשתמש רואה אותו ← ZOOM: מה קורה בתוך החלק שמשתנה
+עכשיו ← NOW: מה נעשה, במילים פשוטות</p>
+<p>לא צריך לקרוא את הקוד כדי לעקוב אחרי הסוכן. מסתכלים על תמונה של
+הבעיה.</p>
+<p>השם בא מ-Biblia pauperum, "התנ"ך של העניים": ספר תמונות למי שלא ידע
+לקרוא. אותו רעיון, 600 שנה אחרי, בשביל קוד.</p>
+<p>אב-טיפוס ראשון. רישיון MIT. לא קשור ל-Anthropic. מה הייתם רוצים לראות
+בזמן שסוכן עובד בשבילכם?</p>
+<p>#ClaudeCode #AI #קוד_פתוח</p>
+</blockquote>
+<h2 id="4-reddit-rclaudeai">4. Reddit: r/ClaudeAI</h2>
+<p><strong>Post here:</strong> <a
+href="https://www.reddit.com/r/ClaudeAI/submit">submit</a> · <a
+href="https://www.reddit.com/r/ClaudeAI/about/rules">rules</a></p>
+<p>The biggest Claude forum. Use the project / "built with Claude" flair
+if there is one. Say you made it. Attach
+<code>paperum-explained.gif</code>.</p>
+<p>Title:</p>
+<blockquote>
+<p>I can't read code as fast as Claude Code writes it, so I made it draw
+me pictures instead</p>
+</blockquote>
+<p>Body:</p>
+<blockquote>
+<p>Claude Code understands me. I often don't understand what it is
+doing. Diffs are slow to read and the agent is faster than me.</p>
+<p>So I made <strong>cc-paperum</strong>, a Claude Code mod. It adds
+three small panels beside the chat:</p>
+<ul>
+<li><strong>WHAT</strong>: the product as its user would see it. For
+"create tic tac toe", you see the game.</li>
+<li><strong>ZOOM</strong>: the inside of the part that changes now, as a
+short animation (here: the win check).</li>
+<li><strong>NOW</strong>: a plain-words log of the session.</li>
+</ul>
+<p>It draws with terminal text cells only, so it works in plain Apple
+Terminal.</p>
+<p>Honest notes:</p>
+<ul>
+<li>Early prototype. Needs a wide terminal (~110 columns).</li>
+<li>It makes its own small model calls through Claude Code. A short
+sample session cost $0.0065 at list price. The README has the full
+table.</li>
+<li>Not affiliated with Anthropic. MIT.</li>
+</ul>
+<p>Install: clone, then <code>claude --plugin-dir ./mod</code></p>
+<p><a
+href="https://github.com/paperum/cc-paperum">https://github.com/paperum/cc-paperum</a></p>
+<p>Question for you: what would you want to <em>see</em> while the agent
+works?</p>
+</blockquote>
+<h2 id="5-reddit-rclaudecode">5. Reddit: r/ClaudeCode</h2>
+<p><strong>Post here:</strong> <a
+href="https://www.reddit.com/r/ClaudeCode/submit">submit</a> · <a
+href="https://www.reddit.com/r/ClaudeCode/about/rules">rules</a></p>
+<p>Smaller and more technical than r/ClaudeAI. People there dislike
+launch-style posts, so write it as a "how I built it" story and ask for
+feedback. Attach <code>paperum-explained.gif</code>.</p>
+<p>Title:</p>
+<blockquote>
+<p>How I made Claude Code draw animated diagrams of its own work, using
+only terminal text cells</p>
+</blockquote>
+<p>Body:</p>
+<blockquote>
+<p>I wanted to follow what Claude Code is doing without reading every
+diff. So I built a mod that draws three panels beside the chat. Some
+notes on how it works, in case it helps others building mods:</p>
+<ul>
+<li><strong>Drawing:</strong> only text cells and half-block characters,
+256 colors. No images, no Sixel, so it works in Apple Terminal.</li>
+<li><strong>Smooth motion:</strong> the moving picture (ZOOM) runs on
+its own frame clock, so only that picture is redrawn, not the whole
+pane.</li>
+<li><strong>Pictures:</strong> a small model call turns the current step
+into a short scene. Haiku for ZOOM and the log, Opus for WHAT. A short
+session cost me $0.0065 at list price.</li>
+<li><strong>Per-session colors:</strong> each session gets its own
+accent color, so you can tell tabs apart.</li>
+</ul>
+<p>It's an early prototype (MIT): <a
+href="https://github.com/paperum/cc-paperum">https://github.com/paperum/cc-paperum</a></p>
+<p>What would you change? And has anyone found a good way to test a
+mod's UI without a real session?</p>
+</blockquote>
+<h2 id="6-reddit-rcommandline">6. Reddit: r/commandline</h2>
+<p><strong>Post here:</strong> <a
+href="https://www.reddit.com/r/commandline/submit">submit</a> · <a
+href="https://www.reddit.com/r/commandline/about/rules">rules</a></p>
+<p>Terminal lovers. Lead with how it draws, not with AI. Read the
+subreddit rules first. Attach <code>square-1x1.mp4</code>.</p>
+<p>Title:</p>
+<blockquote>
+<p>Animated diagrams with nothing but text cells and half-blocks (a side
+pane for Claude Code)</p>
+</blockquote>
+<p>Body:</p>
+<blockquote>
+<p>This pane draws small animated diagrams in a plain terminal:
+12x12-pixel icons as half-block characters, boxes, arrows and a dot that
+walks along them. No Sixel or Kitty images, so it runs in Apple
+Terminal.</p>
+<p>It sits next to Claude Code and shows what the agent is working on,
+but the drawing part is plain terminal art.</p>
+<p>Source (MIT): <a
+href="https://github.com/paperum/cc-paperum">https://github.com/paperum/cc-paperum</a></p>
+<p>Happy to talk about the redraw loop. Only the moving picture is
+redrawn each frame.</p>
+</blockquote>
+<h2 id="7-reddit-rvibecoding">7. Reddit: r/vibecoding</h2>
+<p><strong>Post here:</strong> <a
+href="https://www.reddit.com/r/vibecoding/submit">submit</a> · <a
+href="https://www.reddit.com/r/vibecoding/about/rules">rules</a></p>
+<p>People who build with AI and don't always read the code. This is the
+audience the project is for. Read the rules first. Attach
+<code>paperum-explained.gif</code>.</p>
+<p>Title:</p>
+<blockquote>
+<p>For vibe coders: see what your agent is building without reading the
+code</p>
+</blockquote>
+<p>Body:</p>
+<blockquote>
+<p>If you build with Claude Code and don't read every line, this is for
+you.</p>
+<p>cc-paperum adds three small moving panels beside the chat:</p>
+<ul>
+<li><strong>WHAT</strong>: the app you are building, as a user would see
+it</li>
+<li><strong>ZOOM</strong>: a picture of the part the agent is changing
+right now</li>
+<li><strong>NOW</strong>: what happened, in plain words</li>
+</ul>
+<p>Free and open source (MIT). It needs Claude Code and a wide terminal.
+Early prototype, so feedback is very welcome.</p>
+<p><a
+href="https://github.com/paperum/cc-paperum">https://github.com/paperum/cc-paperum</a></p>
+</blockquote>
+<h2 id="8-bluesky">8. Bluesky</h2>
+<p><strong>Post here:</strong> <a
+href="https://bsky.app">bsky.app</a></p>
+<p>Attach <code>square-1x1.mp4</code> and add the alt text.</p>
+<blockquote>
+<p>Claude Code writes code faster than I can read it. So I made it draw
+what it's doing, beside the chat: the product, the part being changed,
+and a plain-words log.</p>
+<p>Terminal text only. Open source.</p>
+<p>github.com/paperum/cc-paperum</p>
+</blockquote>
+<h2 id="9-mastodon">9. Mastodon</h2>
+<p><strong>Post here:</strong> <a
+href="https://fosstodon.org">fosstodon.org</a> (sign up there, or post
+from your own instance)</p>
+<p>Good instance for this: fosstodon.org (open-source people). Attach
+<code>square-1x1.mp4</code> and <strong>add the alt text</strong>
+(people there skip posts without it).</p>
+<blockquote>
+<p>Claude Code writes code faster than I can read it, so I made it draw
+what it's doing.</p>
+<p>cc-paperum is a mod that adds three moving panels beside the chat:
+WHAT (the product), ZOOM (the part being changed), NOW (a plain-words
+log). Only terminal text cells, so it works in Apple Terminal.</p>
+<p>Early prototype, MIT, not affiliated with Anthropic.</p>
+<p><a
+href="https://github.com/paperum/cc-paperum">https://github.com/paperum/cc-paperum</a></p>
+<p>#ClaudeCode #OpenSource #Terminal #TUI #AI</p>
+</blockquote>
+<h2 id="10-threads">10. Threads</h2>
+<p><strong>Post here:</strong> <a
+href="https://www.threads.com">threads.com</a></p>
+<p>Attach <code>vertical-9x16.mp4</code>.</p>
+<blockquote>
+<p>My coding agent works faster than I can read. So I made it draw me
+pictures.</p>
+<p>cc-paperum puts three small moving panels beside the Claude Code
+chat: what the app looks like, what the code is doing inside, and what
+happened, in plain words.</p>
+<p>Open source: github.com/paperum/cc-paperum</p>
+</blockquote>
+<h2 id="11-youtube-shorts">11. YouTube Shorts</h2>
+<p><strong>Post here:</strong> <a
+href="https://www.youtube.com/upload">youtube.com/upload</a></p>
+<p>Upload <code>vertical-9x16.mp4</code>. Shorts has no clickable link
+in the video, so put the link first in the description and in a pinned
+comment.</p>
+<p>Title:</p>
+<blockquote>
+<p>My coding agent draws what it's doing, so I don't read the code
+#shorts</p>
+</blockquote>
+<p>Description:</p>
+<blockquote>
+<p><a
+href="https://github.com/paperum/cc-paperum">https://github.com/paperum/cc-paperum</a></p>
+<p>cc-paperum is an open-source mod for Claude Code. It draws three
+small moving panels beside the chat: WHAT (the app, as a user sees it),
+ZOOM (inside the part being changed), NOW (a plain-words log). Here,
+Claude Code builds a tic tac toe game.</p>
+<p>Not affiliated with Anthropic.</p>
+<p>#ClaudeCode #AI #coding #opensource</p>
+</blockquote>
+<h2 id="12-tiktok">12. TikTok</h2>
+<p><strong>Post here:</strong> <a
+href="https://www.tiktok.com/upload">tiktok.com/upload</a></p>
+<p>Upload <code>vertical-9x16.mp4</code>. Links in captions are not
+clickable. Put the link in your bio and say "link in bio".</p>
+<blockquote>
+<p>My AI agent codes faster than I can read 😅 so I made it draw me
+pictures instead. Left: the game it builds. Middle: what the code does
+inside. Bottom: what happened, in plain words. Free and open source,
+link in bio. #coding #ai #claudecode #programming #opensource</p>
+</blockquote>
+<h2 id="13-instagram-reels">13. Instagram Reels</h2>
+<p><strong>Post here:</strong> <a
+href="https://www.instagram.com">instagram.com</a> → Create → Reel (or
+the phone app)</p>
+<p>Upload <code>vertical-9x16.mp4</code>. Same link problem: link in
+bio.</p>
+<blockquote>
+<p>My AI coding agent works faster than I can read. So I made it draw
+what it's doing. 🖼️</p>
+<p>WHAT: the app, as a user sees it ZOOM: inside the part being changed
+NOW: what happened, in plain words</p>
+<p>Free and open source. Link in bio.</p>
+<p>#coding #ai #claudecode #programming #developer #opensource</p>
+</blockquote>
+<h2 id="14-discord-servers">14. Discord servers</h2>
+<p><strong>Post here:</strong> <a
+href="https://discord.com/servers/r-claudecode-1530578814713856011">r/ClaudeCode
+server</a> · <a href="https://www.anthropic.com/discord">Anthropic
+server</a></p>
+<p>Two servers to try: the r/ClaudeCode Discord, and the official
+Anthropic / Claude server (invite on claude.com). Post only in a
+showcase or "share your project" channel. Attach
+<code>paperum-explained.gif</code>.</p>
+<blockquote>
+<p>Made a small Claude Code mod: moving panels beside the chat that show
+what the task is doing (the product, the part being changed, a
+plain-words log). Text cells only, works in Apple Terminal. Early
+prototype, would love feedback: <a
+href="https://github.com/paperum/cc-paperum">https://github.com/paperum/cc-paperum</a></p>
+</blockquote>
+<hr />
+<h2 id="checklist-before-day-0">Checklist before Day 0</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />GitHub social preview set to
+<code>social-preview.png</code> (so links on every network show the
+panels).</label></li>
+<li><label><input type="checkbox" />GitHub topics added (see
+promotion.md).</label></li>
+<li><label><input type="checkbox" />Watch <code>vertical-9x16.mp4</code>
+and <code>square-1x1.mp4</code> once to the end, for private
+text.</label></li>
+<li><label><input type="checkbox" />Decide: post from your own accounts
+or make project accounts (bio and picture above).</label></li>
+<li><label><input type="checkbox" />For TikTok, Instagram and YouTube:
+the repo link is in your bio.</label></li>
+<li><label><input type="checkbox" />Ready answers for comments: see
+promotion.md, "Ready answers for comments".</label></li>
+</ul>
+<script>
+document.querySelectorAll('blockquote').forEach(q=>{
+  q.setAttribute('dir','auto');
+  const b=document.createElement('button');b.className='copy';b.textContent='Copy';
+  b.onclick=()=>{const c=q.cloneNode(true);c.querySelector('.copy').remove();
+    navigator.clipboard.writeText(c.innerText.trim()).then(()=>{b.textContent='Copied';b.classList.add('ok');setTimeout(()=>{b.textContent='Copy';b.classList.remove('ok')},1500)})};
+  q.prepend(b)});
+const media=/^(?:docs\/media\/)?([\w.-]+\.(mp4|gif|png))$/;
+document.querySelectorAll('code').forEach(c=>{
+  const m=c.textContent.match(media); if(!m||c.closest('a'))return;
+  const a=document.createElement('a');a.href='media/'+m[1];a.target='_blank';c.replaceWith(a);a.appendChild(c);
+  if(a.closest('table')&&a.closest('td')===a.closest('tr').cells[0]&&document.querySelector('h2').nextElementSibling){
+    const first=a.closest('table')===document.querySelectorAll('table')[0];
+    if(first){const t=m[2]==='mp4'?document.createElement('video'):document.createElement('img');
+      t.src='media/'+m[1];t.className='thumb';if(m[2]==='mp4'){t.muted=true;t.loop=true;t.autoplay=true;t.playsInline=true}
+      a.parentNode.appendChild(t)}}
+});
+document.querySelectorAll('a[href^="http"]').forEach(a=>a.target='_blank');
+</script>
+</body>
+</html>
