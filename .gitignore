@@ -8,3 +8,6 @@ evals/blind/
 
 # Runtime files written by the mod
 .claude/
+
+# ZOOM eval: real session text and model replies
+evals/zoom/data/

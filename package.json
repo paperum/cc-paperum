@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "eval": "node evals/run.js",
-    "blind": "node evals/blind.js"
+    "blind": "node evals/blind.js",
+    "eval:zoom": "node evals/zoom/run.js",
+    "eval:zoom:compare": "node evals/zoom/compare.js"
   },
   "engines": {
     "node": ">=20"

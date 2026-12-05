@@ -1,0 +1,875 @@
+{
+ "name": "after",
+ "dir": "mod/hooks",
+ "samples": 2,
+ "at": "2026-12-05T08:45:31.673Z",
+ "rows": [
+  {
+   "name": "done",
+   "guess": 1,
+   "picked": 1,
+   "look": 3,
+   "hash": "c1f602c117",
+   "human": "",
+   "flagged": false,
+   "odd": [
+    "Jagged stair-step edges, flat single green, no shading or outline, short left arm",
+    "Jagged stair-step edges, flat single green, short left arm, no shading or outline"
+   ],
+   "guesses": [
+    "green checkmark",
+    "green checkmark"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "fail",
+   "guess": 1,
+   "picked": 1,
+   "look": 2.5,
+   "hash": "d01dd6420d",
+   "human": "",
+   "flagged": false,
+   "odd": [
+    "Plain flat red X, jagged uneven stair-steps, no shading or outline, off-center with empty space",
+    "Plain flat red X, jagged uneven diagonals, no shading or outline, thick center blob"
+   ],
+   "guesses": [
+    "red X mark",
+    "red X mark"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "stop",
+   "guess": 0.5,
+   "picked": 1,
+   "look": 3,
+   "hash": "338e690158",
+   "human": "",
+   "flagged": false,
+   "odd": [
+    "Flat red circle with no shading or outline; bars are thin, unevenly spaced, plain.",
+    "Flat red circle with no shading or outline; bars are plain and off-center."
+   ],
+   "guesses": [
+    "No entry sign",
+    "No entry sign"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "doc",
+   "guess": 1,
+   "picked": 1,
+   "look": 3,
+   "hash": "ae64715a28",
+   "human": "",
+   "flagged": false,
+   "odd": [
+    "Folded corner is crude and dark; text lines uneven, flat gray, lots of empty margin.",
+    "Folded corner is muddy and dark; text lines uneven, gray-on-white low contrast, no outline."
+   ],
+   "guesses": [
+    "document file",
+    "document file"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "person",
+   "guess": 1,
+   "picked": 1,
+   "look": 2,
+   "hash": "94c067299f",
+   "human": "",
+   "flagged": false,
+   "odd": [
+    "Blocky face, no neck definition, flat shirt, tiny eyes, stray side pixels, empty space",
+    "Face is flat and blocky, no shading, tiny eyes, no neck definition, lots of empty space."
+   ],
+   "guesses": [
+    "User person",
+    "User person icon"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "model",
+   "guess": 1,
+   "picked": 1,
+   "look": 2,
+   "hash": "09610e2338",
+   "human": "",
+   "flagged": false,
+   "odd": [
+    "Flat gray, no shading or outline; floating mouth bar, tiny antenna, awkward base, too much empty space.",
+    "Flat gray, no shading or outline; tiny antenna, blocky body, awkward base, lots of empty space."
+   ],
+   "guesses": [
+    "robot",
+    "Robot"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "loop",
+   "guess": 1,
+   "picked": 1,
+   "look": 2,
+   "hash": "196267ba6b",
+   "human": "",
+   "flagged": false,
+   "odd": [
+    "Ragged, uneven ring with jagged steps, gaps, stray blocks; flat single color, no shading.",
+    "Ragged, uneven ring with jagged steps, gaps, flat single color, no shading or outline."
+   ],
+   "guesses": [
+    "refresh arrow",
+    "refresh arrow"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "money",
+   "guess": 1,
+   "picked": 1,
+   "look": 3,
+   "hash": "e8b81205e4",
+   "human": "",
+   "flagged": false,
+   "odd": [
+    "Dollar sign is blocky and hard to read; flat fill, no highlight or outline shading.",
+    "Dollar sign is blocky and hard to read; flat fill, no highlight or outline shading"
+   ],
+   "guesses": [
+    "gold dollar coin",
+    "gold dollar coin"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "bug",
+   "guess": 1,
+   "picked": 1,
+   "look": 2.5,
+   "hash": "9210efa205",
+   "human": "",
+   "flagged": false,
+   "odd": [
+    "Flat red blob, stray gray pixels, no shading, asymmetrical legs, weak head and spots",
+    "Flat red body, stray gray pixels uneven, no shading or black spots, off-center"
+   ],
+   "guesses": [
+    "red ladybug",
+    "red ladybug"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "fire",
+   "guess": 1,
+   "picked": 1,
+   "look": 3,
+   "hash": "b4da50a18d",
+   "human": "",
+   "flagged": false,
+   "odd": [
+    "Flame is clear but blocky, jagged tips uneven, little shading, lots of empty space.",
+    "Flame is small with blocky silhouette; limited shading, lots of empty space around."
+   ],
+   "guesses": [
+    "flame",
+    "Flame"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "time",
+   "guess": 1,
+   "picked": 1,
+   "look": 3,
+   "hash": "381c8f91b5",
+   "human": "",
+   "flagged": false,
+   "odd": [
+    "Clock hands are crude and off-center; face is plain, low contrast gray shading, no outline.",
+    "Clock hands are crude and off-center; plain flat gray, little shading or outline"
+   ],
+   "guesses": [
+    "clock",
+    "clock"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "gear",
+   "guess": 1,
+   "picked": 1,
+   "look": 3,
+   "hash": "927128463a",
+   "human": "redrawn: needs a human look",
+   "flagged": false,
+   "odd": [
+    "Gear is blocky and flat gray; thin side teeth look disconnected, no shading or outline",
+    "Gear is blocky with uneven spokes, flat gray, no shading, small in the frame"
+   ],
+   "guesses": [
+    "gear",
+    "gear"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "server",
+   "guess": 1,
+   "picked": 1,
+   "look": 3,
+   "hash": "fa6cc6eb5c",
+   "human": "",
+   "flagged": false,
+   "odd": [
+    "Bottom server unit is cut off and shorter; flat gray, lots of empty space around.",
+    "Bottom server unit is cut off and mismatched; lots of empty space, flat colors."
+   ],
+   "guesses": [
+    "Server rack",
+    "server rack"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "code",
+   "guess": 1,
+   "picked": 1,
+   "look": 2,
+   "hash": "086ae5766d",
+   "human": "redrawn: needs a human look",
+   "flagged": false,
+   "odd": [
+    "Code symbol is sparse, scattered pixels; slash is broken; large empty space; flat gray header.",
+    "Code symbol is sparse and fragmented; slash is broken, brackets tiny, lots of empty space."
+   ],
+   "guesses": [
+    "code window",
+    "code window"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "terminal",
+   "guess": 1,
+   "picked": 1,
+   "look": 2,
+   "hash": "f87419dcd9",
+   "human": "redrawn: needs a human look",
+   "flagged": false,
+   "odd": [
+    "Disjointed green blocks, unreadable subject, flat single color, scattered diagonal pieces, lots of empty space.",
+    "Disjointed green blocks, no clear subject, jagged diagonal, flat single color, lots of empty space"
+   ],
+   "guesses": [
+    "terminal prompt",
+    "terminal prompt"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "browser",
+   "guess": 1,
+   "picked": 1,
+   "look": 3,
+   "hash": "c9f2aa2878",
+   "human": "redrawn: needs a human look",
+   "flagged": false,
+   "odd": [
+    "Plain browser window; tiny colored dots look stray, content lines sparse and low contrast",
+    "Plain browser window; tiny colored dots look stray, content lines sparse and uneven"
+   ],
+   "guesses": [
+    "browser window",
+    "browser window"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "database",
+   "guess": 1,
+   "picked": 1,
+   "look": 3,
+   "hash": "58ee892590",
+   "human": "redrawn: needs a human look",
+   "flagged": false,
+   "odd": [
+    "Plain blue cylinder with faint face-like marks; flat shading, ambiguous subject, little detail.",
+    "Plain blue cylinder with a sleepy face; flat shading, little detail, unclear subject."
+   ],
+   "guesses": [
+    "database cylinder",
+    "database cylinder"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "board",
+   "guess": 1,
+   "picked": 1,
+   "look": 2,
+   "hash": "77e1159651",
+   "human": "",
+   "flagged": false,
+   "odd": [
+    "Plain checkerboard of two flat tones; no recognizable subject, irregular horizontal bands, no outline or shading.",
+    "Plain checkerboard of two flat tones; no recognizable subject, irregular row gaps, no shading or outline."
+   ],
+   "guesses": [
+    "checkerboard pattern",
+    "checkered board"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "game",
+   "guess": 1,
+   "picked": 1,
+   "look": 3,
+   "hash": "725300cfd9",
+   "human": "",
+   "flagged": false,
+   "odd": [
+    "Flat single purple tone, no shading or outline; tiny legs; buttons small and cramped.",
+    "Flat single purple tone, no shading or outline; small face buttons are noisy; feet look stubby."
+   ],
+   "guesses": [
+    "game controller",
+    "Game controller"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "lock",
+   "guess": 1,
+   "picked": 1,
+   "look": 3,
+   "hash": "d1829a4a0a",
+   "human": "",
+   "flagged": false,
+   "odd": [
+    "Flat yellow body, no shading or outline; shackle thin gray and plain, keyhole simplistic",
+    "Flat yellow body, shackle gray and thin, no shading or outline, keyhole plain"
+   ],
+   "guesses": [
+    "padlock",
+    "padlock"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "search",
+   "guess": 1,
+   "picked": 1,
+   "look": 3,
+   "hash": "6e4249d513",
+   "human": "redrawn: needs a human look",
+   "flagged": false,
+   "odd": [
+    "Handle is blocky and jagged, lens lacks shading, gray rim uneven, no outline contrast",
+    "Handle is blocky and jagged; lens lacks shading depth; gray rim uneven; lots of empty space"
+   ],
+   "guesses": [
+    "magnifying glass",
+    "magnifying glass"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "chart",
+   "guess": 1,
+   "picked": 1,
+   "look": 3,
+   "hash": "3708802931",
+   "human": "",
+   "flagged": false,
+   "odd": [
+    "Flat saturated bars, no shading or outline; axis lines gray and plain, empty margins.",
+    "Flat saturated bars, no shading or outline; axis lines thin gray; empty space around chart"
+   ],
+   "guesses": [
+    "bar chart",
+    "bar chart"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "folder",
+   "guess": 1,
+   "picked": 1,
+   "look": 3,
+   "hash": "482a5c4c8c",
+   "human": "",
+   "flagged": false,
+   "odd": [
+    "Flat yellow fill with no shading or highlights; plain folder, tab slightly awkward, small.",
+    "Flat two-tone yellow, no highlights or shading; folder is plain and slightly off-center."
+   ],
+   "guesses": [
+    "yellow folder",
+    "yellow folder"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "message",
+   "guess": 1,
+   "picked": 1,
+   "look": 3,
+   "hash": "cdf576c4ab",
+   "human": "",
+   "flagged": false,
+   "odd": [
+    "Plain flat blue, no shading or outline; tail jagged; text lines uneven; lots of empty space",
+    "Plain flat blue bubble, tail is jagged and off-center, no shading or outline"
+   ],
+   "guesses": [
+    "speech bubble",
+    "chat bubble"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "network",
+   "guess": 0.5,
+   "picked": 0,
+   "look": 2,
+   "hash": "eb0ac2e9ae",
+   "human": "",
+   "flagged": true,
+   "odd": [
+    "Flat blocky nodes, thin dotted gray lines, no shading, small and sparse with empty space",
+    "Flat blocky nodes, thin dotted gray connectors, lots of empty space, no shading or detail"
+   ],
+   "guesses": [
+    "tree hierarchy diagram",
+    "tree hierarchy diagram"
+   ],
+   "mistakenFor": [
+    "branch",
+    "branch"
+   ]
+  },
+  {
+   "name": "flag",
+   "guess": 1,
+   "picked": 1,
+   "look": 2,
+   "hash": "ccb500bfb2",
+   "human": "",
+   "flagged": false,
+   "odd": [
+    "Flag is flat red, blocky, no shading or outline; pole plain gray, awkward stepped shape.",
+    "Flag is flat red with jagged tip, no shading or outline; pole plain gray, empty space."
+   ],
+   "guesses": [
+    "red flag",
+    "red flag"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "package",
+   "guess": 0.5,
+   "picked": 1,
+   "look": 2,
+   "hash": "db6f15955e",
+   "human": "",
+   "flagged": false,
+   "odd": [
+    "Flat, ambiguous chest shape; no shading or outline, yellow strap odd, lots of empty space",
+    "Flat, vague chest/box; no shading or outline, yellow clasp awkward, lots of empty space"
+   ],
+   "guesses": [
+    "treasure chest",
+    "treasure chest"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "branch",
+   "guess": 1,
+   "picked": 1,
+   "look": 2,
+   "hash": "6d998b2175",
+   "human": "",
+   "flagged": false,
+   "odd": [
+    "Abstract node graph; thin gray lines, disconnected orange blocks, lots of empty space, unclear meaning",
+    "Abstract node graph; thin gray lines, disjointed orange blocks, unclear meaning, lots of empty space"
+   ],
+   "guesses": [
+    "git branch",
+    "git branch"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "warning",
+   "guess": 1,
+   "picked": 1,
+   "look": 3,
+   "hash": "c2ce42930e",
+   "human": "",
+   "flagged": false,
+   "odd": [
+    "Stair-stepped triangle is blocky; no outline or shading; exclamation mark is cramped, with a noisy gap.",
+    "Stair-stepped triangle is blocky; no outline or shading; exclamation mark is thin and crude."
+   ],
+   "guesses": [
+    "warning triangle",
+    "warning triangle"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "idea",
+   "guess": 1,
+   "picked": 1,
+   "look": 3,
+   "hash": "02cd0f9ef0",
+   "human": "",
+   "flagged": false,
+   "odd": [
+    "Flat yellow bulb, no shading or outline; base is plain gray, bulb small in empty space.",
+    "Flat yellow bulb with no shading or outline; base is plain gray; lots of empty space."
+   ],
+   "guesses": [
+    "light bulb",
+    "light bulb"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "bolt",
+   "guess": 1,
+   "picked": 1,
+   "look": 3,
+   "hash": "09de322d09",
+   "human": "",
+   "flagged": false,
+   "odd": [
+    "Jagged stair-step edges, flat single yellow with no shading or outline, bolt slightly lopsided",
+    "Jagged stair-step edges, flat single yellow with no shading or outline; bolt slightly lopsided."
+   ],
+   "guesses": [
+    "lightning bolt",
+    "lightning bolt"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "list",
+   "guess": 1,
+   "picked": 1,
+   "look": 3,
+   "hash": "271f6be1be",
+   "human": "redrawn: needs a human look",
+   "flagged": false,
+   "odd": [
+    "Clipboard is plain; green lines uneven, gray block at bottom left looks stray, little shading",
+    "Clipboard is readable but plain; green marks uneven, gray bits stray, little shading"
+   ],
+   "guesses": [
+    "clipboard with checklist",
+    "clipboard checklist"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "test",
+   "guess": 1,
+   "picked": 1,
+   "look": 3,
+   "hash": "1a07972505",
+   "human": "",
+   "flagged": false,
+   "odd": [
+    "Flat gray flask with little shading; bubbles sparse, outline lacking, bottom edge blocky.",
+    "Flat gray flask with little shading; bubbles sparse, neck bulky, no outline or highlights."
+   ],
+   "guesses": [
+    "green potion flask",
+    "green potion flask"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "cloud",
+   "guess": 1,
+   "picked": 1,
+   "look": 2,
+   "hash": "140497d7d6",
+   "human": "redrawn: needs a human look",
+   "flagged": false,
+   "odd": [
+    "Flat single-color blob, cloud/crown ambiguous, no shading or outline, detached bottom bar, lots of empty space",
+    "Flat single-color blob, vague cloud shape, no shading or outline, detached bottom bar, lots of empty space"
+   ],
+   "guesses": [
+    "cloud",
+    "cloud"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "image",
+   "guess": 0.5,
+   "picked": 1,
+   "look": 2,
+   "hash": "2f77d67cb5",
+   "human": "",
+   "flagged": false,
+   "odd": [
+    "Ambiguous landscape; crude green blob, stray yellow pixels at corner, flat colors, no shading.",
+    "Ambiguous landscape; stray yellow pixels at corner, flat green blob, thick gray frame, no shading"
+   ],
+   "guesses": [
+    "Green landscape painting",
+    "Green tank on landscape"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "play",
+   "guess": 1,
+   "picked": 1,
+   "look": 2,
+   "hash": "b37781d5a0",
+   "human": "",
+   "flagged": false,
+   "odd": [
+    "Flat single green triangle, jagged stair edges, no shading or outline, ambiguous meaning",
+    "Flat single-color jagged triangle, uneven stair-steps, no shading or outline, off-center, lots of empty space"
+   ],
+   "guesses": [
+    "Green play button",
+    "Green play button"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "trash",
+   "guess": 1,
+   "picked": 1,
+   "look": 3,
+   "hash": "81a79a507d",
+   "human": "",
+   "flagged": false,
+   "odd": [
+    "Flat single gray tone, no shading; lid and handle simple; bin body blocky, lacks detail",
+    "Flat single gray, no shading or highlights; lid and handle plain, bin slightly blocky"
+   ],
+   "guesses": [
+    "trash can",
+    "trash can"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "eye",
+   "guess": 1,
+   "picked": 1,
+   "look": 3,
+   "hash": "a467c74e44",
+   "human": "",
+   "flagged": false,
+   "odd": [
+    "Small eye with lots of empty space; flat colors, blocky pupil, no outline or shading",
+    "Plain eye, wide and flat; small within canvas, gray edges look muddy, little shading."
+   ],
+   "guesses": [
+    "Eye",
+    "Eye"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "shield",
+   "guess": 1,
+   "picked": 1,
+   "look": 2,
+   "hash": "4b01180fcf",
+   "human": "",
+   "flagged": false,
+   "odd": [
+    "Checkmark is jagged and unreadable; flat blue shield lacks outline, shading, and detail.",
+    "Shield with unclear checkmark; white pixels scattered, jagged, low contrast, flat single blue fill."
+   ],
+   "guesses": [
+    "Blue shield with checkmark",
+    "Shield with checkmark"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "pin",
+   "guess": 1,
+   "picked": 1,
+   "look": 3,
+   "hash": "181830f361",
+   "human": "",
+   "flagged": false,
+   "odd": [
+    "Map pin is blobby with unclear white glyph, no outline or shading, gray base bar plain",
+    "Pin shape is blocky with no shading or outline; inner white glyph unclear; gray base is flat."
+   ],
+   "guesses": [
+    "Red map pin with bug",
+    "Red map pin with bug"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "trophy",
+   "guess": 1,
+   "picked": 1,
+   "look": 3,
+   "hash": "5c8cd9aff4",
+   "human": "",
+   "flagged": false,
+   "odd": [
+    "Flat single yellow, no shading or outline; handles blocky, stem thin, base dull, off-center.",
+    "Flat single yellow, no shading or outline; handles blocky, cup tapers jaggedly, base dull."
+   ],
+   "guesses": [
+    "golden trophy",
+    "gold trophy"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "puzzle",
+   "guess": 1,
+   "picked": 1,
+   "look": 2,
+   "hash": "fd47f8721a",
+   "human": "",
+   "flagged": false,
+   "odd": [
+    "Flat single green blob, unclear subject, no shading or outline, stray protrusions",
+    "Flat single green blob, unreadable shape, no shading or outline, stray protrusions."
+   ],
+   "guesses": [
+    "puzzle piece",
+    "puzzle piece"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "pen",
+   "guess": 1,
+   "picked": 1,
+   "look": 3,
+   "hash": "e3a19ddd4b",
+   "human": "",
+   "flagged": false,
+   "odd": [
+    "Pencil is plain, lacks outline and shading; tip and eraser ambiguous, jagged diagonal",
+    "Pencil lacks shading and outline; tip and eraser ambiguous, jagged red flame-like end."
+   ],
+   "guesses": [
+    "yellow pencil",
+    "yellow pencil"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "funnel",
+   "guess": 1,
+   "picked": 1,
+   "look": 3,
+   "hash": "41a92074ee",
+   "human": "",
+   "flagged": false,
+   "odd": [
+    "Flat single orange, no shading or outline; stem has a small gap line; plain funnel",
+    "Flat single orange, no shading or outline; stem has a stray stepped bottom, jagged funnel sides."
+   ],
+   "guesses": [
+    "orange funnel",
+    "orange funnel"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "book",
+   "guess": 1,
+   "picked": 1,
+   "look": 3,
+   "hash": "737993070f",
+   "human": "redrawn: needs a human look",
+   "flagged": false,
+   "odd": [
+    "Flat colors, no outline or shading; book reads simple, spine heavy, base blocky.",
+    "Flat colors, no shading or outline; book reads simple, spine stark, lots of empty space"
+   ],
+   "guesses": [
+    "open book",
+    "open book"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "mail",
+   "guess": 1,
+   "picked": 1,
+   "look": 2,
+   "hash": "4bc55e4e63",
+   "human": "",
+   "flagged": false,
+   "odd": [
+    "Envelope flap is faint and broken; stray gray pixels, red badge crude, low contrast.",
+    "Envelope flap is faint and broken; red badge is stray; low contrast, gray lines uneven"
+   ],
+   "guesses": [
+    "Email notification",
+    "Email envelope with notification"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "people",
+   "guess": 1,
+   "picked": 1,
+   "look": 2,
+   "hash": "0d5977e4e6",
+   "human": "",
+   "flagged": false,
+   "odd": [
+    "Two figures instead of one icon; no arms, blocky bodies, flat colors, no shading, empty space.",
+    "Two figures, not one icon; no arms, blocky torsos, faces crude, much empty space"
+   ],
+   "guesses": [
+    "Two users",
+    "two users"
+   ],
+   "mistakenFor": []
+  },
+  {
+   "name": "keyboard",
+   "guess": 1,
+   "picked": 1,
+   "look": 2.5,
+   "hash": "d9095aec85",
+   "human": "",
+   "flagged": false,
+   "odd": [
+    "Keys are noisy, uneven checker-like dots; flat gray, low contrast, no outline or shading.",
+    "Flat gray keyboard; key pattern irregular and low contrast, no shading or outline, sits off-center."
+   ],
+   "guesses": [
+    "Keyboard",
+    "Computer keyboard"
+   ],
+   "mistakenFor": []
+  }
+ ]
+}

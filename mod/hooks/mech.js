@@ -4,7 +4,7 @@
 import { clean } from './slots.js';
 import { cl, ez, isWide, lerp, ph } from './canvas.js';
 import { big, bigWidth, chip, icon, stamp } from './visual.js';
-import { fitPic, pic, picList, PIC_W } from './pic.js';
+import { fitPic, guessPic, pic, picList, PIC_W } from './pic.js';
 
 const STATES = { hide: null, off: ['○', 'dim'], on: ['●', ''], new: ['+', 'cyan'], ok: ['✓', 'green'], bad: ['✗', 'red'] };
 const SAY = 34, BEAT = 60, MAX_BEATS = 8;
@@ -101,7 +101,7 @@ const mechFormat = [
   ...DECIDE_KINDS,
   'States: hide (appears when a beat first uses it), off, on, new, ok, bad.',
   `At most ${MAX_PARTS} parts, one per grid cell (${COLS} columns, ${ROWS} rows), and at most ${MAX_BEATS} beats. Every beat field is optional. "flow" sends a token through a pipe. "set" changes a part: numbers move smoothly to the new value. 2 to 4 facts; each fact is shown by a beat that makes a part act. One beat is one action on one or two parts; the viewer watches only those. The drawing carries the story, the words only name it: few words everywhere.`,
-  `Each part shows what it is as one color picture, "pic", from this list: ${picList}. Use "none" when none fits. The pictures let the machine be read without words.`,
+  `Each part shows what it is as one color picture, "pic", from this list: ${picList}. Always pick the closest picture, even when it fits only loosely. The pictures let the machine be read without words.`,
 ].join('\n');
 
 // history = the earlier asks and answers of the session, oldest first. whole = draw the task map:
@@ -290,7 +290,7 @@ export function fitMech(text, map = false) {
     if (!full.trim()) continue;
     taken.add(`${col},${row}`);
     const ic = emoji(p.icon);
-    parts.push({ id: p.id, kind, label: full, pic: fitPic(p.pic), col, row, state: p.state in STATES ? p.state : 'on', files: list(p.files, 4, (x) => txt(x, 80)) ?? [], v: { ...START[kind], ...params(kind, p, notes) }, ...(ic ? { icon: ic } : {}) });
+    parts.push({ id: p.id, kind, label: full, pic: fitPic(p.pic) ?? guessPic(full, kind, p.icon), col, row, state: p.state in STATES ? p.state : 'on', files: list(p.files, 4, (x) => txt(x, 80)) ?? [], v: { ...START[kind], ...params(kind, p, notes) }, ...(ic ? { icon: ic } : {}) });
   }
   // A label may run into the next cell when that cell is empty.
   for (const p of parts) {
@@ -664,9 +664,12 @@ export function mechScene(cv, t, m) {
     const now = i === cur;
     // Look first (0 to 0.25), then act (0.25 to 0.7), then hold.
     const k = now ? ez(ph(q, 0.25, 0.7)) : 1;
+    // The picture builds up: a part that has acted keeps its color. A beat change only lights the new parts,
+    // and nothing goes grey at once (that was a flash of 100 to 350 cells in one tick). The yellow corners and
+    // the solid name still mark the part of the current beat.
+    for (const id of [b.at, ...(b.flow ?? []), ...Object.keys(b.set ?? {})]) if (id) act.add(id);
     if (now) {
       focus = b.at;
-      for (const id of [b.at, ...(b.flow ?? []), ...Object.keys(b.set ?? {})]) if (id) act.add(id);
       for (const id of Object.keys(b.set ?? {})) old[id] = { ...val[id] };
     }
     if (b.at) show(b.at);

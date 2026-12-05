@@ -1,0 +1,14 @@
+{
+ "note": "Pictures a person called strange, by the hash of the drawing they saw (2026-12-05: 'the shape, in gear; the colours, in code'). A flag holds while that drawing is unchanged. A redrawn picture shows as needing a new human look. The model look score is not trusted for this: it found 0 of these 8. 2026-12-05, sheet 2: book, browser, list still strange; the other 7 redraws passed.",
+ "strange": {
+  "gear": "d0e8feb1e6",
+  "code": "d7ceb6e49a",
+  "terminal": "8f9955cde4",
+  "browser": "1dd0c94549",
+  "database": "e31d2e4e95",
+  "search": "d9e23ec368",
+  "cloud": "9addc8a987",
+  "book": "0a7b3aeddf",
+  "list": "78ae9a8660"
+ }
+}
