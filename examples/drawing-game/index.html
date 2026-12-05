@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quick Draw</title>
+<style>
+  :root { --bg: #fdf6ec; --ink: #2b2b33; --card: #fff; --accent: #ff6b5b; --ok: #2fbf71; --line: #e8dccb; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.4 system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; padding: 16px; gap: 12px; }
+  h1 { margin: 0; font-size: 28px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; }
+  .word { font-size: 24px; font-weight: 700; background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 6px 16px; }
+  .word b { color: var(--accent); }
+  .time { font-size: 24px; font-weight: 700; min-width: 70px; text-align: center; }
+  .time.low { color: var(--accent); animation: pulse .5s infinite alternate; }
+  @keyframes pulse { to { transform: scale(1.15); } }
+  .score { font-weight: 700; }
+  canvas { background: #fff; border: 3px solid var(--ink); border-radius: 16px; touch-action: none; cursor: crosshair; width: min(640px, 100%); aspect-ratio: 4 / 3; }
+  .swatch { width: 34px; height: 34px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 2px var(--line); cursor: pointer; }
+  .swatch.on { box-shadow: 0 0 0 3px var(--ink); transform: scale(1.12); }
+  button { font: inherit; font-weight: 600; border: 0; border-radius: 12px; padding: 8px 14px; background: var(--card); box-shadow: 0 0 0 2px var(--line); cursor: pointer; }
+  button:hover { box-shadow: 0 0 0 2px var(--ink); }
+  button.on { background: var(--ink); color: #fff; }
+  button.go { background: var(--accent); color: #fff; box-shadow: none; font-size: 18px; padding: 10px 22px; }
+  .size { display: flex; align-items: center; gap: 6px; }
+  .gallery { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 680px; }
+  .gallery figure { margin: 0; background: var(--card); border-radius: 12px; padding: 6px; box-shadow: 0 0 0 2px var(--line); text-align: center; font-size: 13px; animation: pop .3s; }
+  .gallery img { width: 120px; display: block; border-radius: 8px; }
+  @keyframes pop { from { transform: scale(.5); opacity: 0; } }
+  .done { position: fixed; inset: 0; display: none; place-items: center; background: #0006; }
+  .done.show { display: grid; }
+  .done div { background: var(--card); border-radius: 20px; padding: 24px 32px; text-align: center; font-size: 22px; }
+</style>
+</head>
+<body>
+  <h1>🎨 Quick Draw</h1>
+
+  <div class="bar">
+    <span class="word">Draw: <b id="word">…</b></span>
+    <span class="time" id="time">⏱ 30</span>
+    <span class="score" id="score">🖼 0</span>
+  </div>
+
+  <canvas id="pad" width="800" height="600"></canvas>
+
+  <div class="bar" id="colors"></div>
+
+  <div class="bar">
+    <label class="size">✏️ <input id="size" type="range" min="2" max="40" value="8"></label>
+    <button id="eraser">🧽 Eraser</button>
+    <button id="undo">↩️ Undo</button>
+    <button id="clear">🗑 Clear</button>
+    <button id="done" class="go">✅ Done</button>
+    <button id="skip">⏭ Skip</button>
+  </div>
+
+  <div class="gallery" id="gallery"></div>
+
+  <div class="done" id="popup"><div><p id="msg"></p><button class="go" id="next">Next word ▶</button></div></div>
+
+<script>
+const WORDS = ['cat', 'house', 'sun', 'tree', 'fish', 'car', 'flower', 'rocket', 'pizza', 'robot', 'boat', 'apple',
+  'dog', 'star', 'cake', 'snowman', 'bird', 'ice cream', 'castle', 'rainbow', 'dragon', 'guitar', 'umbrella', 'monster'];
+const COLORS = ['#2b2b33', '#ff6b5b', '#ffb020', '#ffe14d', '#2fbf71', '#38a3ff', '#8a5cff', '#ff7ac6', '#8b5a2b', '#ffffff'];
+const SECONDS = 30;
+
+const pad = document.getElementById('pad'), ctx = pad.getContext('2d');
+const $ = (id) => document.getElementById(id);
+let color = COLORS[0], erasing = false, drawing = false, last = null;
+let history = [], left = SECONDS, timer = null, word = '', count = 0, deck = [];
+
+// Colors
+COLORS.forEach((c, i) => {
+  const s = document.createElement('div');
+  s.className = 'swatch' + (i === 0 ? ' on' : '');
+  s.style.background = c;
+  s.onclick = () => { color = c; setEraser(false); document.querySelectorAll('.swatch').forEach((x) => x.classList.toggle('on', x === s)); };
+  $('colors').append(s);
+});
+const setEraser = (on) => { erasing = on; $('eraser').classList.toggle('on', on); };
+$('eraser').onclick = () => setEraser(!erasing);
+
+// Drawing
+function blank() { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, pad.width, pad.height); }
+function at(e) { const r = pad.getBoundingClientRect(); return [(e.clientX - r.left) * pad.width / r.width, (e.clientY - r.top) * pad.height / r.height]; }
+function line(a, b) {
+  ctx.strokeStyle = erasing ? '#fff' : color;
+  ctx.lineWidth = +$('size').value * (erasing ? 2 : 1);
+  ctx.lineCap = ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.stroke();
+}
+pad.addEventListener('pointerdown', (e) => {
+  if (!timer) return;
+  history.push(ctx.getImageData(0, 0, pad.width, pad.height));
+  if (history.length > 30) history.shift();
+  drawing = true; last = at(e); line(last, last); pad.setPointerCapture(e.pointerId);
+});
+pad.addEventListener('pointermove', (e) => { if (!drawing) return; const p = at(e); line(last, p); last = p; });
+['pointerup', 'pointercancel'].forEach((t) => pad.addEventListener(t, () => { drawing = false; }));
+
+$('undo').onclick = () => { if (history.length) ctx.putImageData(history.pop(), 0, 0); };
+$('clear').onclick = () => { history.push(ctx.getImageData(0, 0, pad.width, pad.height)); blank(); };
+
+// Rounds
+function nextWord() {
+  if (!deck.length) deck = [...WORDS].sort(() => Math.random() - 0.5);
+  return deck.pop();
+}
+function start() {
+  $('popup').classList.remove('show');
+  word = nextWord(); $('word').textContent = word;
+  blank(); history = []; left = SECONDS; tick();
+  clearInterval(timer); timer = setInterval(tick, 1000);
+}
+function tick() {
+  $('time').textContent = '⏱ ' + left;
+  $('time').classList.toggle('low', left <= 5);
+  if (left-- <= 0) finish('⏰ Time is up!');
+}
+function finish(msg) {
+  clearInterval(timer); timer = null; drawing = false;
+  count++; $('score').textContent = '🖼 ' + count;
+  const f = document.createElement('figure');
+  f.innerHTML = `<img alt=""><figcaption></figcaption>`;
+  f.querySelector('img').src = pad.toDataURL('image/png');
+  f.querySelector('figcaption').textContent = word;
+  $('gallery').prepend(f);
+  $('msg').textContent = `${msg} Your ${word} is in the gallery.`;
+  $('popup').classList.add('show');
+}
+$('done').onclick = () => { if (timer) finish('🎉 Nice!'); };
+$('skip').onclick = () => { if (timer) start(); };
+$('next').onclick = start;
+
+start();
+</script>
+</body>
+</html>
