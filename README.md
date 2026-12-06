@@ -79,7 +79,7 @@ The mod makes its own small model calls. They count as extra tokens next to your
 | Part | Model | List price per 1M tokens |
 |---|---|---|
 | Task pictures (ZOOM), session map, NOW log | Haiku 5.5 | $0.10 in, $0.50 out |
-| WHAT, meme fill | Opus 5.5 | $4 in, $20 out |
+
 
 Cache reads cost 0.1x and cache writes 1.25x of the input price.
 
