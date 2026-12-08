@@ -1,0 +1,97 @@
+<!doctype html>
+<html dir="rtl" lang="he">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>האם ZOOM מוסיף מידע</title>
+<style>
+  :root { --bg: #fafaf7; --fg: #1d1d1b; --muted: #5d5d58; --line: #dcdcd4; --card: #fff; --good: #1f7a3a; --bad: #a23b2a; --accent: #b8860b; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #17181a; --fg: #ececea; --muted: #a3a39d; --line: #34363a; --card: #202226; --good: #5fc27e; --bad: #e0806e; --accent: #e3b341; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.7 "Segoe UI", Arial, "Noto Sans Hebrew", sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 1.7rem; margin: 0 0 4px; }
+  h2 { font-size: 1.2rem; margin: 32px 0 8px; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+  .verdict { background: var(--card); border: 1px solid var(--line); border-inline-start: 5px solid var(--accent); border-radius: 8px; padding: 14px 18px; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: right; vertical-align: top; }
+  th { font-size: .9rem; color: var(--muted); font-weight: 600; }
+  td.n { font-variant-numeric: tabular-nums; white-space: nowrap; direction: ltr; text-align: center; }
+  tr:last-child td { border-bottom: 0; }
+  .up { color: var(--good); font-weight: 700; }
+  .flat { color: var(--muted); }
+  .scale { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+  .scale div { flex: 1 1 180px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; }
+  .scale b { font-size: 1.3rem; margin-inline-end: 6px; }
+  ul { padding-inline-start: 22px; }
+  code { direction: ltr; unicode-bidi: embed; background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; font-size: .9em; }
+  .table-wrap { overflow-x: auto; }
+  footer { margin-top: 40px; color: var(--muted); font-size: .9rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>האם ZOOM מוסיף מידע?</h1>
+  <p class="sub">בדיקה: האם התמונה השנייה במסך (ZOOM) מראה משהו חדש, או חוזרת על התמונה הראשונה (WHAT).</p>
+
+  <div class="verdict">
+    <b>בקצרה:</b> לתת למודל הקטן (Haiku) כלל "אל תחזור על WHAT" — לא עזר.
+    המודל החזק יותר (Sonnet) עם אותו כלל — עזר קצת: הציון עלה מ־1.14 ל־1.31.
+  </div>
+
+  <h2>שתי התמונות</h2>
+  <ul>
+    <li><b>WHAT</b> (למעלה): המוצר כמו שהמשתמש רואה אותו. למשל: "לוחצים, בודקים, שומרים".</li>
+    <li><b>ZOOM</b> (מתחת): אמור להראות מה קורה <b>בפנים</b> — הקוד, הנתונים, הכללים, המספרים.</li>
+  </ul>
+  <p>הבעיה: הרבה פעמים ZOOM פשוט מספר שוב את אותו סיפור של WHAT, במילים אחרות.</p>
+
+  <h2>איך בדקנו</h2>
+  <ul>
+    <li>לקחנו 20 משימות אמיתיות, וכל אחת הרצנו פעמיים (בערך 35 מקרים שהצליחו).</li>
+    <li>בכל מקרה ציירנו WHAT, ואז ציירנו ZOOM בשתי דרכים:
+      <ul>
+        <li><b>בלי WHAT</b> — כמו קודם. ZOOM לא יודע מה יש ב־WHAT.</li>
+        <li><b>עם WHAT</b> — ZOOM מקבל את הכותרת והשלבים של WHAT, ועוד כלל.</li>
+      </ul>
+    </li>
+    <li>מודל שופט השווה כל ZOOM ל־WHAT שלו ונתן ציון:</li>
+  </ul>
+  <div class="scale">
+    <div><b>0</b> אותו דבר כמו WHAT</div>
+    <div><b>1</b> קצת חדש</div>
+    <div><b>2</b> רובו חדש</div>
+  </div>
+  <p>המספרים בטבלה הם הציון הממוצע.</p>
+
+  <h2>התוצאות</h2>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>מה ניסינו</th><th>בלי WHAT</th><th>עם WHAT</th><th>מה זה אומר</th></tr></thead>
+    <tbody>
+      <tr><td>Haiku, כלל: "הוסף מה ש־WHAT לא מראה"</td><td class="n">1.13</td><td class="n">1.06</td><td class="flat">לא עזר. אפילו העתיק יותר מילים מ־WHAT.</td></tr>
+      <tr><td>Haiku, כלל: "התמקד בשלב אחד של WHAT, הראה רק קוד ונתונים"</td><td class="n">1.14</td><td class="n">1.11</td><td class="flat">לא עזר.</td></tr>
+      <tr><td>Sonnet, אותו כלל כמו בשורה הקודמת</td><td class="n">1.14</td><td class="n up">1.31</td><td class="up">עזר קצת. "רובו חדש": מ־26% ל־40%.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>מה זה אומר</h2>
+  <ul>
+    <li>ציון של בערך 1.1 אומר: ZOOM מוסיף מעט (למשל שם של קובץ), אבל בעיקר חוזר על הסיפור של WHAT.</li>
+    <li>עם Haiku, ההבדלים קטנים מדי — זה רעש. לא מספיק להגיד לו "אל תחזור".</li>
+    <li>עם Sonnet יש שיפור אמיתי, אבל לא גדול. ועדיין בערך 1 מכל 11 תמונות חוזרת על WHAT.</li>
+    <li>שימו לב: בשורה של Sonnet השתנו שני דברים — המודל וגם הכלל. לא בדקנו Sonnet בלי הכלל.</li>
+  </ul>
+
+  <h2>מה הלאה</h2>
+  <ul>
+    <li>Sonnet יקר ואיטי יותר מ־Haiku. צריך לבדוק אם השיפור שווה את זה.</li>
+    <li>אם לא — כדאי להסיר את השינוי, כי הוא מוסיף קריאה למודל בכל פעם ש־WHAT מצויר.</li>
+  </ul>
+
+  <footer>נוצר ב־8 בדצמבר 2026 · הבדיקה: <code>evals/zoom/what.js</code></footer>
+</main>
+</body>
+</html>
