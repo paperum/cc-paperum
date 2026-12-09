@@ -2,6 +2,10 @@
 
 A Claude Code mod. It draws small moving panels beside the chat that explain what the current task is doing. It uses terminal text cells only, so it works in Apple Terminal.
 
+**Created and maintained by Ran Tene.**
+
+cc-paperum is an independent open-source project created and maintained by Ran Tene.
+
 > Not affiliated with Anthropic. See [NOTICE.md](NOTICE.md).
 
 You do not need to read source code to follow your agent. You watch a small picture of the problem instead.
@@ -119,6 +123,10 @@ This needs [Pillow](https://pypi.org/project/pillow/) and a monospace font (Menl
 - `tools/` holds the scripts that make them.
 
 `evals/` holds two checks with generic sample tasks: `npm run eval` (is each diagram small, fast, moving and settled) and `npm run blind` (writes a sheet a reader must match to prompts). Evals on real session data are not published.
+
+## Maintainer
+
+Project Maintainer: Ran Tene
 
 ## Status
 
