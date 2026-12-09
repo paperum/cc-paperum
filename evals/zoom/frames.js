@@ -76,7 +76,7 @@ function lowContrast(V, frames, theme) {
   for (const cv of frames) for (const row of cv.g) for (const [ch, c] of row) {
     if (!/[\p{L}\p{N}]/u.test(ch)) continue;
     const f = colorOf(c), b = bgOf(c);
-    const fDef = typeof f !== 'string' && hex(f) === undefined, bDef = hex(b) === undefined;
+    const fDef = typeof f !== 'string' && hex(f) === undefined, bDef = hex(b) === undefined || typeof b === 'string'; // a theme key follows the theme
     if (bDef && (fDef || typeof f === 'string')) continue; // the theme's own colors
     const fg = fDef ? T.fg : typeof f === 'string' ? ANSI_RGB[f] : rgb(f);
     const bg = bDef ? T.bg : rgb(b);
@@ -100,7 +100,7 @@ export function lints(V, story, part, { done }) {
   return {
     parts: story.parts.length,
     beats: story.beats.length,
-    emptyPics: story.parts.filter((p) => p.pic !== 'none' && !V.icons.ICONS[p.pic]).length, // parts drawn as the empty fallback box
+    emptyPics: story.parts.filter((p) => p.pic && p.pic !== 'none' && !V.icons.ICONS[p.pic]).length, // parts drawn as the empty fallback box
     dimShare: avg(frames.slice(0, -1).map((cv) => { const c = cells(cv); return c.length ? c.filter(([, k]) => k.split(' ').includes('dim')).length / c.length : 0; })),
     ink: inside(end) / area, // floor and ceiling: an empty panel and a crowded one both score badly
     maxWords: Math.max(...frames.map(words)),

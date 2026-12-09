@@ -1,0 +1,26 @@
+{
+ "cut": 80.0,
+ "n": 2387,
+ "results": {
+  "CLIP p(name), no training": {
+   "spearman": 0.47,
+   "auc": 0.748,
+   "kappa": 0.38
+  },
+  "CLIP features, trained": {
+   "spearman": 0.42,
+   "auc": 0.724,
+   "kappa": 0.3
+  },
+  "haiku crowd, no training": {
+   "spearman": 0.51,
+   "auc": 0.765,
+   "kappa": 0.38
+  },
+  "haiku crowd + CLIP, trained": {
+   "spearman": 0.57,
+   "auc": 0.804,
+   "kappa": 0.47
+  }
+ }
+}

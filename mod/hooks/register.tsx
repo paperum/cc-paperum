@@ -4,12 +4,15 @@ import { Canvas } from './canvas.js'
 import { bgOf, colorOf, hex, rows } from './cells.js'
 import type { ZoomProps } from './zoomclient.js'
 import { scenes } from './scenes.js'
-import { checkMech, fitCover, fitMap, fitMech, fitShow, keepSourced, mapPrompt, mechShowPrompt, MECH_H, mechCoverPrompt, mechFrames, mechPrompt, mechRepairPrompt, mechScene, mechSystem, MECH_W } from './mech.js'
+import { checkMech, repeatsWhat, fitCover, fitMap, fitMech, fitShow, keepSourced, mapPrompt, mechShowPrompt, MECH_H, mechCoverPrompt, mechFrames, mechPrompt, mechRepairPrompt, mechScene, mechSystem, MECH_W } from './mech.js'
 import type { Mech } from './mech.js'
+import { fitZoom2, zoom2Prompt, zoom2RepairPrompt, ZOOM2_DRAW } from './zoom2.js'
 import { fitManga, mangaPrompt, mangaScene } from './manga.js'
 import type { Manga } from './manga.js'
-import { ACCENTS, accent, busiestPart, doingScene, pageHeight, PAGE_H, PAGE_W, pageScene, partOf, plainStep, sameThing, setAccent, waitScene, ZOOM_TOP, zoomRows } from './page.js'
-import { fitProductFlow, productFlowPrompt, productFrames, productScene } from './product.js'
+import { milestones } from './milestones.js'
+import type { Page } from './page.js'
+import { ACCENTS, accent, busiestPart, doingScene, pageHeight, PAGE_W, pageScene, partOf, plainStep, pageLayout, sameThing, setAccent, waitScene, ZOOM_X, zoomRows } from './page.js'
+import { fitProductFlow, productFlowPrompt, productFrames, productScene, productSize } from './product.js'
 import type { Product } from './product.js'
 import { tasks } from './tasks.js'
 import { MEME_H, MEME_W, MEMES } from './memes.js'
@@ -23,7 +26,17 @@ const PANE = 'cc-paperum'
 const PANE_COLS = 400
 const TICK_MS = 50
 const HOLD = 50 // frames the end state stays
-const EVERY_MS = 12000 // while a task runs, a new picture at most this often
+// ZOOM is drawn by Sonnet: about 2x the words per picture of Haiku and much more per word, but only Sonnet adds to
+// WHAT (evals/zoom/what.js: 1.31 vs 1.11 on 0-2). So it is drawn less often.
+const KEY_MS = 90000 // while a task runs, a key change draws a new picture, at most this often
+const QUIET_MS = 300000 // with no key change for this long, a new picture anyway
+const ZOOM_MODEL = 'sonnet'
+// ZOOM v2 (zoom2.js): two forms, path and side, drawn on Opus. Off until it beats v1 on the ZOOM eval (NJJ-116).
+const ZOOM_V2 = false
+const zoomPrompt = ZOOM_V2 ? zoom2Prompt : mechPrompt
+const zoomFit = ZOOM_V2 ? fitZoom2 : fitMech
+const zoomRepair = ZOOM_V2 ? zoom2RepairPrompt : mechRepairPrompt
+const ZOOM_DRAW = ZOOM_V2 ? ZOOM2_DRAW : { model: ZOOM_MODEL, ms: 60000, tokens: 1500 }
 const FILE_TOOLS = ['Edit', 'MultiEdit', 'Write', 'NotebookEdit'] // tools that change a file
 // The picture made for the current task, and how long the model took to write it.
 // pick: the task's meme picture, made by its own call and drawn still under the page.
@@ -89,8 +102,10 @@ let asked = 0
 let drawing = 0 // model calls in flight
 let task = ''
 let steps: string[] = []
+let keySteps = milestones() // the steps of this task that really changed something
 let doing: string[] = [] // the same steps in plain words, for the panel while no picture is ready
 let agentNow = '' // 'thinking…' before the first step of a prompt, 'done' when the turn ended, '' working
+let closed = false // /motion close: the pane stays shut until the next /motion (or a reload)
 // Claude Code's to-do list tools: not steps of the work, so they draw nothing.
 const PLAN_TOOLS = ['TodoWrite', 'TaskCreate', 'TaskUpdate', 'TaskList', 'TaskGet']
 let lastAsk = 0
@@ -112,7 +127,7 @@ let zoomFor: Mech | undefined // the picture zoomH was measured for
 let zoomH = 0
 const whatDone = (): boolean => !product || prodNo > productFrames(product.p)
 let prodBusy = false
-let prodAgain = false
+let prodAgain: string | undefined // the answer of a WHAT asked while one was drawing
 let showComic = false // /motion comic: the session comic in place of the page, until the next prompt
 
 // What the mod's own model calls cost this session, at list price in $ per 1M tokens (prompts under 100K).
@@ -172,7 +187,7 @@ function costDoc(): string {
     '',
     '## How it is priced',
     '',
-    '- Models: Opus for `product`; Sonnet for `scene`, `flows` and `ask`; Haiku for the rest.',
+    '- Models: Opus for `product`; Sonnet for `picture` (ZOOM), `scene`, `flows` and `ask`; Haiku for the rest.',
     ...Object.values(PRICES).map(p => `- ${p.name} per 1M tokens: ${usd(p.in)} in, ${usd(p.out)} out, cache read ${usd(p.read)}, cache write ${usd(p.write)}.`),
     '- On a claude.ai login nothing is billed. This is the list price, not a bill.',
     '- The count covers this session. A new session starts again from 0.',
@@ -229,9 +244,8 @@ function grid(): Canvas {
   // ZOOM is as tall as its picture, so the page fits the screen.
   const zs = live?.story
   if (zs && zoomFor !== zs) { zoomFor = zs; zoomH = zoomRows((c, t) => mechScene(c, t, zs)) }
-  const cv = new Canvas(PAGE_W, zs ? pageHeight(zoomH) : PAGE_H)
   const client = !!zs && zoomH > 2
-  pageScene(cv, {
+  const page: Page = {
     whole: bigPic?.story,
     tasks: things,
     changed: changedSteps(),
@@ -241,15 +255,21 @@ function grid(): Canvas {
     zoom: !!task,
     // 2 ZOOM: the task picture, else Claude Code's steps while it is on the way.
     zoomTitle: live?.story.title,
+    zoomPoint: live?.story.point,
+    zoomFacts: live?.story.facts,
     zoomCaption: !!live,
     memeReady: !!live?.pick,
     drawZoom: live
       ? client ? () => undefined : c => mechScene(c, Math.min(1, zoomNo / mechFrames(live!.story)), live!.story)
       : c => doingScene(c, doing, busy.task, agentNow || (wordsOnly ? 'working · ' + wordsOnly : busy.task || doing.length ? '' : 'waiting'), 0),
     // 1 WHAT: the product picture, else the ☺ that waits for it.
-    drawWhat: product ? c => productScene(c, prodNo, product!.p) : c => waitScene(c, '', prodBusy, frameNo),
-  })
-  if (client) zoomBand = { y: ZOOM_TOP + 1, h: zoomH - 2, story: zs }
+    drawWhat: product ? (c: Canvas) => productScene(c, prodNo, product!.p) : (c: Canvas) => waitScene(c, '', prodBusy, frameNo),
+    whatSize: product ? productSize(product.p) : undefined,
+  }
+  const top = pageLayout(page).top
+  const cv = new Canvas(PAGE_W, pageHeight(zs ? zoomH : undefined, top))
+  pageScene(cv, page)
+  if (client) zoomBand = { y: top, h: zoomH, story: zs }
   // 3 NOW (the log) and 4 MEME (the task's meme, a still picture) beside or under the page. Every panel keeps
   // its place; no panel replaces another. NOW goes right of the page when NOW_MIN columns are left there, else
   // under it; then MEME goes right when MEME_MIN columns are left, else under the rest. The meme is drawn
@@ -262,6 +282,8 @@ function grid(): Canvas {
   // The page's empty bottom rows are cut, so NOW under it starts one row after its last drawn row.
   let ph = cv.g.length
   while (ph > 1 && cv.g[ph - 1]!.every(([ch]) => ch === ' ')) ph--
+  // ZOOM's rows are blank here when the Client draws them: they are not cut.
+  if (zoomBand) ph = Math.max(ph, zoomBand.y + zoomBand.h)
   const nh = now.g.length
   const leftH = nowRight ? Math.max(ph, nh) : ph + 1 + nh
   const leftW = nowRight ? PAGE_W + 2 + nowW : PAGE_W
@@ -369,19 +391,19 @@ function draw($: Pick<CoreEngineInterface, 'model' | 'ui' | 'clock' | 'state' | 
   const mine = ++asks[kind]
   // ZOOM shows the inside of the ◉ part; before the map has one, the whole task.
   const here = whole ? undefined : herePart()
-  const input = { task, steps, answer, history: [...history], whole, part: here && { label: here.label, files: here.files } }
+  const input = { task, steps, keys: keySteps.keys(), answer, history: [...history], whole, part: here && { label: here.label, files: here.files }, what: product && { title: product.p.title, stops: product.p.path.map(s => s.say) } }
   drawing++
   void (async () => {
     const t0 = await $.clock.now()
     const ask = async (prompt: string, retry = true): Promise<{ story: Mech; text: string } | undefined> => {
-      const r = await complete($, whole ? 'map' : 'picture', { model: 'haiku', prompt, system: mechSystem, effort: 'low', maxTokens: whole ? 800 : 1500, timeoutMs: 30000 })
+      const r = await complete($, whole ? 'map' : 'picture', { model: whole ? 'haiku' : ZOOM_DRAW.model, prompt, system: mechSystem, effort: 'low', maxTokens: whole ? 800 : ZOOM_DRAW.tokens, timeoutMs: whole ? 30000 : ZOOM_DRAW.ms })
       if (mine !== asks[kind]) return undefined
       if (!r.isAnswered) return void $.ui.log(`no picture (${r.reason})`)
 
       const source = [...input.history, input.task, ...input.steps, input.answer].join('\n')
       let story: Mech
       try {
-        story = whole ? fitMap(r.text) : fitMech(r.text)
+        story = whole ? fitMap(r.text) : zoomFit(r.text)
       } catch (err) {
         // A broken answer: keep it to see why, then ask once more.
         badAnswer($, whole ? 'map' : 'picture', err, r)
@@ -427,7 +449,7 @@ function draw($: Pick<CoreEngineInterface, 'model' | 'ui' | 'clock' | 'state' | 
         save($)
       }
       samples = false
-      void openPane($)
+      if (!closed) void openPane($)
     }
     try {
       // Is a picture worth it here, and moving or still? A short separate ask, run beside the drawing.
@@ -453,7 +475,7 @@ function draw($: Pick<CoreEngineInterface, 'model' | 'ui' | 'clock' | 'state' | 
         lastPick = pick
         save($)
       }
-      const [a, show] = await Promise.all([ask(whole ? mapPrompt(input) : mechPrompt(input)), choose()])
+      const [a, show] = await Promise.all([ask(whole ? mapPrompt(input) : zoomPrompt(input)), choose()])
       if (!a || mine !== asks[kind]) return
       a.story.show = show as Mech['show']
       await put(a.story)
@@ -470,11 +492,11 @@ function draw($: Pick<CoreEngineInterface, 'model' | 'ui' | 'clock' | 'state' | 
       const done = answer !== ''
       const c = await cover(a.story)
       if (mine !== asks[kind]) return
-      const problems = [...checkMech(a.story, { done }), ...c.problems]
+      const problems = [...checkMech(a.story, { done }), ...repeatsWhat(a.story, input.what), ...c.problems]
       if (!problems.length) return save($)
-      const b = await ask(mechRepairPrompt(input, a.text.slice(a.text.indexOf('{'), a.text.lastIndexOf('}') + 1), problems))
+      const b = await ask(zoomRepair(input, a.text.slice(a.text.indexOf('{'), a.text.lastIndexOf('}') + 1), problems))
       if (!b) return
-      const left = checkMech(b.story, { done }).length + (c.links.length ? (await cover(b.story, c.links)).problems.length : 0)
+      const left = checkMech(b.story, { done }).length + repeatsWhat(b.story, input.what).length + (c.links.length ? (await cover(b.story, c.links)).problems.length : 0)
       if (mine === asks[kind] && left < problems.length) {
         const pick = live?.pick
         await put(b.story)
@@ -628,9 +650,9 @@ function drawComic($: Pick<CoreEngineInterface, 'model' | 'ui' | 'state' | 'fs'>
 
 // 1 WHAT: the product as the person who uses it sees it. One at a time; an ask that comes while one is
 // drawn runs once after it, with the latest steps. A broken answer is asked once more.
-function drawProduct($: Pick<CoreEngineInterface, 'model' | 'ui' | 'clock' | 'state' | 'fs'>, answer = ''): void {
+function drawProduct($: Pick<CoreEngineInterface, 'model' | 'ui' | 'clock' | 'state' | 'fs' | 'http' | 'env' | 'session'>, answer = ''): void {
   if (prodBusy) {
-    prodAgain = true
+    prodAgain = answer || prodAgain || ''
     return
   }
   prodBusy = true
@@ -661,10 +683,11 @@ function drawProduct($: Pick<CoreEngineInterface, 'model' | 'ui' | 'clock' | 'st
       drawing--
       prodBusy = false
       save($)
-      if (prodAgain) {
-        prodAgain = false
-        drawProduct($, answer)
-      }
+      if (prodAgain !== undefined) {
+        const next = prodAgain || answer
+        prodAgain = undefined
+        drawProduct($, next)
+      } else if (task && answer) draw($, answer) // at the turn's end ZOOM waited for WHAT (also a failed one)
     }
   })()
 }
@@ -674,7 +697,7 @@ export const register: Register = on => {
     homeDir = (await $.env.get('HOME').catch(() => undefined)) || '.'
     await $.command.register({
       name: 'motion',
-      description: 'Moving explainer pane. /motion memes shows the meme pictures, /motion story shows the meme of the current task (else a sample). /motion stop shows still end frames, /motion play moves again; /motion plays 20 samples, /motion task goes back, /motion comic shows the session comic, /motion cost shows what the pane cost, /motion flows shows the flow language and its 15 families',
+      description: 'Moving explainer pane. /motion memes shows the meme pictures, /motion story shows the meme of the current task (else a sample). /motion stop shows still end frames, /motion play moves again; /motion plays 20 samples, /motion task goes back, /motion comic shows the session comic, /motion cost shows what the pane cost, /motion close closes the pane, /motion flows shows the flow language and its 15 families',
     })
     // This session's accent color (the transcript file name is unique per session).
     // Not awaited: the pane opens first, the color comes a moment later (waiting here made tab switches slow).
@@ -791,6 +814,7 @@ export const register: Register = on => {
     history.push('ASKED: ' + text.slice(0, 400))
     save($)
     steps = []
+    keySteps = milestones()
     // 0: the first real step draws at once. Nothing is drawn from the prompt alone: the panels do not guess.
     lastAsk = 0
     showComic = false
@@ -807,29 +831,38 @@ export const register: Register = on => {
     if (f.agentId === undefined && !PLAN_TOOLS.includes(e.tool)) {
       doing = [...doing.slice(-20), plainStep(e.tool, f)]
       agentNow = ''
-      // ZOOM follows the work: a new task picture at most every EVERY_MS.
-      const now = await $.clock.now()
-      if (task && now - lastAsk > EVERY_MS) {
-        lastAsk = now
+      // The first real step draws at once, with the task map: from what the session did, not from the prompt.
+      if (task && steps.length === 1) {
+        lastAsk = await $.clock.now()
         draw($, '')
-        // The task map comes with the first real step, from what the session did, not from the prompt.
-        if (steps.length === 1) draw($, '', true)
+        draw($, '', true)
       }
       // WHAT is drawn when the first file of the task is touched: the files name the product.
       if (task && FILE_TOOLS.includes(e.tool) && changedSteps().length === 1) drawProduct($)
     }
-
-    return next(e)
+    const r = await next(e)
+    // ZOOM follows the key changes of the work, not every step: a test that turns, a new error, a commit,
+    // a file changed for the first time. With none for QUIET_MS, it is drawn again anyway.
+    if (f.agentId === undefined && task && !PLAN_TOOLS.includes(e.tool)) {
+      const key = keySteps.see(e.tool, f, r as { text?: string; isError?: boolean; isReadOnly?: boolean })
+      const now = await $.clock.now()
+      if ((key && now - lastAsk > KEY_MS) || now - lastAsk > QUIET_MS) {
+        lastAsk = now
+        draw($, '')
+      }
+    }
+    return r
   })
 
   // When the turn ends: a picture of what Claude did and answered.
   on('turn.complete', async ($, e, next) => {
     if (e.agentId === undefined) agentNow = 'done'
     if (e.agentId === undefined && e.reason === 'answer' && task && e.answer.trim().length > 20) {
-      draw($, e.answer)
       draw($, e.answer, true)
-      // The product changed when the turn changed a file.
+      // The product changed when the turn changed a file. Then ZOOM waits for the new WHAT and is drawn once,
+      // after it (drawProduct draws it), so it can add to WHAT; else it is drawn now.
       if (!product || changedSteps().length) drawProduct($, e.answer)
+      else draw($, e.answer)
       void drawComic($, e.answer)
       history.push('ANSWERED: ' + e.answer.trim().slice(0, 600))
       if (history.length > 60) history = history.slice(-40)
@@ -843,6 +876,12 @@ export const register: Register = on => {
   on('command.run', { command: 'motion' }, async ($, e) => {
    const out = await (async (): Promise<{ text: string }> => {
     const id = e.args.trim()
+    if (id === 'close') {
+      closed = true
+      await $.ui.close({ id: PANE })
+      return { text: 'Closed. /motion opens it again.' }
+    }
+    closed = false
     await openPane($)
     frameNo = 0
     // The flow language: 20 symbols and the 15 flow families of real sessions, still.
@@ -921,6 +960,18 @@ export const register: Register = on => {
     return next(e)
   })
 
+  // A Client that fails shows only a cut-off line in its place, and stays gone until a redraw.
+  // Keep the whole reason (the pane cuts it), then draw again so ZOOM comes back.
+  const faults: string[] = []
+  on('ui.fault', async ($, e, next) => {
+    const line = `${new Date().toISOString()} ${e.module} ${e.element} ${e.phase}: ${e.reason}`
+    faults.push(line)
+    $.ui.log(line)
+    void $.fs.write(file('faults.txt'), faults.slice(-50).join('\n') + '\n').catch(() => undefined)
+    if (e.element === 'zoom') void $.clock.sleep(1000).then(() => $.ui.invalidate('ui.render')).catch(() => undefined)
+    return next(e)
+  })
+
   on('ui.render', { component: 'Pane', requestId: PANE }, async ($, e) => {
     seen = { surface: e.surface, placement: String((e.props as { placement?: unknown }).placement ?? '?'), cols: e.props.bodyColumns, rows: e.props.scroll?.bodyRows ?? 0, n: seen.n + 1 }
     if (e.surface !== 'terminal') {
@@ -957,8 +1008,9 @@ export const register: Register = on => {
                 const cv = grid()
                 const band = zoomBand
                 if (!band) return textRows(cv)
-                // The page column: the rows above ZOOM's picture, then the picture (a Client, with the frame's two
-                // side cells beside it), then the rows below. NOW and MEME stand in a column of text to its right.
+                // The page column: the rows above ZOOM's picture, then the picture (a Client, with WHAT and ZOOM's
+                // left side as text before it and its right side after), then the rows below. NOW and MEME stand
+                // in a column of text to its right.
                 const w = PAGE_W
                 const end = band.y + band.h
                 return (
@@ -966,9 +1018,9 @@ export const register: Register = on => {
                     <Box flexDirection="column">
                       {textRows(part(cv, 0, w, 0, band.y))}
                       <Box flexDirection="row">
-                        <Box flexDirection="column">{textRows(part(cv, 0, 1, band.y, end))}</Box>
+                        <Box flexDirection="column">{textRows(part(cv, 0, ZOOM_X, band.y, end))}</Box>
                         <Client key="zoom" module="./zoomclient.tsx" props={zoomProps(band)} width={MECH_W} height={band.h} />
-                        <Box flexDirection="column">{textRows(part(cv, w - 1, w, band.y, end))}</Box>
+                        <Box flexDirection="column">{textRows(part(cv, ZOOM_X + MECH_W, w, band.y, end))}</Box>
                       </Box>
                       {textRows(part(cv, 0, w, end, cv.g.length))}
                     </Box>

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doll Dress-Up</title>
+<style>
+  :root { --bg: #fff5fa; --ink: #2b2b33; --card: #fff; --accent: #ff4d8d; --line: #f1d4e2; --muted: #7a5c6b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.4 system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; padding: 16px; gap: 14px; }
+  h1 { margin: 0; font-size: 28px; }
+  .tip { margin: 0; color: var(--muted); text-align: center; }
+  .wrap { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; align-items: flex-start; width: 100%; max-width: 860px; }
+  #stage { width: min(300px, 90vw); border-radius: 20px; overflow: hidden; box-shadow: 0 0 0 3px var(--line); }
+  #stage svg { display: block; width: 100%; height: auto; }
+  .panel { flex: 1 1 340px; display: flex; flex-direction: column; gap: 12px; }
+  .group h2 { font-size: 15px; margin: 0 0 6px; color: var(--muted); }
+  .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+  button { font: inherit; font-weight: 600; border: 0; border-radius: 12px; padding: 8px 12px; background: var(--card); color: var(--ink); box-shadow: 0 0 0 2px var(--line); cursor: pointer; }
+  button:hover { box-shadow: 0 0 0 2px var(--ink); }
+  button.on { background: var(--ink); color: #fff; }
+  button.go { background: var(--accent); color: #fff; box-shadow: none; font-size: 17px; padding: 10px 18px; }
+  button.sw { width: 36px; height: 36px; padding: 0; border-radius: 50%; border: 3px solid #fff; }
+  button.sw.on { background: var(--card); box-shadow: 0 0 0 3px var(--ink); }
+  .bar { display: flex; gap: 10px; flex-wrap: wrap; }
+  .toast { min-height: 1.4em; color: var(--accent); font-weight: 700; text-align: center; }
+  @media (max-width: 480px) { h1 { font-size: 24px; } }
+</style>
+</head>
+<body>
+  <h1>👗 Doll Dress-Up</h1>
+  <p class="tip">Pick a look for your doll. Then save your picture.</p>
+
+  <div class="wrap">
+    <div id="stage" aria-label="Your doll"></div>
+
+    <div class="panel">
+      <div id="groups"></div>
+      <div class="bar">
+        <button id="random">🎲 Surprise me</button>
+        <button id="reset">↺ Reset</button>
+        <button id="save" class="go">💾 Save picture</button>
+      </div>
+      <p class="toast" id="toast"></p>
+    </div>
+  </div>
+
+<script>
+  // Each option is [value] for colors, or [value, label] for text choices.
+  const GROUPS = [
+    { key: 'skin', title: 'Skin', color: true, opts: [['#fde0c5'], ['#f1c27d'], ['#c68642'], ['#8d5524']] },
+    { key: 'hairStyle', title: 'Hair style', opts: [['long', 'Long'], ['bob', 'Bob'], ['ponytail', 'Ponytail'], ['bun', 'Bun']] },
+    { key: 'hairColor', title: 'Hair color', color: true, opts: [['#4a2c17'], ['#1d1b1f'], ['#f2c14e'], ['#c0392b'], ['#e88ac0']] },
+    { key: 'outfit', title: 'Outfit', opts: [['dress', 'Dress'], ['skirt', 'Skirt & top'], ['pants', 'Pants & top']] },
+    { key: 'outfitColor', title: 'Outfit color', color: true, opts: [['#ff6fa8'], ['#8e7dff'], ['#2ec4b6'], ['#ffd166'], ['#ffffff'], ['#ef476f']] },
+    { key: 'shoes', title: 'Shoes', opts: [['heels', 'Heels'], ['boots', 'Boots']] },
+    { key: 'shoeColor', title: 'Shoe color', color: true, opts: [['#2b2b33'], ['#ffffff'], ['#ff4d8d'], ['#b5651d'], ['#8e7dff']] },
+    { key: 'accessory', title: 'Accessory', opts: [['none', 'None'], ['bow', 'Bow'], ['glasses', 'Sunglasses'], ['necklace', 'Necklace'], ['crown', 'Crown']] },
+  ];
+
+  const DEFAULT = {
+    skin: '#fde0c5', hairStyle: 'long', hairColor: '#4a2c17',
+    outfit: 'dress', outfitColor: '#ff6fa8', shoes: 'heels', shoeColor: '#2b2b33',
+    accessory: 'none',
+  };
+
+  const state = { ...DEFAULT };
+
+  function dollSVG(s) {
+    const hairBack = {
+      long: `<path d="M58 80 Q56 28 100 26 Q144 28 142 80 L150 214 Q100 226 50 214 Z" fill="${s.hairColor}"/>`,
+      bob: `<path d="M58 80 Q56 28 100 26 Q144 28 142 80 L146 124 Q100 134 54 124 Z" fill="${s.hairColor}"/>`,
+      ponytail: `<path d="M134 60 Q190 76 172 172 Q162 128 132 112 Z" fill="${s.hairColor}"/>`,
+      bun: `<circle cx="100" cy="20" r="18" fill="${s.hairColor}"/>`,
+    }[s.hairStyle];
+
+    const arms = `<g stroke="${s.skin}" stroke-width="13" stroke-linecap="round" fill="none"><path d="M74 140 L54 222"/><path d="M126 140 L146 222"/></g>`;
+
+    const legs = s.outfit === 'pants' ? '' :
+      `<g stroke="${s.skin}" stroke-width="14" stroke-linecap="round"><path d="M86 326 L84 362"/><path d="M114 326 L116 362"/></g>`;
+
+    const shoes = s.shoes === 'boots'
+      ? `<g fill="${s.shoeColor}"><rect x="72" y="340" width="26" height="42" rx="9"/><rect x="102" y="340" width="26" height="42" rx="9"/></g>`
+      : `<g fill="${s.shoeColor}"><ellipse cx="82" cy="368" rx="16" ry="8"/><ellipse cx="118" cy="368" rx="16" ry="8"/></g>`;
+
+    const neck = `<rect x="90" y="112" width="20" height="24" fill="${s.skin}"/>`;
+
+    const top = `<path d="M74 130 Q100 140 126 130 L132 206 L68 206 Z" fill="${s.outfitColor}"/>`;
+    const outfit = {
+      dress: `<path d="M74 130 Q100 140 126 130 L138 200 L162 332 Q100 346 38 332 L62 200 Z" fill="${s.outfitColor}"/>`,
+      skirt: top + `<path d="M68 204 L132 204 L162 332 Q100 346 38 332 Z" fill="${s.outfitColor}" opacity=".85"/>`,
+      pants: top + `<path d="M68 200 L132 200 L140 352 L104 352 L100 280 L96 352 L60 352 Z" fill="#3d5a80"/>`,
+    }[s.outfit];
+
+    const head = `
+      <circle cx="100" cy="82" r="42" fill="${s.skin}"/>
+      <circle cx="76" cy="98" r="6" fill="#ff8fa3" opacity=".6"/>
+      <circle cx="124" cy="98" r="6" fill="#ff8fa3" opacity=".6"/>
+      <ellipse cx="86" cy="84" rx="4" ry="5" fill="#2b2b33"/>
+      <ellipse cx="114" cy="84" rx="4" ry="5" fill="#2b2b33"/>
+      <path d="M90 100 Q100 109 110 100" stroke="#b5476b" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M58 80 Q56 28 100 26 Q144 28 142 80 Q126 52 100 56 Q74 52 58 80 Z" fill="${s.hairColor}"/>`;
+
+    const accessory = {
+      none: '',
+      bow: `<g fill="#ff4d8d"><path d="M140 40 L124 30 L124 50 Z"/><path d="M140 40 L156 30 L156 50 Z"/></g><circle cx="140" cy="40" r="4" fill="#b0185a"/>`,
+      glasses: `<g fill="#2b2b33"><rect x="74" y="78" width="22" height="13" rx="4"/><rect x="104" y="78" width="22" height="13" rx="4"/></g><path d="M96 84 H104" stroke="#2b2b33" stroke-width="3"/>`,
+      necklace: `<path d="M84 124 Q100 148 116 124" stroke="#f4c542" stroke-width="3" fill="none"/><circle cx="100" cy="142" r="5" fill="#f4c542"/>`,
+      crown: `<path d="M70 40 L76 16 L88 30 L100 10 L112 30 L124 16 L130 40 Z" fill="#f4c542"/>`,
+    }[s.accessory];
+
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 400">
+      <rect width="200" height="400" fill="#d9f0ff"/>
+      <ellipse cx="100" cy="384" rx="60" ry="8" fill="#fff" opacity=".5"/>
+      ${hairBack}${arms}${legs}${shoes}${neck}${outfit}${head}${accessory}
+    </svg>`;
+  }
+
+  function render() {
+    document.getElementById('stage').innerHTML = dollSVG(state);
+    document.querySelectorAll('#groups button').forEach(b => {
+      b.classList.toggle('on', state[b.dataset.key] === b.dataset.val);
+    });
+  }
+
+  function buildUI() {
+    const root = document.getElementById('groups');
+    for (const g of GROUPS) {
+      const sec = document.createElement('div');
+      sec.className = 'group';
+      sec.innerHTML = `<h2>${g.title}</h2>`;
+      const row = document.createElement('div');
+      row.className = 'opts';
+      for (const [val, label] of g.opts) {
+        const b = document.createElement('button');
+        b.dataset.key = g.key;
+        b.dataset.val = val;
+        if (g.color) {
+          b.className = 'sw';
+          b.style.background = val;
+          b.title = val;
+          b.setAttribute('aria-label', 'Color ' + val);
+        } else {
+          b.textContent = label;
+        }
+        b.addEventListener('click', () => { state[g.key] = val; render(); });
+        row.append(b);
+      }
+      sec.append(row);
+      root.append(sec);
+    }
+  }
+
+  document.getElementById('random').addEventListener('click', () => {
+    for (const g of GROUPS) {
+      const [val] = g.opts[Math.floor(Math.random() * g.opts.length)];
+      state[g.key] = val;
+    }
+    render();
+  });
+
+  document.getElementById('reset').addEventListener('click', () => {
+    Object.assign(state, DEFAULT);
+    render();
+  });
+
+  document.getElementById('save').addEventListener('click', () => {
+    const blob = new Blob([dollSVG(state)], { type: 'image/svg+xml' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'my-doll.svg';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    const toast = document.getElementById('toast');
+    toast.textContent = 'Saved! Look in your downloads.';
+  });
+
+  buildUI();
+  render();
+</script>
+</body>
+</html>

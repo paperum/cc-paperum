@@ -19,7 +19,15 @@ export async function loadVariant(dir) {
   const reg = new URL('register.tsx', abs), cur = new URL('../../mod/hooks/register.tsx', import.meta.url);
   const drift = existsSync(reg) && readFileSync(reg, 'utf8') !== readFileSync(cur, 'utf8');
   if (drift) console.warn(`WARNING: ${dir}/register.tsx differs from mod/hooks/register.tsx. The eval runs the pipeline of pipeline.js, which follows mod/hooks. Check that draw() did not change.`);
-  return { dir, mech, page, canvas, icons, cells: await import(new URL('cells.js', abs).href), drift };
+  // ZOOM2=1: ZOOM v2 (zoom2.js) in place of the v1 prompt, reader and repair; the rest of mech.js is shared.
+  const z2 = new URL('zoom2.js', abs);
+  let M = mech;
+  if (process.env.ZOOM2 === '1') {
+    if (!existsSync(z2)) throw new Error(`ZOOM2=1 but no zoom2.js in ${dir}`);
+    const z = await import(z2.href);
+    M = { ...mech, mechPrompt: z.zoom2Prompt, fitMech: z.fitZoom2, mechRepairPrompt: z.zoom2RepairPrompt, draw2: z.ZOOM2_DRAW };
+  }
+  return { dir, mech: M, page, canvas, icons, cells: await import(new URL('cells.js', abs).href), drift };
 }
 
 export async function makePicture(V, cut, sample) {
@@ -29,8 +37,9 @@ export async function makePicture(V, cut, sample) {
   const salt = `s${sample}`;
   const usage = { calls: 0, usd: 0 };
   // Token caps and time limits as in register.tsx: a reply the app would cut off is cut off here too.
-  const call = async (prompt, extra, maxMs, maxTokens) => {
-    const r = await ask('haiku', prompt, { system: M.mechSystem, effort: 'low', salt: salt + extra, timeoutMs: maxMs, maxTokens });
+  const call = async (prompt, extra, maxMs, maxTokens, model) => {
+    // The model live ZOOM uses (register.tsx ZOOM_MODEL); ZOOM_MODEL=haiku to test another.
+    const r = await ask(model ?? process.env.ZOOM_MODEL ?? 'sonnet', prompt, { system: M.mechSystem, effort: 'low', salt: salt + extra, timeoutMs: maxMs, maxTokens });
     usage.calls++;
     usage.usd += r.usd ?? 0;
     return r;
@@ -39,8 +48,10 @@ export async function makePicture(V, cut, sample) {
   const draw = async (prompt, tag) => {
     let ms = 0;
     for (const k of ['', '-again']) {
-      const r = await call(prompt, tag + k, 30000, 1500);
-      ms += r.ms ?? 30000;
+      // v2 (ZOOM2=1) draws on its own model and limits, as register.tsx does with ZOOM_V2.
+      const d = M.draw2 ?? { ms: 30000, tokens: 1500 };
+      const r = await call(prompt, tag + k, d.ms, d.tokens, d.model);
+      ms += r.ms ?? d.ms;
       if (!r.ok) return { ms, failed: `no answer (${r.reason})` };
       try { return { story: M.keepSourced(M.fitMech(r.text), source), text: r.text, ms }; } catch (err) { if (k) return { ms, failed: `unreadable: ${err.message}` }; }
     }

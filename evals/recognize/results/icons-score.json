@@ -1,0 +1,2549 @@
+{
+ "model": "haiku",
+ "cut": 80.0,
+ "rows": [
+  {
+   "name": "person",
+   "crowd_top": "person",
+   "means_intended": true,
+   "names": {
+    "person": 9,
+    "avatar": 6,
+    "man": 5,
+    "boy": 4,
+    "character": 3,
+    "user": 2,
+    "face": 1
+   },
+   "crowd": 100.0,
+   "clip": 86.2,
+   "clip_naming_only": 98.5,
+   "predicted": 92.8
+  },
+  {
+   "name": "heart",
+   "crowd_top": "heart",
+   "means_intended": true,
+   "names": {
+    "heart": 28,
+    "love": 1,
+    "red heart": 1
+   },
+   "crowd": 100.0,
+   "clip": 85.8,
+   "clip_naming_only": 89.3,
+   "predicted": 92.7
+  },
+  {
+   "name": "chart",
+   "crowd_top": "bar chart",
+   "means_intended": true,
+   "names": {
+    "bar chart": 14,
+    "chart": 6,
+    "graph": 5,
+    "histogram": 2,
+    "statistics": 2,
+    "analytics": 1
+   },
+   "crowd": 100.0,
+   "clip": 84.8,
+   "clip_naming_only": 91.0,
+   "predicted": 92.1
+  },
+  {
+   "name": "fail",
+   "crowd_top": "X",
+   "means_intended": true,
+   "names": {
+    "X": 20,
+    "Cross": 5,
+    "Close": 3,
+    "Wrong": 1,
+    "Multiply": 1
+   },
+   "crowd": 100.0,
+   "clip": 84.2,
+   "clip_naming_only": 99.7,
+   "predicted": 91.9
+  },
+  {
+   "name": "menu",
+   "crowd_top": "hamburger menu",
+   "means_intended": true,
+   "names": {
+    "hamburger menu": 20,
+    "menu": 5,
+    "hamburger": 3,
+    "three lines": 1,
+    "list": 1
+   },
+   "crowd": 100.0,
+   "clip": 84.2,
+   "clip_naming_only": 86.5,
+   "predicted": 91.8
+  },
+  {
+   "name": "board",
+   "crowd_top": "checkerboard",
+   "means_intended": true,
+   "names": {
+    "checkerboard": 14,
+    "chessboard": 8,
+    "checkers": 3,
+    "grid": 2,
+    "board": 1,
+    "tiles": 1,
+    "squares": 1
+   },
+   "crowd": 100.0,
+   "clip": 82.2,
+   "clip_naming_only": 89.0,
+   "predicted": 90.8
+  },
+  {
+   "name": "calendar",
+   "crowd_top": "Calendar",
+   "means_intended": true,
+   "names": {
+    "Calendar": 26,
+    "Date": 2,
+    "Schedule": 1,
+    "Planner": 1
+   },
+   "crowd": 100.0,
+   "clip": 80.8,
+   "clip_naming_only": 91.7,
+   "predicted": 90.2
+  },
+  {
+   "name": "question",
+   "crowd_top": "question mark",
+   "means_intended": true,
+   "names": {
+    "question mark": 27,
+    "help": 1,
+    "unknown": 1,
+    "mystery": 1
+   },
+   "crowd": 100.0,
+   "clip": 80.8,
+   "clip_naming_only": 87.1,
+   "predicted": 90.1
+  },
+  {
+   "name": "game",
+   "crowd_top": "game controller",
+   "means_intended": true,
+   "names": {
+    "game controller": 14,
+    "controller": 8,
+    "gamepad": 4,
+    "video game controller": 2,
+    "joystick": 1,
+    "console": 1
+   },
+   "crowd": 100.0,
+   "clip": 80.0,
+   "clip_naming_only": 90.7,
+   "predicted": 89.8
+  },
+  {
+   "name": "battery",
+   "crowd_top": "Battery",
+   "means_intended": true,
+   "names": {
+    "Battery": 18,
+    "Battery full": 5,
+    "Charging": 4,
+    "Power": 2,
+    "Energy": 1
+   },
+   "crowd": 100.0,
+   "clip": 79.1,
+   "clip_naming_only": 76.2,
+   "predicted": 89.3
+  },
+  {
+   "name": "folder",
+   "crowd_top": "folder",
+   "means_intended": true,
+   "names": {
+    "folder": 27,
+    "file folder": 2,
+    "directory": 1
+   },
+   "crowd": 100.0,
+   "clip": 78.0,
+   "clip_naming_only": 91.5,
+   "predicted": 88.8
+  },
+  {
+   "name": "traffic",
+   "crowd_top": "traffic light",
+   "means_intended": true,
+   "names": {
+    "traffic light": 14,
+    "stoplight": 8,
+    "stop light": 3,
+    "traffic signal": 3,
+    "signal": 1,
+    "lights": 1
+   },
+   "crowd": 96.7,
+   "clip": 79.0,
+   "clip_naming_only": 82.7,
+   "predicted": 88.5
+  },
+  {
+   "name": "tree",
+   "crowd_top": "tree",
+   "means_intended": true,
+   "names": {
+    "tree": 27,
+    "bush": 1,
+    "plant": 1,
+    "broccoli": 1
+   },
+   "crowd": 93.3,
+   "clip": 80.5,
+   "clip_naming_only": 81.9,
+   "predicted": 88.5
+  },
+  {
+   "name": "people",
+   "crowd_top": "people",
+   "means_intended": true,
+   "names": {
+    "people": 9,
+    "characters": 6,
+    "two people": 4,
+    "avatars": 3,
+    "figures": 2,
+    "men": 2,
+    "boys": 2,
+    "twins": 1,
+    "Minecraft characters": 1
+   },
+   "crowd": 100.0,
+   "clip": 76.4,
+   "clip_naming_only": 84.5,
+   "predicted": 87.9
+  },
+  {
+   "name": "home",
+   "crowd_top": "house",
+   "means_intended": true,
+   "names": {
+    "house": 24,
+    "home": 4,
+    "cottage": 1,
+    "building": 1
+   },
+   "crowd": 96.7,
+   "clip": 76.9,
+   "clip_naming_only": 74.6,
+   "predicted": 87.5
+  },
+  {
+   "name": "bolt",
+   "crowd_top": "lightning bolt",
+   "means_intended": true,
+   "names": {
+    "lightning bolt": 14,
+    "lightning": 8,
+    "bolt": 3,
+    "electricity": 2,
+    "thunder": 1,
+    "power": 1,
+    "flash": 1
+   },
+   "crowd": 100.0,
+   "clip": 74.4,
+   "clip_naming_only": 74.8,
+   "predicted": 86.9
+  },
+  {
+   "name": "card",
+   "crowd_top": "credit card",
+   "means_intended": true,
+   "names": {
+    "credit card": 14,
+    "card": 5,
+    "debit card": 4,
+    "bank card": 3,
+    "payment card": 2,
+    "id card": 2
+   },
+   "crowd": 100.0,
+   "clip": 74.1,
+   "clip_naming_only": 73.9,
+   "predicted": 86.8
+  },
+  {
+   "name": "exclaim",
+   "crowd_top": "exclamation mark",
+   "means_intended": true,
+   "names": {
+    "exclamation mark": 22,
+    "warning": 4,
+    "alert": 2,
+    "error": 1,
+    "stop": 1
+   },
+   "crowd": 96.7,
+   "clip": 75.5,
+   "clip_naming_only": 79.1,
+   "predicted": 86.8
+  },
+  {
+   "name": "rocket",
+   "crowd_top": "rocket",
+   "means_intended": true,
+   "names": {
+    "rocket": 26,
+    "spaceship": 2,
+    "missile": 1,
+    "shuttle": 1
+   },
+   "crowd": 100.0,
+   "clip": 73.6,
+   "clip_naming_only": 72.5,
+   "predicted": 86.5
+  },
+  {
+   "name": "cone",
+   "crowd_top": "traffic cone",
+   "means_intended": true,
+   "names": {
+    "traffic cone": 20,
+    "cone": 6,
+    "construction cone": 2,
+    "pylon": 1,
+    "triangle": 1
+   },
+   "crowd": 96.7,
+   "clip": 74.3,
+   "clip_naming_only": 69.6,
+   "predicted": 86.1
+  },
+  {
+   "name": "fire",
+   "crowd_top": "fire",
+   "means_intended": true,
+   "names": {
+    "fire": 19,
+    "flame": 6,
+    "lava": 2,
+    "torch": 2,
+    "hot": 1
+   },
+   "crowd": 93.3,
+   "clip": 75.2,
+   "clip_naming_only": 67.8,
+   "predicted": 85.9
+  },
+  {
+   "name": "stop",
+   "crowd_top": "no entry",
+   "means_intended": true,
+   "names": {
+    "no entry": 14,
+    "stop": 6,
+    "do not enter": 3,
+    "prohibited": 3,
+    "minus": 2,
+    "forbidden": 1,
+    "restricted": 1
+   },
+   "crowd": 93.3,
+   "clip": 75.1,
+   "clip_naming_only": 76.3,
+   "predicted": 85.8
+  },
+  {
+   "name": "bug",
+   "crowd_top": "ladybug",
+   "means_intended": true,
+   "names": {
+    "ladybug": 19,
+    "bug": 5,
+    "beetle": 3,
+    "ladybird": 2,
+    "insect": 1
+   },
+   "crowd": 100.0,
+   "clip": 71.4,
+   "clip_naming_only": 68.7,
+   "predicted": 85.5
+  },
+  {
+   "name": "gift",
+   "crowd_top": "gift",
+   "means_intended": true,
+   "names": {
+    "gift": 14,
+    "present": 8,
+    "gift box": 4,
+    "box": 2,
+    "package": 1,
+    "christmas present": 1
+   },
+   "crowd": 90.0,
+   "clip": 74.7,
+   "clip_naming_only": 84.6,
+   "predicted": 84.9
+  },
+  {
+   "name": "ruler",
+   "crowd_top": "ruler",
+   "means_intended": true,
+   "names": {
+    "ruler": 22,
+    "measuring tape": 3,
+    "tape measure": 2,
+    "yardstick": 1,
+    "scale": 1,
+    "meter stick": 1
+   },
+   "crowd": 96.7,
+   "clip": 71.7,
+   "clip_naming_only": 69.5,
+   "predicted": 84.9
+  },
+  {
+   "name": "keyboard",
+   "crowd_top": "keyboard",
+   "means_intended": true,
+   "names": {
+    "keyboard": 24,
+    "computer keyboard": 3,
+    "keys": 2,
+    "typing": 1
+   },
+   "crowd": 100.0,
+   "clip": 70.2,
+   "clip_naming_only": 76.3,
+   "predicted": 84.8
+  },
+  {
+   "name": "star",
+   "crowd_top": "star",
+   "means_intended": true,
+   "names": {
+    "star": 27,
+    "yellow star": 2,
+    "sun": 1
+   },
+   "crowd": 96.7,
+   "clip": 71.6,
+   "clip_naming_only": 74.9,
+   "predicted": 84.8
+  },
+  {
+   "name": "flag",
+   "crowd_top": "flag",
+   "means_intended": true,
+   "names": {
+    "flag": 22,
+    "red flag": 5,
+    "pennant": 2,
+    "banner": 1
+   },
+   "crowd": 100.0,
+   "clip": 70.0,
+   "clip_naming_only": 68.4,
+   "predicted": 84.7
+  },
+  {
+   "name": "plus",
+   "crowd_top": "plus",
+   "means_intended": true,
+   "names": {
+    "plus": 12,
+    "add": 6,
+    "cross": 3,
+    "plus sign": 3,
+    "medical": 2,
+    "health": 1,
+    "green circle": 1,
+    "positive": 1,
+    "button": 1,
+    "sign": 1
+   },
+   "crowd": 80.6,
+   "clip": 78.4,
+   "clip_naming_only": 84.1,
+   "predicted": 84.7
+  },
+  {
+   "name": "trend",
+   "crowd_top": "Graph",
+   "means_intended": true,
+   "names": {
+    "Graph": 9,
+    "Chart": 6,
+    "Growth": 5,
+    "Trend": 3,
+    "Arrow": 2,
+    "Stocks": 2,
+    "Increase": 1,
+    "Profit": 1,
+    "Line graph": 1
+   },
+   "crowd": 96.7,
+   "clip": 70.9,
+   "clip_naming_only": 76.7,
+   "predicted": 84.5
+  },
+  {
+   "name": "key",
+   "crowd_top": "key",
+   "means_intended": true,
+   "names": {
+    "key": 24,
+    "skeleton key": 2,
+    "old key": 1,
+    "door key": 1,
+    "lock": 1,
+    "gold key": 1
+   },
+   "crowd": 96.7,
+   "clip": 70.4,
+   "clip_naming_only": 75.2,
+   "predicted": 84.2
+  },
+  {
+   "name": "truck",
+   "crowd_top": "truck",
+   "means_intended": true,
+   "names": {
+    "truck": 20,
+    "delivery truck": 4,
+    "van": 3,
+    "vehicle": 2,
+    "lorry": 1
+   },
+   "crowd": 100.0,
+   "clip": 68.6,
+   "clip_naming_only": 69.5,
+   "predicted": 84.0
+  },
+  {
+   "name": "idea",
+   "crowd_top": "lightbulb",
+   "means_intended": true,
+   "names": {
+    "lightbulb": 28,
+    "light bulb": 1,
+    "bulb": 1
+   },
+   "crowd": 100.0,
+   "clip": 68.2,
+   "clip_naming_only": 70.2,
+   "predicted": 83.9
+  },
+  {
+   "name": "sliders",
+   "crowd_top": "slider",
+   "means_intended": true,
+   "names": {
+    "slider": 12,
+    "sliders": 8,
+    "equalizer": 4,
+    "volume": 2,
+    "settings": 2,
+    "mixer": 1,
+    "controls": 1
+   },
+   "crowd": 93.3,
+   "clip": 70.6,
+   "clip_naming_only": 70.8,
+   "predicted": 83.5
+  },
+  {
+   "name": "code",
+   "crowd_top": "code",
+   "means_intended": true,
+   "names": {
+    "code": 12,
+    "brackets": 6,
+    "programming": 3,
+    "html": 3,
+    "terminal": 2,
+    "coding": 2,
+    "less than greater than": 2
+   },
+   "crowd": 100.0,
+   "clip": 67.1,
+   "clip_naming_only": 72.9,
+   "predicted": 83.3
+  },
+  {
+   "name": "message",
+   "crowd_top": "chat",
+   "means_intended": true,
+   "names": {
+    "chat": 14,
+    "speech bubble": 8,
+    "message": 5,
+    "comment": 2,
+    "text": 1
+   },
+   "crowd": 100.0,
+   "clip": 67.2,
+   "clip_naming_only": 71.3,
+   "predicted": 83.3
+  },
+  {
+   "name": "monitor",
+   "crowd_top": "Computer",
+   "means_intended": true,
+   "names": {
+    "Computer": 12,
+    "Monitor": 9,
+    "Desktop": 4,
+    "Screen": 2,
+    "TV": 2,
+    "Display": 1
+   },
+   "crowd": 100.0,
+   "clip": 67.1,
+   "clip_naming_only": 71.9,
+   "predicted": 83.3
+  },
+  {
+   "name": "floppy",
+   "crowd_top": "floppy disk",
+   "means_intended": true,
+   "names": {
+    "floppy disk": 14,
+    "save": 6,
+    "floppy": 4,
+    "disk": 3,
+    "diskette": 1,
+    "storage": 1,
+    "memory": 1
+   },
+   "crowd": 96.7,
+   "clip": 68.5,
+   "clip_naming_only": 72.8,
+   "predicted": 83.2
+  },
+  {
+   "name": "done",
+   "crowd_top": "checkmark",
+   "means_intended": true,
+   "names": {
+    "checkmark": 24,
+    "tick": 3,
+    "check": 2,
+    "done": 1
+   },
+   "crowd": 100.0,
+   "clip": 66.8,
+   "clip_naming_only": 73.2,
+   "predicted": 83.1
+  },
+  {
+   "name": "medal",
+   "crowd_top": "medal",
+   "means_intended": true,
+   "names": {
+    "medal": 17,
+    "award": 4,
+    "trophy": 3,
+    "ribbon": 2,
+    "badge": 2,
+    "prize": 1,
+    "gold medal": 1
+   },
+   "crowd": 100.0,
+   "clip": 66.7,
+   "clip_naming_only": 74.5,
+   "predicted": 83.1
+  },
+  {
+   "name": "plug",
+   "crowd_top": "plug",
+   "means_intended": true,
+   "names": {
+    "plug": 22,
+    "power plug": 3,
+    "electric plug": 2,
+    "charger": 2,
+    "outlet": 1
+   },
+   "crowd": 100.0,
+   "clip": 66.2,
+   "clip_naming_only": 67.3,
+   "predicted": 82.8
+  },
+  {
+   "name": "doc",
+   "crowd_top": "document",
+   "means_intended": true,
+   "names": {
+    "document": 13,
+    "file": 9,
+    "text": 3,
+    "paper": 2,
+    "page": 2,
+    "note": 1
+   },
+   "crowd": 100.0,
+   "clip": 65.7,
+   "clip_naming_only": 71.8,
+   "predicted": 82.6
+  },
+  {
+   "name": "next",
+   "crowd_top": "arrow",
+   "means_intended": true,
+   "names": {
+    "arrow": 14,
+    "left arrow": 8,
+    "back": 3,
+    "pointer": 2,
+    "previous": 2,
+    "left": 1
+   },
+   "crowd": 80.0,
+   "clip": 74.6,
+   "clip_naming_only": 85.1,
+   "predicted": 82.6
+  },
+  {
+   "name": "bell",
+   "crowd_top": "Bell",
+   "means_intended": true,
+   "names": {
+    "Bell": 21,
+    "Notification": 3,
+    "Alarm": 2,
+    "Alert": 2,
+    "Lamp": 1,
+    "Trophy": 1
+   },
+   "crowd": 93.3,
+   "clip": 68.5,
+   "clip_naming_only": 65.9,
+   "predicted": 82.5
+  },
+  {
+   "name": "hammer",
+   "crowd_top": "hammer",
+   "means_intended": true,
+   "names": {
+    "hammer": 22,
+    "mallet": 4,
+    "gavel": 2,
+    "tool": 1,
+    "sledgehammer": 1
+   },
+   "crowd": 93.3,
+   "clip": 68.6,
+   "clip_naming_only": 69.8,
+   "predicted": 82.5
+  },
+  {
+   "name": "warning",
+   "crowd_top": "warning",
+   "means_intended": true,
+   "names": {
+    "warning": 22,
+    "alert": 3,
+    "triangle": 2,
+    "caution": 2,
+    "danger": 1
+   },
+   "crowd": 100.0,
+   "clip": 65.6,
+   "clip_naming_only": 66.3,
+   "predicted": 82.5
+  },
+  {
+   "name": "sync",
+   "crowd_top": "swap",
+   "means_intended": true,
+   "names": {
+    "swap": 9,
+    "exchange": 6,
+    "arrows": 5,
+    "switch": 3,
+    "transfer": 2,
+    "sync": 2,
+    "refresh": 1,
+    "left and right arrows": 1,
+    "trade": 1
+   },
+   "crowd": 90.0,
+   "clip": 69.6,
+   "clip_naming_only": 77.0,
+   "predicted": 82.3
+  },
+  {
+   "name": "trash",
+   "crowd_top": "trash can",
+   "means_intended": true,
+   "names": {
+    "trash can": 22,
+    "trash": 4,
+    "garbage can": 2,
+    "bin": 1,
+    "waste basket": 1
+   },
+   "crowd": 100.0,
+   "clip": 64.5,
+   "clip_naming_only": 66.6,
+   "predicted": 82.0
+  },
+  {
+   "name": "download",
+   "crowd_top": "download",
+   "means_intended": true,
+   "names": {
+    "download": 22,
+    "arrow down": 4,
+    "inbox": 2,
+    "save": 1,
+    "down arrow": 1
+   },
+   "crowd": 93.3,
+   "clip": 66.8,
+   "clip_naming_only": 75.8,
+   "predicted": 81.6
+  },
+  {
+   "name": "cursor",
+   "crowd_top": "arrow",
+   "means_intended": true,
+   "names": {
+    "arrow": 14,
+    "cursor": 9,
+    "pointer": 4,
+    "mouse pointer": 2,
+    "mouse cursor": 1
+   },
+   "crowd": 100.0,
+   "clip": 63.5,
+   "clip_naming_only": 70.3,
+   "predicted": 81.5
+  },
+  {
+   "name": "percent",
+   "crowd_top": "percent",
+   "means_intended": true,
+   "names": {
+    "percent": 14,
+    "percent sign": 6,
+    "percentage": 5,
+    "discount": 3,
+    "sale": 2
+   },
+   "crowd": 100.0,
+   "clip": 63.2,
+   "clip_naming_only": 66.6,
+   "predicted": 81.3
+  },
+  {
+   "name": "hourglass",
+   "crowd_top": "hourglass",
+   "means_intended": true,
+   "names": {
+    "hourglass": 26,
+    "sand timer": 2,
+    "timer": 1,
+    "time": 1
+   },
+   "crowd": 100.0,
+   "clip": 62.9,
+   "clip_naming_only": 68.5,
+   "predicted": 81.2
+  },
+  {
+   "name": "hash",
+   "crowd_top": "hashtag",
+   "means_intended": true,
+   "names": {
+    "hashtag": 14,
+    "hash": 5,
+    "pound": 4,
+    "number sign": 2,
+    "tic-tac-toe": 2,
+    "grid": 2,
+    "pound sign": 1
+   },
+   "crowd": 86.7,
+   "clip": 68.5,
+   "clip_naming_only": 69.4,
+   "predicted": 81.1
+  },
+  {
+   "name": "thumbup",
+   "crowd_top": "thumbs up",
+   "means_intended": true,
+   "names": {
+    "thumbs up": 22,
+    "like": 4,
+    "hand": 2,
+    "approve": 2
+   },
+   "crowd": 93.3,
+   "clip": 65.7,
+   "clip_naming_only": 65.2,
+   "predicted": 81.1
+  },
+  {
+   "name": "sun",
+   "crowd_top": "Sun",
+   "means_intended": true,
+   "names": {
+    "Sun": 24,
+    "Star": 2,
+    "Sunny": 1,
+    "Light": 1,
+    "Flower": 1,
+    "Ball": 1
+   },
+   "crowd": 86.7,
+   "clip": 68.3,
+   "clip_naming_only": 67.1,
+   "predicted": 81.0
+  },
+  {
+   "name": "server",
+   "crowd_top": "server",
+   "means_intended": true,
+   "names": {
+    "server": 14,
+    "rack": 5,
+    "database": 4,
+    "computer": 3,
+    "storage": 2,
+    "network": 2
+   },
+   "crowd": 93.3,
+   "clip": 65.3,
+   "clip_naming_only": 70.0,
+   "predicted": 80.9
+  },
+  {
+   "name": "diamond",
+   "crowd_top": "diamond",
+   "means_intended": true,
+   "names": {
+    "diamond": 22,
+    "gem": 5,
+    "crystal": 2,
+    "jewel": 1
+   },
+   "crowd": 100.0,
+   "clip": 62.1,
+   "clip_naming_only": 60.0,
+   "predicted": 80.7
+  },
+  {
+   "name": "snowflake",
+   "crowd_top": "snowflake",
+   "means_intended": true,
+   "names": {
+    "snowflake": 22,
+    "star": 3,
+    "asterisk": 2,
+    "sparkle": 1,
+    "flower": 1,
+    "sun": 1
+   },
+   "crowd": 80.0,
+   "clip": 70.8,
+   "clip_naming_only": 74.8,
+   "predicted": 80.7
+  },
+  {
+   "name": "wifi",
+   "crowd_top": "wifi",
+   "means_intended": true,
+   "names": {
+    "wifi": 19,
+    "signal": 4,
+    "wireless": 3,
+    "internet": 2,
+    "network": 1,
+    "antenna": 1
+   },
+   "crowd": 100.0,
+   "clip": 61.7,
+   "clip_naming_only": 64.0,
+   "predicted": 80.6
+  },
+  {
+   "name": "magnet",
+   "crowd_top": "Magnet",
+   "means_intended": true,
+   "names": {
+    "Magnet": 17,
+    "Horseshoe magnet": 6,
+    "U magnet": 4,
+    "Horseshoe": 2,
+    "Arch": 1
+   },
+   "crowd": 96.7,
+   "clip": 63.0,
+   "clip_naming_only": 69.0,
+   "predicted": 80.5
+  },
+  {
+   "name": "terminal",
+   "crowd_top": "Terminal",
+   "means_intended": true,
+   "names": {
+    "Terminal": 14,
+    "Console": 4,
+    "Command prompt": 3,
+    "Prompt": 2,
+    "Shell": 2,
+    "Cursor": 2,
+    "Arrow": 1,
+    "Greater than": 1,
+    "Code": 1
+   },
+   "crowd": 96.7,
+   "clip": 62.6,
+   "clip_naming_only": 66.7,
+   "predicted": 80.3
+  },
+  {
+   "name": "model",
+   "crowd_top": "robot",
+   "means_intended": true,
+   "names": {
+    "robot": 26,
+    "android": 2,
+    "computer": 1,
+    "tv": 1
+   },
+   "crowd": 93.3,
+   "clip": 63.2,
+   "clip_naming_only": 63.2,
+   "predicted": 79.8
+  },
+  {
+   "name": "skull",
+   "crowd_top": "skull",
+   "means_intended": true,
+   "names": {
+    "skull": 27,
+    "ghost": 1,
+    "alien": 1,
+    "robot": 1
+   },
+   "crowd": 90.0,
+   "clip": 64.6,
+   "clip_naming_only": 64.8,
+   "predicted": 79.8
+  },
+  {
+   "name": "table",
+   "crowd_top": "table",
+   "means_intended": true,
+   "names": {
+    "table": 14,
+    "grid": 6,
+    "spreadsheet": 4,
+    "layout": 3,
+    "window": 2,
+    "calendar": 1
+   },
+   "crowd": 90.0,
+   "clip": 64.3,
+   "clip_naming_only": 68.1,
+   "predicted": 79.7
+  },
+  {
+   "name": "upload",
+   "crowd_top": "upload",
+   "means_intended": true,
+   "names": {
+    "upload": 14,
+    "arrow up": 6,
+    "eject": 4,
+    "export": 3,
+    "load": 2,
+    "send": 1
+   },
+   "crowd": 80.0,
+   "clip": 68.7,
+   "clip_naming_only": 78.7,
+   "predicted": 79.7
+  },
+  {
+   "name": "dice",
+   "crowd_top": "dice",
+   "means_intended": true,
+   "names": {
+    "dice": 14,
+    "die": 6,
+    "five": 2,
+    "button": 3,
+    "target": 2,
+    "square": 2,
+    "record": 1
+   },
+   "crowd": 73.3,
+   "clip": 71.1,
+   "clip_naming_only": 70.3,
+   "predicted": 79.4
+  },
+  {
+   "name": "building",
+   "crowd_top": "building",
+   "means_intended": true,
+   "names": {
+    "building": 16,
+    "office building": 5,
+    "apartment": 3,
+    "skyscraper": 3,
+    "tower": 2,
+    "hotel": 1
+   },
+   "crowd": 100.0,
+   "clip": 59.2,
+   "clip_naming_only": 57.5,
+   "predicted": 79.3
+  },
+  {
+   "name": "image",
+   "crowd_top": "landscape",
+   "means_intended": true,
+   "names": {
+    "landscape": 10,
+    "hills": 6,
+    "mountain": 5,
+    "sun": 4,
+    "picture": 2,
+    "grass": 2,
+    "island": 1
+   },
+   "crowd": 76.7,
+   "clip": 68.7,
+   "clip_naming_only": 71.8,
+   "predicted": 78.9
+  },
+  {
+   "name": "lock",
+   "crowd_top": "lock",
+   "means_intended": true,
+   "names": {
+    "lock": 28,
+    "padlock": 2
+   },
+   "crowd": 100.0,
+   "clip": 58.2,
+   "clip_naming_only": 63.2,
+   "predicted": 78.8
+  },
+  {
+   "name": "list",
+   "crowd_top": "clipboard",
+   "means_intended": true,
+   "names": {
+    "clipboard": 14,
+    "checklist": 6,
+    "list": 3,
+    "document": 2,
+    "notes": 2,
+    "form": 1,
+    "paper": 1,
+    "todo": 1
+   },
+   "crowd": 86.7,
+   "clip": 63.7,
+   "clip_naming_only": 66.0,
+   "predicted": 78.7
+  },
+  {
+   "name": "money",
+   "crowd_top": "Coin",
+   "means_intended": true,
+   "names": {
+    "Coin": 12,
+    "Dollar": 8,
+    "Money": 4,
+    "Gold coin": 3,
+    "Dollar sign": 2,
+    "Currency": 1
+   },
+   "crowd": 100.0,
+   "clip": 58.0,
+   "clip_naming_only": 60.4,
+   "predicted": 78.7
+  },
+  {
+   "name": "ghost",
+   "crowd_top": "ghost",
+   "means_intended": true,
+   "names": {
+    "ghost": 24,
+    "Pac-Man ghost": 2,
+    "spirit": 1,
+    "Boo": 1,
+    "skull": 1,
+    "monster": 1
+   },
+   "crowd": 93.3,
+   "clip": 60.7,
+   "clip_naming_only": 65.8,
+   "predicted": 78.6
+  },
+  {
+   "name": "trophy",
+   "crowd_top": "trophy",
+   "means_intended": true,
+   "names": {
+    "trophy": 26,
+    "cup": 3,
+    "award": 1
+   },
+   "crowd": 100.0,
+   "clip": 57.8,
+   "clip_naming_only": 60.6,
+   "predicted": 78.6
+  },
+  {
+   "name": "camera",
+   "crowd_top": "camera",
+   "means_intended": true,
+   "names": {
+    "camera": 27,
+    "photo": 1,
+    "box": 1,
+    "radio": 1
+   },
+   "crowd": 93.3,
+   "clip": 60.5,
+   "clip_naming_only": 58.2,
+   "predicted": 78.5
+  },
+  {
+   "name": "copy",
+   "crowd_top": "copy",
+   "means_intended": true,
+   "names": {
+    "copy": 9,
+    "documents": 6,
+    "files": 5,
+    "duplicate": 3,
+    "pages": 2,
+    "paste": 2,
+    "notes": 1,
+    "text": 1,
+    "list": 1
+   },
+   "crowd": 83.3,
+   "clip": 64.9,
+   "clip_naming_only": 70.9,
+   "predicted": 78.5
+  },
+  {
+   "name": "gear",
+   "crowd_top": "gear",
+   "means_intended": true,
+   "names": {
+    "gear": 22,
+    "cog": 5,
+    "settings": 2,
+    "sun": 1
+   },
+   "crowd": 96.7,
+   "clip": 58.8,
+   "clip_naming_only": 62.3,
+   "predicted": 78.4
+  },
+  {
+   "name": "info",
+   "crowd_top": "info",
+   "means_intended": true,
+   "names": {
+    "info": 14,
+    "i": 6,
+    "information": 4,
+    "letter i": 3,
+    "exclamation": 2,
+    "alert": 1
+   },
+   "crowd": 90.0,
+   "clip": 61.7,
+   "clip_naming_only": 63.1,
+   "predicted": 78.4
+  },
+  {
+   "name": "speaker",
+   "crowd_top": "Speaker",
+   "means_intended": true,
+   "names": {
+    "Speaker": 12,
+    "Volume": 8,
+    "Sound": 5,
+    "Audio": 3,
+    "Megaphone": 2
+   },
+   "crowd": 100.0,
+   "clip": 56.5,
+   "clip_naming_only": 60.8,
+   "predicted": 78.0
+  },
+  {
+   "name": "drop",
+   "crowd_top": "water drop",
+   "means_intended": true,
+   "names": {
+    "water drop": 11,
+    "droplet": 6,
+    "raindrop": 4,
+    "teardrop": 3,
+    "drop": 3,
+    "water": 1,
+    "tear": 1,
+    "gem": 1
+   },
+   "crowd": 96.7,
+   "clip": 57.4,
+   "clip_naming_only": 61.9,
+   "predicted": 77.7
+  },
+  {
+   "name": "cart",
+   "crowd_top": "shopping cart",
+   "means_intended": true,
+   "names": {
+    "shopping cart": 27,
+    "cart": 2,
+    "trolley": 1
+   },
+   "crowd": 100.0,
+   "clip": 55.7,
+   "clip_naming_only": 59.2,
+   "predicted": 77.6
+  },
+  {
+   "name": "mail",
+   "crowd_top": "envelope",
+   "means_intended": true,
+   "names": {
+    "envelope": 26,
+    "mail": 3,
+    "email": 1
+   },
+   "crowd": 100.0,
+   "clip": 55.5,
+   "clip_naming_only": 59.2,
+   "predicted": 77.5
+  },
+  {
+   "name": "cloud",
+   "crowd_top": "cloud",
+   "means_intended": true,
+   "names": {
+    "cloud": 26,
+    "blob": 2,
+    "sky": 1,
+    "bubble": 1
+   },
+   "crowd": 90.0,
+   "clip": 59.8,
+   "clip_naming_only": 62.6,
+   "predicted": 77.4
+  },
+  {
+   "name": "eye",
+   "crowd_top": "eye",
+   "means_intended": true,
+   "names": {
+    "eye": 22,
+    "eyeball": 4,
+    "blue eye": 2,
+    "watch": 1,
+    "look": 1
+   },
+   "crowd": 100.0,
+   "clip": 55.1,
+   "clip_naming_only": 53.5,
+   "predicted": 77.3
+  },
+  {
+   "name": "shield",
+   "crowd_top": "shield",
+   "means_intended": true,
+   "names": {
+    "shield": 12,
+    "checkmark": 8,
+    "verified": 5,
+    "security": 3,
+    "badge": 2
+   },
+   "crowd": 73.3,
+   "clip": 66.4,
+   "clip_naming_only": 70.7,
+   "predicted": 77.1
+  },
+  {
+   "name": "target",
+   "crowd_top": "target",
+   "means_intended": true,
+   "names": {
+    "target": 12,
+    "bullseye": 6,
+    "circle": 4,
+    "record": 3,
+    "button": 2,
+    "stop": 2,
+    "ring": 1
+   },
+   "crowd": 60.0,
+   "clip": 72.1,
+   "clip_naming_only": 80.2,
+   "predicted": 77.0
+  },
+  {
+   "name": "loop",
+   "crowd_top": "refresh",
+   "means_intended": true,
+   "names": {
+    "refresh": 12,
+    "sync": 6,
+    "reload": 4,
+    "C": 3,
+    "loop": 2,
+    "arrows": 2,
+    "circle": 1
+   },
+   "crowd": 86.7,
+   "clip": 60.3,
+   "clip_naming_only": 63.4,
+   "predicted": 76.9
+  },
+  {
+   "name": "broom",
+   "crowd_top": "broom",
+   "means_intended": true,
+   "names": {
+    "broom": 18,
+    "mop": 5,
+    "bell": 3,
+    "brush": 2,
+    "dustpan": 1,
+    "shovel": 1
+   },
+   "crowd": 83.3,
+   "clip": 60.5,
+   "clip_naming_only": 59.8,
+   "predicted": 76.3
+  },
+  {
+   "name": "umbrella",
+   "crowd_top": "mushroom",
+   "means_intended": false,
+   "names": {
+    "mushroom": 24,
+    "toadstool": 3,
+    "fungus": 1,
+    "amanita": 1,
+    "tree": 1
+   },
+   "crowd": 93.3,
+   "clip": 77.3,
+   "clip_naming_only": 69.4,
+   "predicted": 76.2
+  },
+  {
+   "name": "inbox",
+   "crowd_top": "inbox",
+   "means_intended": true,
+   "names": {
+    "inbox": 14,
+    "tray": 6,
+    "print": 3,
+    "archive": 3,
+    "document": 2,
+    "file": 2
+   },
+   "crowd": 66.7,
+   "clip": 67.1,
+   "clip_naming_only": 72.9,
+   "predicted": 75.9
+  },
+  {
+   "name": "play",
+   "crowd_top": "Play",
+   "means_intended": true,
+   "names": {
+    "Play": 17,
+    "Triangle": 5,
+    "Arrow": 4,
+    "Play button": 2,
+    "Forward": 1,
+    "Megaphone": 1
+   },
+   "crowd": 93.3,
+   "clip": 55.1,
+   "clip_naming_only": 54.8,
+   "predicted": 75.8
+  },
+  {
+   "name": "search",
+   "crowd_top": "magnifying glass",
+   "means_intended": true,
+   "names": {
+    "magnifying glass": 18,
+    "magnifier": 4,
+    "search": 3,
+    "lens": 2,
+    "zoom": 2,
+    "mirror": 1
+   },
+   "crowd": 96.7,
+   "clip": 53.2,
+   "clip_naming_only": 53.7,
+   "predicted": 75.6
+  },
+  {
+   "name": "printer",
+   "crowd_top": "printer",
+   "means_intended": true,
+   "names": {
+    "printer": 24,
+    "fax machine": 3,
+    "machine": 2,
+    "copier": 1
+   },
+   "crowd": 93.3,
+   "clip": 54.4,
+   "clip_naming_only": 57.6,
+   "predicted": 75.4
+  },
+  {
+   "name": "time",
+   "crowd_top": "clock",
+   "means_intended": true,
+   "names": {
+    "clock": 22,
+    "time": 4,
+    "watch": 2,
+    "timer": 1,
+    "alarm": 1
+   },
+   "crowd": 100.0,
+   "clip": 51.1,
+   "clip_naming_only": 55.6,
+   "predicted": 75.3
+  },
+  {
+   "name": "thumbdown",
+   "crowd_top": "thumbs down",
+   "means_intended": true,
+   "names": {
+    "thumbs down": 14,
+    "fist": 5,
+    "hand": 4,
+    "punch": 3,
+    "glove": 2,
+    "mitten": 1,
+    "pointing": 1
+   },
+   "crowd": 46.7,
+   "clip": 74.1,
+   "clip_naming_only": 73.7,
+   "predicted": 75.1
+  },
+  {
+   "name": "stopwatch",
+   "crowd_top": "stopwatch",
+   "means_intended": true,
+   "names": {
+    "stopwatch": 14,
+    "timer": 8,
+    "clock": 5,
+    "alarm clock": 2,
+    "watch": 1
+   },
+   "crowd": 100.0,
+   "clip": 50.1,
+   "clip_naming_only": 47.6,
+   "predicted": 74.8
+  },
+  {
+   "name": "checkbox",
+   "crowd_top": "checkmark",
+   "means_intended": true,
+   "names": {
+    "checkmark": 12,
+    "graph": 7,
+    "chart": 4,
+    "arrow": 3,
+    "tick": 2,
+    "trend": 2
+   },
+   "crowd": 46.7,
+   "clip": 73.2,
+   "clip_naming_only": 76.8,
+   "predicted": 74.6
+  },
+  {
+   "name": "door",
+   "crowd_top": "door",
+   "means_intended": true,
+   "names": {
+    "door": 22,
+    "picture": 3,
+    "frame": 2,
+    "window": 2,
+    "box": 1
+   },
+   "crowd": 73.3,
+   "clip": 61.0,
+   "clip_naming_only": 62.8,
+   "predicted": 74.3
+  },
+  {
+   "name": "safe",
+   "crowd_top": "safe",
+   "means_intended": true,
+   "names": {
+    "safe": 14,
+    "lock": 6,
+    "vault": 4,
+    "key": 3,
+    "security": 1,
+    "strongbox": 1,
+    "combination lock": 1
+   },
+   "crowd": 90.0,
+   "clip": 53.4,
+   "clip_naming_only": 57.8,
+   "predicted": 74.2
+  },
+  {
+   "name": "browser",
+   "crowd_top": "window",
+   "means_intended": true,
+   "names": {
+    "window": 9,
+    "browser": 6,
+    "app": 4,
+    "website": 3,
+    "image": 3,
+    "layout": 2,
+    "picture": 2,
+    "form": 1
+   },
+   "crowd": 60.0,
+   "clip": 66.2,
+   "clip_naming_only": 70.5,
+   "predicted": 74.1
+  },
+  {
+   "name": "puzzle",
+   "crowd_top": "puzzle piece",
+   "means_intended": true,
+   "names": {
+    "puzzle piece": 9,
+    "tree": 6,
+    "cloud": 4,
+    "bush": 3,
+    "blob": 3,
+    "cactus": 2,
+    "plant": 2,
+    "shape": 1
+   },
+   "crowd": 30.0,
+   "clip": 79.0,
+   "clip_naming_only": 83.9,
+   "predicted": 73.9
+  },
+  {
+   "name": "funnel",
+   "crowd_top": "funnel",
+   "means_intended": true,
+   "names": {
+    "funnel": 13,
+    "filter": 11,
+    "triangle": 3,
+    "arrow": 2,
+    "cone": 1
+   },
+   "crowd": 80.0,
+   "clip": 56.8,
+   "clip_naming_only": 55.8,
+   "predicted": 73.7
+  },
+  {
+   "name": "moon",
+   "crowd_top": "moon",
+   "means_intended": true,
+   "names": {
+    "moon": 24,
+    "crescent moon": 4,
+    "banana": 1,
+    "pac-man": 1
+   },
+   "crowd": 93.3,
+   "clip": 50.7,
+   "clip_naming_only": 51.8,
+   "predicted": 73.6
+  },
+  {
+   "name": "notebook",
+   "crowd_top": "notebook",
+   "means_intended": true,
+   "names": {
+    "notebook": 11,
+    "notepad": 6,
+    "document": 4,
+    "note": 3,
+    "book": 2,
+    "file": 2,
+    "list": 1,
+    "memo": 1
+   },
+   "crowd": 76.7,
+   "clip": 57.4,
+   "clip_naming_only": 59.8,
+   "predicted": 73.3
+  },
+  {
+   "name": "shuffle",
+   "crowd_top": "X",
+   "means_intended": false,
+   "names": {
+    "X": 18,
+    "cross": 5,
+    "close": 3,
+    "multiply": 2,
+    "letter X": 2
+   },
+   "crowd": 90.0,
+   "clip": 72.6,
+   "clip_naming_only": 76.0,
+   "predicted": 73.1
+  },
+  {
+   "name": "brackets",
+   "crowd_top": "brackets",
+   "means_intended": true,
+   "names": {
+    "brackets": 14,
+    "square brackets": 8,
+    "bracket": 3,
+    "[]": 2,
+    "braces": 1,
+    "parentheses": 1,
+    "frame": 1
+   },
+   "crowd": 96.7,
+   "clip": 47.2,
+   "clip_naming_only": 52.1,
+   "predicted": 72.6
+  },
+  {
+   "name": "receipt",
+   "crowd_top": "document",
+   "means_intended": true,
+   "names": {
+    "document": 12,
+    "file": 8,
+    "paper": 4,
+    "page": 2,
+    "receipt": 2,
+    "note": 1,
+    "text": 1
+   },
+   "crowd": 93.3,
+   "clip": 48.6,
+   "clip_naming_only": 50.9,
+   "predicted": 72.5
+  },
+  {
+   "name": "book",
+   "crowd_top": "book",
+   "means_intended": true,
+   "names": {
+    "book": 19,
+    "open book": 4,
+    "bread": 3,
+    "notebook": 2,
+    "sandwich": 2
+   },
+   "crowd": 83.3,
+   "clip": 52.7,
+   "clip_naming_only": 51.4,
+   "predicted": 72.4
+  },
+  {
+   "name": "braces",
+   "crowd_top": "curly braces",
+   "means_intended": true,
+   "names": {
+    "curly braces": 12,
+    "braces": 8,
+    "brackets": 4,
+    "curly brackets": 3,
+    "bracket": 1,
+    "parentheses": 1,
+    "code": 1
+   },
+   "crowd": 96.7,
+   "clip": 45.9,
+   "clip_naming_only": 43.8,
+   "predicted": 71.9
+  },
+  {
+   "name": "pen",
+   "crowd_top": "Pencil",
+   "means_intended": true,
+   "names": {
+    "Pencil": 14,
+    "Sword": 9,
+    "Knife": 2,
+    "Torch": 2,
+    "Dagger": 1,
+    "Crayon": 1,
+    "Stick": 1
+   },
+   "crowd": 50.0,
+   "clip": 65.7,
+   "clip_naming_only": 63.4,
+   "predicted": 71.6
+  },
+  {
+   "name": "trenddown",
+   "crowd_top": "downward trend",
+   "means_intended": true,
+   "names": {
+    "downward trend": 8,
+    "graph": 6,
+    "chart": 5,
+    "decline": 3,
+    "stairs": 3,
+    "line graph": 2,
+    "zigzag": 2,
+    "drop": 1
+   },
+   "crowd": 40.0,
+   "clip": 69.9,
+   "clip_naming_only": 78.3,
+   "predicted": 71.5
+  },
+  {
+   "name": "microscope",
+   "crowd_top": "microscope",
+   "means_intended": true,
+   "names": {
+    "microscope": 24,
+    "telescope": 2,
+    "lab equipment": 1,
+    "science": 1,
+    "lamp": 1,
+    "projector": 1
+   },
+   "crowd": 86.7,
+   "clip": 47.9,
+   "clip_naming_only": 49.8,
+   "predicted": 70.7
+  },
+  {
+   "name": "test",
+   "crowd_top": "potion",
+   "means_intended": false,
+   "names": {
+    "potion": 10,
+    "flask": 8,
+    "bottle": 4,
+    "beaker": 4,
+    "erlenmeyer flask": 2,
+    "chemistry": 1,
+    "poison": 1
+   },
+   "crowd": 93.3,
+   "clip": 65.6,
+   "clip_naming_only": 68.1,
+   "predicted": 70.4
+  },
+  {
+   "name": "spider",
+   "crowd_top": "spider",
+   "means_intended": true,
+   "names": {
+    "spider": 12,
+    "bug": 8,
+    "alien": 5,
+    "crab": 3,
+    "beetle": 2
+   },
+   "crowd": 66.7,
+   "clip": 53.5,
+   "clip_naming_only": 53.6,
+   "predicted": 69.1
+  },
+  {
+   "name": "scissors",
+   "crowd_top": "scissors",
+   "means_intended": true,
+   "names": {
+    "scissors": 22,
+    "X": 3,
+    "sunglasses": 2,
+    "glasses": 2,
+    "cut": 1
+   },
+   "crowd": 76.7,
+   "clip": 48.8,
+   "clip_naming_only": 50.6,
+   "predicted": 69.0
+  },
+  {
+   "name": "bridge",
+   "crowd_top": "bridge",
+   "means_intended": true,
+   "names": {
+    "bridge": 22,
+    "gate": 3,
+    "arch": 2,
+    "crown": 1,
+    "castle": 1,
+    "dam": 1
+   },
+   "crowd": 80.0,
+   "clip": 47.1,
+   "clip_naming_only": 42.9,
+   "predicted": 68.8
+  },
+  {
+   "name": "sort",
+   "crowd_top": "bar chart",
+   "means_intended": false,
+   "names": {
+    "bar chart": 11,
+    "chart": 6,
+    "graph": 4,
+    "menu": 3,
+    "lines": 2,
+    "stats": 2,
+    "histogram": 1,
+    "bars": 1
+   },
+   "crowd": 43.3,
+   "clip": 82.7,
+   "clip_naming_only": 83.2,
+   "predicted": 68.0
+  },
+  {
+   "name": "phone",
+   "crowd_top": "phone",
+   "means_intended": true,
+   "names": {
+    "phone": 9,
+    "mobile": 4,
+    "document": 4,
+    "list": 3,
+    "menu": 3,
+    "file": 2,
+    "card": 2,
+    "battery": 1,
+    "button": 1,
+    "sign": 1,
+    "computer": 1
+   },
+   "crowd": 41.9,
+   "clip": 60.8,
+   "clip_naming_only": 65.7,
+   "predicted": 67.4
+  },
+  {
+   "name": "brain",
+   "crowd_top": "Heart",
+   "means_intended": false,
+   "names": {
+    "Heart": 24,
+    "Love": 3,
+    "Pink heart": 2,
+    "Brain": 1
+   },
+   "crowd": 86.7,
+   "clip": 60.8,
+   "clip_naming_only": 64.9,
+   "predicted": 66.5
+  },
+  {
+   "name": "package",
+   "crowd_top": "treasure chest",
+   "means_intended": false,
+   "names": {
+    "treasure chest": 14,
+    "chest": 6,
+    "box": 4,
+    "trunk": 3,
+    "crate": 2,
+    "suitcase": 1
+   },
+   "crowd": 76.7,
+   "clip": 62.5,
+   "clip_naming_only": 64.4,
+   "predicted": 65.1
+  },
+  {
+   "name": "palette",
+   "crowd_top": "face",
+   "means_intended": false,
+   "names": {
+    "face": 9,
+    "person": 5,
+    "character": 4,
+    "potato": 3,
+    "emoji": 3,
+    "smiley": 2,
+    "head": 2,
+    "pixel art": 2
+   },
+   "crowd": 36.7,
+   "clip": 77.9,
+   "clip_naming_only": 81.9,
+   "predicted": 64.1
+  },
+  {
+   "name": "network",
+   "crowd_top": "tree",
+   "means_intended": false,
+   "names": {
+    "tree": 8,
+    "network": 6,
+    "hierarchy": 5,
+    "diagram": 4,
+    "flowchart": 2,
+    "org chart": 2,
+    "branch": 2,
+    "fork": 1
+   },
+   "crowd": 56.7,
+   "clip": 68.3,
+   "clip_naming_only": 69.0,
+   "predicted": 63.7
+  },
+  {
+   "name": "cube",
+   "crowd_top": "diamond",
+   "means_intended": false,
+   "names": {
+    "diamond": 14,
+    "gem": 9,
+    "crystal": 3,
+    "shield": 2,
+    "jewel": 1,
+    "ice": 1
+   },
+   "crowd": 80.0,
+   "clip": 58.0,
+   "clip_naming_only": 53.1,
+   "predicted": 63.6
+  },
+  {
+   "name": "wrench",
+   "crowd_top": "Y",
+   "means_intended": false,
+   "names": {
+    "Y": 12,
+    "slingshot": 4,
+    "tooth": 3,
+    "letter Y": 3,
+    "fork": 2,
+    "tuning fork": 2,
+    "trophy": 2,
+    "anchor": 1,
+    "wrench": 1
+   },
+   "crowd": 50.0,
+   "clip": 71.0,
+   "clip_naming_only": 81.2,
+   "predicted": 63.5
+  },
+  {
+   "name": "link",
+   "crowd_top": "infinity",
+   "means_intended": false,
+   "names": {
+    "infinity": 8,
+    "chain": 7,
+    "rings": 5,
+    "links": 4,
+    "circles": 3,
+    "linked rings": 2,
+    "loop": 1
+   },
+   "crowd": 60.0,
+   "clip": 65.6,
+   "clip_naming_only": 73.2,
+   "predicted": 63.0
+  },
+  {
+   "name": "commit",
+   "crowd_top": "plus",
+   "means_intended": false,
+   "names": {
+    "plus": 9,
+    "button": 5,
+    "medical": 3,
+    "add": 3,
+    "circle": 2,
+    "cross": 2,
+    "health": 2,
+    "target": 1,
+    "knob": 1,
+    "power": 1,
+    "switch": 1,
+    "pin": 1
+   },
+   "crowd": 38.7,
+   "clip": 74.6,
+   "clip_naming_only": 79.2,
+   "predicted": 62.9
+  },
+  {
+   "name": "toggle",
+   "crowd_top": "battery",
+   "means_intended": false,
+   "names": {
+    "battery": 18,
+    "charging": 4,
+    "battery charging": 3,
+    "plus": 2,
+    "power": 2,
+    "cross": 1
+   },
+   "crowd": 60.0,
+   "clip": 63.7,
+   "clip_naming_only": 65.8,
+   "predicted": 62.1
+  },
+  {
+   "name": "undo",
+   "crowd_top": "arrow",
+   "means_intended": false,
+   "names": {
+    "arrow": 12,
+    "undo": 9,
+    "back": 5,
+    "return": 2,
+    "reply": 2
+   },
+   "crowd": 53.3,
+   "clip": 66.5,
+   "clip_naming_only": 73.3,
+   "predicted": 62.0
+  },
+  {
+   "name": "paperclip",
+   "crowd_top": "0",
+   "means_intended": false,
+   "names": {
+    "0": 14,
+    "zero": 6,
+    "oval": 4,
+    "rectangle": 3,
+    "capsule": 2,
+    "number": 1
+   },
+   "crowd": 66.7,
+   "clip": 59.0,
+   "clip_naming_only": 69.9,
+   "predicted": 61.2
+  },
+  {
+   "name": "idcard",
+   "crowd_top": "image",
+   "means_intended": false,
+   "names": {
+    "image": 9,
+    "picture": 5,
+    "profile": 5,
+    "photo": 3,
+    "id card": 3,
+    "avatar": 2,
+    "document": 2,
+    "person": 1
+   },
+   "crowd": 56.7,
+   "clip": 62.4,
+   "clip_naming_only": 70.0,
+   "predicted": 60.7
+  },
+  {
+   "name": "bookmark",
+   "crowd_top": "ghost",
+   "means_intended": false,
+   "names": {
+    "ghost": 20,
+    "monster": 4,
+    "blob": 2,
+    "Blinky": 2,
+    "red": 1,
+    "square": 1
+   },
+   "crowd": 66.7,
+   "clip": 57.5,
+   "clip_naming_only": 65.3,
+   "predicted": 60.4
+  },
+  {
+   "name": "brush",
+   "crowd_top": "knife",
+   "means_intended": false,
+   "names": {
+    "knife": 18,
+    "sword": 5,
+    "dagger": 4,
+    "screwdriver": 2,
+    "blade": 1
+   },
+   "crowd": 60.0,
+   "clip": 59.6,
+   "clip_naming_only": 57.7,
+   "predicted": 60.0
+  },
+  {
+   "name": "stamp",
+   "crowd_top": "bell",
+   "means_intended": false,
+   "names": {
+    "bell": 10,
+    "button": 6,
+    "cake": 3,
+    "lamp": 3,
+    "mushroom": 2,
+    "stamp": 2,
+    "hat": 2,
+    "trophy": 2
+   },
+   "crowd": 33.3,
+   "clip": 70.6,
+   "clip_naming_only": 69.2,
+   "predicted": 59.7
+  },
+  {
+   "name": "laptop",
+   "crowd_top": "terminal",
+   "means_intended": false,
+   "names": {
+    "terminal": 12,
+    "computer": 6,
+    "prompt": 4,
+    "console": 3,
+    "monitor": 2,
+    "command line": 2,
+    "cursor": 1
+   },
+   "crowd": 56.7,
+   "clip": 59.9,
+   "clip_naming_only": 65.0,
+   "predicted": 59.4
+  },
+  {
+   "name": "archive",
+   "crowd_top": "person",
+   "means_intended": false,
+   "names": {
+    "person": 9,
+    "face": 6,
+    "man": 3,
+    "robot": 3,
+    "avatar": 3,
+    "user": 2,
+    "human": 2,
+    "character": 2
+   },
+   "crowd": 43.3,
+   "clip": 64.2,
+   "clip_naming_only": 72.9,
+   "predicted": 58.7
+  },
+  {
+   "name": "diff",
+   "crowd_top": "Sliders",
+   "means_intended": false,
+   "names": {
+    "Sliders": 6,
+    "Equalizer": 5,
+    "Bars": 4,
+    "Abstract": 3,
+    "Chart": 3,
+    "Pink and green": 2,
+    "Window": 2,
+    "Flag": 2,
+    "Menu": 1,
+    "Battery": 1,
+    "Pixel art": 1
+   },
+   "crowd": 36.7,
+   "clip": 66.4,
+   "clip_naming_only": 76.6,
+   "predicted": 58.3
+  },
+  {
+   "name": "microphone",
+   "crowd_top": "robot",
+   "means_intended": false,
+   "names": {
+    "robot": 14,
+    "person": 6,
+    "user": 4,
+    "alien": 2,
+    "ghost": 2,
+    "avatar": 2
+   },
+   "crowd": 46.7,
+   "clip": 61.9,
+   "clip_naming_only": 65.7,
+   "predicted": 58.2
+  },
+  {
+   "name": "podium",
+   "crowd_top": "bottle",
+   "means_intended": false,
+   "names": {
+    "bottle": 10,
+    "drinks": 4,
+    "juice": 3,
+    "honey": 3,
+    "jar": 3,
+    "potion": 2,
+    "beer": 2,
+    "cans": 2,
+    "cup": 1
+   },
+   "crowd": 33.3,
+   "clip": 64.0,
+   "clip_naming_only": 66.7,
+   "predicted": 56.4
+  },
+  {
+   "name": "tag",
+   "crowd_top": "jar",
+   "means_intended": false,
+   "names": {
+    "jar": 9,
+    "bottle": 7,
+    "cup": 4,
+    "can": 3,
+    "lantern": 2,
+    "battery": 2,
+    "pill bottle": 1,
+    "drink": 1,
+    "pumpkin": 1
+   },
+   "crowd": 30.0,
+   "clip": 61.9,
+   "clip_naming_only": 65.0,
+   "predicted": 54.6
+  },
+  {
+   "name": "branch",
+   "crowd_top": "network",
+   "means_intended": false,
+   "names": {
+    "network": 9,
+    "flowchart": 5,
+    "tree": 4,
+    "path": 3,
+    "diagram": 3,
+    "connection": 2,
+    "route": 2,
+    "git": 1,
+    "map": 1
+   },
+   "crowd": 30.0,
+   "clip": 61.7,
+   "clip_naming_only": 66.8,
+   "predicted": 54.5
+  },
+  {
+   "name": "pin",
+   "crowd_top": "Hospital",
+   "means_intended": false,
+   "names": {
+    "Hospital": 14,
+    "Medical": 4,
+    "Location": 3,
+    "Map pin": 3,
+    "First aid": 2,
+    "Pharmacy": 2,
+    "Health": 1,
+    "Marker": 1
+   },
+   "crowd": 46.7,
+   "clip": 54.1,
+   "clip_naming_only": 59.5,
+   "predicted": 54.3
+  },
+  {
+   "name": "bandage",
+   "crowd_top": "bone",
+   "means_intended": false,
+   "names": {
+    "bone": 6,
+    "fish": 5,
+    "sausage": 4,
+    "stick": 3,
+    "cookie": 2,
+    "worm": 2,
+    "bread": 2,
+    "hot dog": 2,
+    "shrimp": 2,
+    "log": 2
+   },
+   "crowd": 20.0,
+   "clip": 65.0,
+   "clip_naming_only": 67.4,
+   "predicted": 53.9
+  },
+  {
+   "name": "fingerprint",
+   "crowd_top": "jellyfish",
+   "means_intended": false,
+   "names": {
+    "jellyfish": 14,
+    "octopus": 6,
+    "squid": 4,
+    "tentacles": 2,
+    "alien": 2,
+    "ghost": 1,
+    "tree": 1
+   },
+   "crowd": 46.7,
+   "clip": 52.2,
+   "clip_naming_only": 53.3,
+   "predicted": 53.4
+  },
+  {
+   "name": "send",
+   "crowd_top": "wave",
+   "means_intended": false,
+   "names": {
+    "wave": 9,
+    "iceberg": 6,
+    "water": 4,
+    "shark": 3,
+    "fish": 2,
+    "mountain": 2,
+    "ocean": 2,
+    "boat": 1,
+    "bird": 1
+   },
+   "crowd": 30.0,
+   "clip": 59.4,
+   "clip_naming_only": 61.3,
+   "predicted": 53.3
+  },
+  {
+   "name": "database",
+   "crowd_top": "bucket",
+   "means_intended": false,
+   "names": {
+    "bucket": 9,
+    "cup": 7,
+    "pot": 4,
+    "jar": 3,
+    "water": 3,
+    "mug": 2,
+    "cauldron": 1,
+    "container": 1
+   },
+   "crowd": 30.0,
+   "clip": 59.1,
+   "clip_naming_only": 61.8,
+   "predicted": 53.2
+  },
+  {
+   "name": "pie",
+   "crowd_top": "circle",
+   "means_intended": false,
+   "names": {
+    "circle": 6,
+    "Pac-Man": 5,
+    "blob": 4,
+    "cloud": 3,
+    "ghost": 3,
+    "bird": 2,
+    "sun": 2,
+    "pixel art": 2,
+    "square": 1,
+    "star": 1,
+    "duck": 1
+   },
+   "crowd": 20.0,
+   "clip": 61.1,
+   "clip_naming_only": 69.8,
+   "predicted": 52.0
+  },
+  {
+   "name": "compass",
+   "crowd_top": "pencil",
+   "means_intended": false,
+   "names": {
+    "pencil": 8,
+    "knife": 4,
+    "sword": 3,
+    "stick": 3,
+    "match": 3,
+    "thermometer": 2,
+    "marker": 2,
+    "pen": 2,
+    "cigarette": 2,
+    "lipstick": 1
+   },
+   "crowd": 26.7,
+   "clip": 52.9,
+   "clip_naming_only": 51.2,
+   "predicted": 49.3
+  },
+  {
+   "name": "atom",
+   "crowd_top": "flower",
+   "means_intended": false,
+   "names": {
+    "flower": 12,
+    "gear": 6,
+    "star": 4,
+    "snowflake": 3,
+    "cog": 2,
+    "bug": 2,
+    "eye": 1
+   },
+   "crowd": 40.0,
+   "clip": 44.6,
+   "clip_naming_only": 42.4,
+   "predicted": 48.1
+  },
+  {
+   "name": "merge",
+   "crowd_top": "tree",
+   "means_intended": false,
+   "names": {
+    "tree": 7,
+    "alien": 5,
+    "robot": 4,
+    "plant": 3,
+    "monster": 2,
+    "bird": 2,
+    "person": 2,
+    "cactus": 1,
+    "flower": 1,
+    "abstract": 1,
+    "man": 1,
+    "dinosaur": 1
+   },
+   "crowd": 23.3,
+   "clip": 48.0,
+   "clip_naming_only": 53.3,
+   "predicted": 46.1
+  }
+ ]
+}

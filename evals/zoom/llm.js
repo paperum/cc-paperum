@@ -5,7 +5,7 @@
 // and a new sample of the same prompt is asked with a new salt.
 import { execSync, spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 
 const CACHE = new URL('./data/cache/', import.meta.url);
@@ -18,6 +18,12 @@ const slot = () => new Promise((r) => (running < MAX ? (running++, r()) : queue.
 const free = () => { const n = queue.shift(); if (n) n(); else running--; };
 
 export const spend = { calls: 0, cached: 0, usd: 0, failed: 0 };
+// Each failed call, with its reason, to data/failures.jsonl: a count alone cannot tell a rate limit from a timeout.
+const FAILS = new URL('./data/failures.jsonl', import.meta.url);
+const logFail = (model, timeoutMs, reason, ms) => {
+  spend.failed++;
+  appendFileSync(FAILS, JSON.stringify({ at: new Date().toISOString(), run: process.env.ZOOM2 === '1' ? 'v2' : 'v1', model, timeoutMs, ms, reason: String(reason).slice(0, 300) }) + '\n');
+};
 
 /**
  * One model call. images = paths of PNG files, sent before the text.
@@ -52,13 +58,15 @@ async function ask1(model, prompt, { system = 'You answer briefly.', images = []
     const out = await run(args, JSON.stringify({ type: 'user', message: { role: 'user', content } }) + '\n', timeoutMs + 1.5 * START_MS, maxTokens);
     const res = out.split('\n').filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return {}; } }).find((d) => d.type === 'result');
     spend.calls++;
-    if (!res || res.is_error || typeof res.result !== 'string') { spend.failed++; return { ok: false, reason: res?.result ?? 'no result', ms: Math.max(0, Date.now() - t0 - START_MS) }; }
-    const r = { ok: true, text: res.result, ms: Math.max(0, Date.now() - t0 - START_MS), usd: res.total_cost_usd ?? 0 };
+    if (!res || res.is_error || typeof res.result !== 'string') { logFail(model, timeoutMs, res?.result ?? 'no result', Date.now() - t0 - START_MS); return { ok: false, reason: res?.result ?? 'no result', ms: Math.max(0, Date.now() - t0 - START_MS) }; }
+    // The CLI's result is the last text block only; a reply split into blocks is joined, as the app gets it whole.
+    const blocks = out.split('\n').filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return {}; } }).filter((d) => d.type === 'assistant').flatMap((d) => d.message?.content ?? []).filter((c) => c.type === 'text').map((c) => c.text);
+    const r = { ok: true, text: blocks.length > 1 ? blocks.join('') : res.result, ms: Math.max(0, Date.now() - t0 - START_MS), usd: res.total_cost_usd ?? 0 };
     spend.usd += r.usd;
     writeFileSync(file, JSON.stringify(r));
     return r;
   } catch (err) {
-    spend.failed++;
+    logFail(model, timeoutMs, err.message || err);
     return { ok: false, reason: String(err.message || err) };
   } finally { free(); }
 }
@@ -73,6 +81,8 @@ function run(args, input, timeoutMs, maxTokens) {
     p.stderr.on('data', (d) => (err += d));
     p.on('error', (e) => { clearTimeout(t); reject(e); });
     p.on('close', (code) => { clearTimeout(t); code === 0 || out ? resolve(out) : reject(new Error(`claude exited ${code}: ${err.slice(0, 300)}`)); });
+    // A CLI that quits early (rate limit, crash) closes its stdin: the close handler above reports it, not a crash of the run.
+    p.stdin.on('error', () => {});
     p.stdin.end(input);
   });
 }

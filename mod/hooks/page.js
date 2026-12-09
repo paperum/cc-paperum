@@ -1,21 +1,29 @@
-// One page, two panels read from top to bottom:
-//   1 WHAT  the product as the person who uses it sees it: a moving picture in a frame. It plays once.
+// One page: ZOOM is the big square, WHAT a small square in its top-right corner.
+//   1 WHAT  the product as the person who uses it sees it: a moving picture. It plays once.
 //           The header ends with the session's things.
-//   2 ZOOM  the inside of the ◉ part (the part this task changed most): the task picture, which loops.
+//   2 ZOOM  the inside of the ◉ part (the part this task changed most). It wraps around WHAT: a strip
+//           left of WHAT says what the picture shows (title, point, facts), and the task picture, which
+//           loops, takes the full width under WHAT.
+// No frames: WHAT has its own background color, and each panel's tag has its own color.
 // The software map is still asked for: it picks the ◉ part.
 import { Canvas } from './canvas.js';
 import { MECH_W, MECH_H } from './mech.js';
-import { PROD_W, PROD_H } from './product.js';
 
-export const PAGE_W = MECH_W + 2; // 66: the old task picture plus the frame's two sides
-// WHAT header, frame top, the picture and its caption, frame bottom
-const TOP_H = 1 + 1 + PROD_H + 1;
-export const ZOOM_TOP = TOP_H; // the row of ZOOM's frame top; its picture starts one row below
-// 2 ZOOM under WHAT: the frame's top (with the panel's name), the picture's rows, the frame's bottom.
-// A task picture uses 5-12 of its MECH_H rows plus a caption, so ZOOM is as tall as its picture, not MECH_H:
-// the page fits the screen.
-const ZOOM_ROWS = 12; // the rows ZOOM takes when no picture says otherwise (the steps list)
-export const pageHeight = (zoomRows = ZOOM_ROWS) => TOP_H + 1 + zoomRows + 1;
+export const PAGE_W = MECH_W + 2; // ZOOM's picture and its frame, one column on each side
+const WHAT_BG = 'on-x236'; // WHAT's background: it parts WHAT from ZOOM without a frame
+const TOP_BG = 'on-@userMessageBackground'; // a theme key: a soft grey that follows the theme
+const WAIT_SIZE = { w: 40, h: 6 }; // WHAT's room before its picture comes
+export const ZOOM_X = 1; // the column where ZOOM's picture starts, inside its frame
+const ZOOM_ROWS = 10; // the rows ZOOM takes when no picture says otherwise (the steps list)
+// Where things go: WHAT is as big as its picture (whatSize), the strip left of it holds ZOOM's words, and
+// ZOOM's picture starts under the taller of the two, after one blank row. top = that row.
+export function pageLayout(page) {
+  const { w, h } = page.whatSize ?? WAIT_SIZE;
+  const sw = PAGE_W - w - 2;
+  return { ww: w, wh: h, wx: PAGE_W - w, sx: 0, sw, top: 1 + Math.max(h, stripText(page, sw).length) + 1 };
+}
+// ZOOM is as tall as its picture, not MECH_H, so the page fits the screen.
+export const pageHeight = (zoomRows = ZOOM_ROWS, top = pageLayout({}).top) => top + zoomRows + 1; // + the frame's bottom
 export const PAGE_H = pageHeight();
 // The rows a picture needs: its tallest frame (drawn at several points of its play), plus the caption row.
 export function zoomRows(draw) {
@@ -139,17 +147,17 @@ function sessionTail(all) {
 }
 
 // page = { whole, tasks, changed, step, zoom, title, note, drawWhat(canvas), drawZoom(canvas), zoomTitle,
-//   zoomCaption, memeReady }. drawWhat draws WHAT into PROD_W x PROD_H; drawZoom draws ZOOM into MECH_W x MECH_H.
-// zoom = mark the part this task changed most (◉). tasks = the session's things for the WHAT header;
-// changed = this task's steps that changed a file.
+//   zoomPoint, zoomFacts, zoomCaption, memeReady, whatSize }. drawWhat draws WHAT into whatSize (w x h); drawZoom draws
+//   ZOOM into MECH_W x MECH_H. zoom = mark the part this task changed most (◉). tasks = the session's things
+//   for the WHAT header; changed = this task's steps that changed a file.
 export function pageScene(cv, page) {
   const { whole, step = '' } = page;
   const cc = step ? partOf(whole, step) : undefined;
   // The part this task changed most; before any change, the map's own pick, then the part of the step now.
   const hereId = page.zoom ? (busiestPart(whole, page.changed) ?? whole?.here ?? cc) : undefined;
-  const R = PAGE_W - 1;
+  const zoomC = zoomAccent();
 
-  // 1 WHAT: the header, then the picture in its frame.
+  // The header: WHAT's tag and the product's name, the session's things at the right end.
   cv.put(0, 0, ' '.repeat(PAGE_W), BAND);
   cv.put(0, 0, ' 1 WHAT ', `bold black ${accent.on}`);
   const tail = sessionTail(page.tasks ?? []);
@@ -158,33 +166,93 @@ export function pageScene(cv, page) {
   cv.put(TAG, 0, short(page.title || 'waiting for a task', Math.max(8, PAGE_W - TAG - 1 - tail.length - note.length)), `bold white ${BAND}`);
   if (note) cv.put(PAGE_W - tail.length - note.length, 0, note, `${accent.fg} ${BAND}`);
   if (tail) cv.put(PAGE_W - tail.length, 0, tail, 'bold black on-white');
-  const fb = 2 + PROD_H;
-  cv.put(0, 1, '┌' + '─'.repeat(PAGE_W - 2) + '┐', accent.fg);
-  cv.put(0, fb, '└' + '─'.repeat(PAGE_W - 2) + '┘', accent.fg);
-  for (let y = 2; y < fb; y++) { cv.put(0, y, '│', accent.fg); cv.put(R, y, '│', accent.fg); }
-  const sub = new Canvas(PROD_W, PROD_H);
-  page.drawWhat?.(sub);
-  for (let y = 0; y < PROD_H; y++) for (let x = 0; x < PROD_W; x++) cv.g[2 + y][2 + x] = sub.g[y][x];
 
-  // 2 ZOOM: the inside of the ◉ part, as a moving picture, in a yellow frame. The panel's
-  // name sits in the frame's top line. The picture's used rows, then its caption (its last row).
-  const zy = TOP_H;
-  const zh = cv.h - TOP_H - 4;
-  const zb = zy + 1 + zh;
-  cv.put(0, zy, '┌' + '─'.repeat(PAGE_W - 2) + '┐', accent.fg);
-  cv.put(0, zb, '└' + '─'.repeat(PAGE_W - 2) + '┘', accent.fg);
-  for (let y = zy + 1; y < zb; y++) { cv.put(0, y, '│', accent.fg); cv.put(R, y, '│', accent.fg); }
+  // 1 WHAT in the top-right corner, as big as its picture, on its own background.
+  const L = pageLayout(page);
+  const sub = new Canvas(L.ww, L.wh);
+  page.drawWhat?.(sub);
+  for (let y = 0; y < L.wh; y++) for (let x = 0; x < L.ww; x++) {
+    const [ch, st = ''] = sub.g[y][x];
+    // Text with no color of its own is white on the dark background, in either terminal theme.
+    cv.g[1 + y][L.wx + x] = [ch || ' ', /on-/.test(st) ? st : `${onDark(st)} ${WHAT_BG}`.trim()];
+  }
+
+  // 2 ZOOM, the strip left of WHAT: its tag, the part it looks into, then what the picture shows.
   const here = whole?.parts.find((p) => p.id === hereId);
-  cv.put(1, zy, ' 2 ZOOM ', `bold black ${accent.on}`);
-  const into = ` inside ◉ ${here ? here.label : 'the part worked on now'}`;
-  const zt = page.zoomTitle ? ` · ${page.zoomTitle}` : '';
-  // A meme waits for this task: the tag at the right end points down to it, under the page.
+  cv.put(L.sx, 1, ' 2 ZOOM ', `bold black ${zoomC.on}`);
   const meme = page.memeReady ? ' 😂 meme ↓ ' : '';
-  cv.put(9, zy, short(into + zt, PAGE_W - 12 - meme.length - 1) + ' ', `bold ${accent.fg}`);
-  if (meme) cv.put(PAGE_W - 2 - meme.length - 1, zy, meme, `bold black ${accent.on}`);
+  if (meme) cv.put(L.sx + 9, 1, meme, `bold black ${zoomC.on}`);
+  cv.put(L.sx, 2, short(`inside ◉ ${here ? here.label : 'the part worked on now'}`, L.sw), zoomC.fg);
+  stripText(page, L.sw).forEach(([t, st], i) => { if (i > 1) cv.put(L.sx, 1 + i, t, st); });
+  // The top (WHAT and the words about ZOOM) is one area, the picture under it another: the words sit on the
+  // theme's own soft background, so the eye sees where the top ends and the picture starts.
+  for (let y = 1; y < L.top - 1; y++) for (let x = 0; x < L.wx - 1; x++) {
+    const [ch, st = ''] = cv.g[y][x];
+    if (!/on-/.test(st)) cv.g[y][x] = [ch || ' ', `${st} ${TOP_BG}`.trim()];
+  }
+
+  // 2 ZOOM, the picture: the full width under WHAT. Its used rows, then its caption (its last row).
+  const zh = cv.h - L.top - 1; // the last row is the frame's bottom
   const zc = new Canvas(MECH_W, MECH_H);
   page.drawZoom?.(zc);
-  const copy = (from, to) => { for (let x = 0; x < MECH_W; x++) cv.g[to][1 + x] = zc.g[from][x]; };
-  for (let y = 0; y < zh - 1; y++) copy(y, zy + 1 + y);
-  copy(page.zoomCaption ? MECH_H - 1 : zh - 1, zb - 1);
+  const copy = (from, to) => { for (let x = 0; x < MECH_W; x++) cv.g[to][ZOOM_X + x] = zc.g[from][x]; };
+  for (let r = 0; r < zh - 1; r++) copy(r, L.top + r);
+  copy(page.zoomCaption ? MECH_H - 1 : zh - 1, L.top + zh - 1);
+  zoomFrame(cv, L, zoomC.fg);
+}
+
+// ZOOM's frame: a thick line in ZOOM's color round the picture only (not the words above it), so the eye
+// sees at once where the picture is. Half blocks on top and bottom, full blocks on the sides.
+function zoomFrame(cv, L, color) {
+  const st = color, r = PAGE_W - 1, t = L.top - 1, b = cv.h - 1;
+  const put = (x, y, ch) => { if (y >= 0 && y < cv.h && x >= 0 && x < cv.w) cv.g[y][x] = [ch, st]; };
+  for (let x = 0; x <= r; x++) { put(x, t, '▄'); put(x, b, '▀'); }
+  // The top edge says the words above are about this picture.
+  const say = ' ▲ the words above, drawn ▼ ';
+  cv.put(4, t, say, `bold x255 ${color.replace(/^x/, 'on-x')}`);
+  for (let y = t + 1; y < b; y++) { put(0, y, '█'); put(r, y, '█'); }
+}
+
+// WHAT's text on its fixed dark background: the terminal's own colors (ANSI names, the default) change with
+// its theme, so a light theme's dark blue on this grey cannot be read. Every color becomes a fixed light one.
+const LIGHT = { red: 'x203', green: 'x114', yellow: 'x221', blue: 'x75', magenta: 'x177', cyan: 'x80', white: 'x255', black: 'x250' };
+function onDark(st) {
+  const words = st.split(' ').filter((w) => w && w !== 'dim');
+  const dim = st.split(' ').includes('dim');
+  let fg = dim ? 'x245' : 'x253';
+  const out = words.filter((w) => {
+    if (/^x\d+$/.test(w)) { fg = w; return false; }
+    if (w in LIGHT) { fg = LIGHT[w]; return false; }
+    return true;
+  });
+  return [...out, fg].join(' ');
+}
+
+// The strip's lines as [text, style]: the tag and the part (drawn apart), a blank, the title, the point, the facts.
+function stripText(page, n) {
+  const out = [['', ''], ['', '']];
+  const para = (text, style, prefix = '') => {
+    for (const line of wrap(text, n - prefix.length)) { out.push([prefix + line, style]); prefix = ' '.repeat(prefix.length); }
+  };
+  if (page.zoomTitle) { out.push(['', '']); para(page.zoomTitle, 'bold', '▼ '); }
+  if (page.zoomPoint) { out.push(['', '']); para(page.zoomPoint, 'bold', '★ '); }
+  if (page.zoomFacts?.length) { out.push(['', '']); page.zoomFacts.forEach((f, i) => para(f, '', `${i + 1} `)); }
+  return out;
+}
+
+// ZOOM's color: the next accent after WHAT's, so the two panels differ at a glance.
+function zoomAccent() {
+  const n = ACCENTS[(ACCENTS.indexOf(accent.n) + 1) % ACCENTS.length];
+  return { fg: `x${n}`, on: `on-x${n}` };
+}
+// Words into lines of at most n characters.
+function wrap(text, n) {
+  const out = [];
+  let cur = '';
+  for (const w of String(text).split(/\s+/).filter(Boolean)) {
+    if (cur && cur.length + 1 + w.length > n) { out.push(cur); cur = ''; }
+    cur = cur ? `${cur} ${w}` : w.slice(0, n);
+  }
+  if (cur) out.push(cur);
+  return out;
 }

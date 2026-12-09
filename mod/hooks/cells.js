@@ -29,6 +29,8 @@ export const colorOf = (c) => {
 // A color word with "on-" is the cell's background: a solid block.
 export const bgOf = (c) => {
   for (const k of c.split(' ')) {
+    // "on-@key" is a Claude Code theme key: a background that follows the person's theme, light or dark.
+    if (k.startsWith('on-@')) return k.slice(4);
     if (k.startsWith('on-')) return named(k.slice(3)) ?? DEF;
   }
   return DEF;

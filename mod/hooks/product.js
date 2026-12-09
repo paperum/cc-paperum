@@ -77,7 +77,12 @@ const SAY = 50;
  *  text is not in the picture is dropped. Throws when the picture is empty or fewer than 2 stops are found. */
 export function fitProductFlow(text) {
   const raw = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1));
-  const rows = (Array.isArray(raw.rows) ? raw.rows : []).filter((r) => typeof r === 'string').slice(0, ROWS).map(fitRow);
+  let rows = (Array.isArray(raw.rows) ? raw.rows : []).filter((r) => typeof r === 'string').slice(0, ROWS).map(fitRow);
+  // The blank columns every row starts with are cut, and blank rows at the top and bottom: WHAT is as small as its picture.
+  const indent = Math.min(...rows.filter((r) => r.trim()).map((r) => r.length - r.trimStart().length));
+  if (indent > 0 && Number.isFinite(indent)) rows = rows.map((r) => r.slice(indent));
+  while (rows.length && !rows[0].trim()) rows.shift();
+  while (rows.length && !rows.at(-1).trim()) rows.pop();
   while (rows.length && !rows.at(-1).trim()) rows.pop();
   while (rows.length && !rows[0].trim()) rows.shift();
   const path = (Array.isArray(raw.path) ? raw.path : []).flatMap((s) => {
@@ -134,12 +139,22 @@ function badgeAt(cv, s, ox, oy) {
 
 const SPARK = ['✦', '✧', '·', '*'], SPARK_C = ['bold magenta', 'bold cyan', 'bold green', 'bold yellow'];
 
+/** The room the picture needs, at most PROD_W x PROD_H: its widest row with a margin for the stop marks,
+ *  or its longest caption; its rows with one blank row above and below, and the caption row. */
+export function productSize(p) {
+  const wide = Math.max(...p.rows.map((r) => colOf(r, r.length)));
+  const n = p.path.length;
+  const cap = Math.max(0, ...p.path.map((s) => (n <= 8 ? n : 5) + 2 + (s.sign ? 3 : 0) + s.say.length)) + 2;
+  return { w: Math.min(PROD_W, Math.max(wide + 4, cap)), h: Math.min(PROD_H, p.rows.length + 2 + 1) };
+}
+
 /** Frame f of the flow picture: the picture with its colors and numbered stops, a ● moving to the next stop,
  *  the stop lit with its sign and caption. */
 export function productScene(cv, f, p) {
   const wide = Math.max(...p.rows.map((r) => colOf(r, r.length)));
-  const ox = Math.max(0, Math.floor((PROD_W - wide) / 2));
-  const oy = Math.max(0, Math.floor((ROWS - p.rows.length) / 2));
+  const rows = cv.h - 1; // the picture's rows: the canvas less its caption row
+  const ox = Math.max(0, Math.floor((cv.w - wide) / 2));
+  const oy = Math.max(0, Math.floor((rows - p.rows.length) / 2));
   p.rows.forEach((r, k) => cv.put(ox, oy + k, r, ''));
   paintRows(cv, p, ox, oy);
   const n = p.path.length;
@@ -177,7 +192,7 @@ export function productScene(cv, f, p) {
     if (k === n - 1 && n > 1) {
       const [x0, x1, y] = [ox + to.x - 2, ox + to.x + to.w + 1, oy + to.y];
       [[x0, y - 1], [x1, y - 1], [x0, y + 1], [x1, y + 1], [x0 - 1, y], [x1 + 1, y]].forEach(([x, yy], i) => {
-        if (blank(cv, x, yy) && yy < ROWS) cv.g[yy][x] = [SPARK[(i + (f >> 1)) % 4], SPARK_C[(i + (f >> 2)) % 4]];
+        if (blank(cv, x, yy) && yy < rows) cv.g[yy][x] = [SPARK[(i + (f >> 1)) % 4], SPARK_C[(i + (f >> 2)) % 4]];
       });
     }
   }
@@ -186,9 +201,9 @@ export function productScene(cv, f, p) {
   const say = moving ? '' : to.say;
   const signW = !moving && to.sign ? 3 : 0;
   const all = pips.length + 2 + signW + say.length;
-  let x = Math.max(1, Math.floor((PROD_W - all) / 2));
-  cv.put(x, PROD_H - 1, pips, 'bold yellow');
+  let x = Math.max(1, Math.floor((cv.w - all) / 2));
+  cv.put(x, cv.h - 1, pips, 'bold yellow');
   x += pips.length + 2;
-  if (signW) { cv.put(x, PROD_H - 1, to.sign, ''); x += signW; }
-  if (say) cv.put(x, PROD_H - 1, say, 'bold yellow');
+  if (signW) { cv.put(x, cv.h - 1, to.sign, ''); x += signW; }
+  if (say) cv.put(x, cv.h - 1, say, 'bold yellow');
 }

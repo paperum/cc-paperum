@@ -103,7 +103,10 @@ const FLOW_SESSION = [
 ];
 
 // One row of a drawing, each symbol in its color; the words stay plain. Returns the x after it.
-function ink(cv, x, y, s) {
+// quiet: the NOW log's calm look. Only a failure or a block keeps red; every other mark is the plain text color.
+const QUIET = { '✗': 'red', '✕': 'red', '!': 'bold red', '→': 'dim', '┬': 'dim', '├': 'dim', '└': 'dim', '(': 'dim', ')': 'dim', '°': 'dim' };
+const QUIET_TILE = 'bold x255 on-x240';
+function ink(cv, x, y, s, quiet = false) {
   const chars = [...s];
   for (let i = 0; i < chars.length; i++) {
     const ch = chars[i];
@@ -112,22 +115,22 @@ function ink(cv, x, y, s) {
       // An owner tag ‹…› is one color as a whole.
       const end = chars.indexOf('›', i);
       const tag = chars.slice(i, end + 1).join('');
-      cv.put(x, y, tag, 'bold cyan');
+      cv.put(x, y, tag, quiet ? 'bold' : 'bold cyan');
       x += end + 1 - i;
       i = end;
     } else if (ch === '{' && FLOW_FAMILIES[Number(chars.slice(i + 1, chars.indexOf('}', i)).join('')) - 1] && chars.indexOf('}', i) > i + 1) {
       // {n}: family n folded, drawn as its tile.
       const end = chars.indexOf('}', i);
       const [text, color] = flowTile(Number(chars.slice(i + 1, end).join('')));
-      cv.put(x, y, text, color);
+      cv.put(x, y, text, quiet ? QUIET_TILE : color);
       x += text.length;
       i = end;
     } else if (ch === '/' && chars[i + 1] === '/') {
-      cv.put(x, y, '//', 'bold red');
+      cv.put(x, y, '//', quiet ? 'dim' : 'bold red');
       x += 2;
       i++;
     } else {
-      cv.put(x, y, ch, INK[ch] ?? '');
+      cv.put(x, y, ch, (quiet ? QUIET : INK)[ch] ?? '');
       x++;
     }
   }
@@ -311,10 +314,10 @@ export function nowCanvas(w, batch) {
   if (batch && !batch.lines.length) cv.put(3, y++, 'no family ends in these steps', 'dim');
   if (!batch) cv.put(3, y++, 'reading the session…', 'dim');
   for (const it of items) {
-    if (!it[1]) { cv.put(1, y, '☺', 'bold yellow'); for (const r of it[2]) cv.put(3, y++, r, 'bold yellow'); continue; }
-    const [tile, color] = flowTile(it[2]);
-    cv.put(1, y++, tile, color);
-    for (const r of it[3]) ink(cv, 3, y++, r);
+    if (!it[1]) { cv.put(1, y, '☺', 'bold'); for (const r of it[2]) cv.put(3, y++, r, 'bold'); continue; }
+    const [tile] = flowTile(it[2]);
+    cv.put(1, y++, tile, QUIET_TILE);
+    for (const r of it[3]) ink(cv, 3, y++, r, true);
   }
   return cv;
 }

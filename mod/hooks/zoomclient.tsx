@@ -18,7 +18,11 @@ export type ZoomProps = {
   epoch: number // a new value starts the play again
   rest: number // frames the end frame rests after the play, before { done } is posted
 }
-type Live = { epoch: number; play: boolean; props: ZoomProps; n: number; posted: boolean }
+// memo: the drawn rows of each frame, built once per story and height. A call to this module may take one
+// second at most on the drawing thread; a busy machine made a call overrun, so a replay or a redraw of the
+// same frame now costs nothing, and the frame count is read once per story.
+type Memo = { key: string; frames: number; rows: Map<number, unknown> }
+type Live = { epoch: number; play: boolean; props: ZoomProps; n: number; posted: boolean; memo?: Memo }
 type State = { live: Live; k: number }
 
 const Zoom: ClientModule<JsonValue, State> = (raw, s) => {
@@ -32,7 +36,7 @@ const Zoom: ClientModule<JsonValue, State> = (raw, s) => {
     s.setState({ live: made, k })
     s.every(TICK_MS, () => {
       if (!made.props.play) return
-      const frames = mechFrames(made.props.story)
+      const frames = memoOf(made, made.props).frames
       if (made.n < frames + made.props.rest) {
         made.n++
         // Only the frames that move are drawn again; the rest on the end frame draws nothing.
@@ -50,17 +54,22 @@ const Zoom: ClientModule<JsonValue, State> = (raw, s) => {
     live.n = 0
     live.posted = false
   }
-  const frames = mechFrames(p.story)
-  const f = p.play ? Math.min(live.n, frames) : p.at
-  const cv = new Canvas(MECH_W, MECH_H)
-  mechScene(cv, Math.min(1, f / frames), p.story)
-  // The same rows the page takes: the picture's rows, then the caption row.
-  const out = new Canvas(MECH_W, p.zh)
-  for (let y = 0; y < p.zh - 1; y++) out.g[y] = cv.g[y]!
-  out.g[p.zh - 1] = cv.g[MECH_H - 1]!
+  const memo = memoOf(live, p)
+  const f = p.play ? Math.min(live.n, memo.frames) : p.at
+  let drawn = memo.rows.get(f)
+  if (!drawn) {
+    const cv = new Canvas(MECH_W, MECH_H)
+    mechScene(cv, Math.min(1, f / memo.frames), p.story)
+    // The same rows the page takes: the picture's rows, then the caption row.
+    const out = new Canvas(MECH_W, p.zh)
+    for (let y = 0; y < p.zh - 1; y++) out.g[y] = cv.g[y]!
+    out.g[p.zh - 1] = cv.g[MECH_H - 1]!
+    drawn = rows(out)
+    memo.rows.set(f, drawn)
+  }
   return (
     <Box flexDirection="column">
-      {rows(out).map((spans, y) => (
+      {(drawn as ReturnType<typeof rows>).map((spans, y) => (
         <Text key={String(y)} wrap="clip">
           {spans.map((sp, i) => {
             const w = sp.c.split(' ')
@@ -70,6 +79,16 @@ const Zoom: ClientModule<JsonValue, State> = (raw, s) => {
       ))}
     </Box>
   )
+}
+
+function memoOf(live: Live, p: ZoomProps): Memo {
+  // The props may come as a new copy each time: the key is the story's content, not the object.
+  const st = p.story
+  const key = [p.zh, st.title, st.point, (st.parts as { id?: string; label?: string; state?: string }[]).map((x) => `${x.id}:${x.label}:${x.state}`).join(','), st.beats.length, JSON.stringify(st.beats[st.beats.length - 1] ?? '')].join('|')
+  const m = live.memo
+  if (m && m.key === key) return m
+  live.memo = { key, frames: mechFrames(st), rows: new Map() }
+  return live.memo
 }
 
 export default Zoom

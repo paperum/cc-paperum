@@ -1,0 +1,3739 @@
+{
+ "model": "haiku",
+ "grader": "sonnet",
+ "spend": {
+  "calls": 0,
+  "cached": 232,
+  "usd": 0,
+  "failed": 0
+ },
+ "rows": [
+  {
+   "name": "archive",
+   "names": {
+    "person": 9,
+    "face": 6,
+    "man": 3,
+    "robot": 3,
+    "avatar": 3,
+    "user": 2,
+    "human": 2,
+    "character": 2
+   },
+   "score": {
+    "top": "person",
+    "meaning": 43.3,
+    "intended": 0,
+    "agree": 43.3,
+    "sameIntended": false,
+    "word": 30
+   },
+   "model": {
+    "top": "person",
+    "meaning": 43.3
+   },
+   "intended": 0,
+   "sameIntended": false
+  },
+  {
+   "name": "atom",
+   "names": {
+    "flower": 12,
+    "gear": 6,
+    "star": 4,
+    "snowflake": 3,
+    "cog": 2,
+    "bug": 2,
+    "eye": 1
+   },
+   "score": {
+    "top": "flower",
+    "meaning": 40,
+    "intended": 0,
+    "agree": 40,
+    "sameIntended": false,
+    "word": 40
+   },
+   "model": {
+    "top": "flower",
+    "meaning": 40
+   },
+   "intended": 0,
+   "sameIntended": false
+  },
+  {
+   "name": "bandage",
+   "names": {
+    "bone": 6,
+    "fish": 5,
+    "sausage": 4,
+    "stick": 3,
+    "cookie": 2,
+    "worm": 2,
+    "bread": 2,
+    "hot dog": 2,
+    "shrimp": 2,
+    "log": 2
+   },
+   "score": {
+    "top": "bone",
+    "meaning": 20,
+    "intended": 0,
+    "agree": 20,
+    "sameIntended": false,
+    "word": 20
+   },
+   "model": {
+    "top": "bone",
+    "meaning": 20
+   },
+   "intended": 0,
+   "sameIntended": false
+  },
+  {
+   "name": "battery",
+   "names": {
+    "Battery": 18,
+    "Battery full": 5,
+    "Charging": 4,
+    "Power": 2,
+    "Energy": 1
+   },
+   "score": {
+    "top": "Battery",
+    "meaning": 76.7,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 60
+   },
+   "model": {
+    "top": "Battery",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true
+  },
+  {
+   "name": "bell",
+   "names": {
+    "Bell": 21,
+    "Notification": 3,
+    "Alarm": 2,
+    "Alert": 2,
+    "Lamp": 1,
+    "Trophy": 1
+   },
+   "score": {
+    "top": "Bell",
+    "meaning": 70,
+    "intended": 93.3,
+    "agree": 93.3,
+    "sameIntended": true,
+    "word": 70
+   },
+   "model": {
+    "top": "Bell",
+    "meaning": 93.3
+   },
+   "intended": 93.3,
+   "sameIntended": true
+  },
+  {
+   "name": "board",
+   "names": {
+    "checkerboard": 14,
+    "chessboard": 8,
+    "checkers": 3,
+    "grid": 2,
+    "board": 1,
+    "tiles": 1,
+    "squares": 1
+   },
+   "score": {
+    "top": "checkerboard",
+    "meaning": 73.3,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 46.7
+   },
+   "model": {
+    "top": "checkerboard",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true
+  },
+  {
+   "name": "bolt",
+   "names": {
+    "lightning bolt": 14,
+    "lightning": 8,
+    "bolt": 3,
+    "electricity": 2,
+    "thunder": 1,
+    "power": 1,
+    "flash": 1
+   },
+   "score": {
+    "top": "lightning bolt",
+    "meaning": 86.7,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 46.7
+   },
+   "model": {
+    "top": "lightning bolt",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true
+  },
+  {
+   "name": "book",
+   "names": {
+    "book": 19,
+    "open book": 4,
+    "bread": 3,
+    "notebook": 2,
+    "sandwich": 2
+   },
+   "score": {
+    "top": "book",
+    "meaning": 76.7,
+    "intended": 83.3,
+    "agree": 83.3,
+    "sameIntended": true,
+    "word": 63.3
+   },
+   "model": {
+    "top": "book",
+    "meaning": 83.3
+   },
+   "intended": 83.3,
+   "sameIntended": true
+  },
+  {
+   "name": "bookmark",
+   "names": {
+    "ghost": 20,
+    "monster": 4,
+    "blob": 2,
+    "Blinky": 2,
+    "red": 1,
+    "square": 1
+   },
+   "score": {
+    "top": "ghost",
+    "meaning": 66.7,
+    "intended": 0,
+    "agree": 66.7,
+    "sameIntended": false,
+    "word": 66.7
+   },
+   "model": {
+    "top": "ghost",
+    "meaning": 66.7
+   },
+   "intended": 0,
+   "sameIntended": false
+  },
+  {
+   "name": "braces",
+   "names": {
+    "curly braces": 12,
+    "braces": 8,
+    "brackets": 4,
+    "curly brackets": 3,
+    "bracket": 1,
+    "parentheses": 1,
+    "code": 1
+   },
+   "score": {
+    "top": "curly braces",
+    "meaning": 76.7,
+    "intended": 96.7,
+    "agree": 96.7,
+    "sameIntended": true,
+    "word": 40
+   },
+   "model": {
+    "top": "curly braces",
+    "meaning": 96.7
+   },
+   "intended": 96.7,
+   "sameIntended": true
+  },
+  {
+   "name": "brackets",
+   "names": {
+    "brackets": 14,
+    "square brackets": 8,
+    "bracket": 3,
+    "[]": 2,
+    "braces": 1,
+    "parentheses": 1,
+    "frame": 1
+   },
+   "score": {
+    "top": "brackets",
+    "meaning": 90,
+    "intended": 96.7,
+    "agree": 96.7,
+    "sameIntended": true,
+    "word": 46.7
+   },
+   "model": {
+    "top": "brackets",
+    "meaning": 96.7
+   },
+   "intended": 96.7,
+   "sameIntended": true
+  },
+  {
+   "name": "brain",
+   "names": {
+    "Heart": 24,
+    "Love": 3,
+    "Pink heart": 2,
+    "Brain": 1
+   },
+   "score": {
+    "top": "Heart",
+    "meaning": 86.7,
+    "intended": 3.3,
+    "agree": 86.7,
+    "sameIntended": false,
+    "word": 80
+   },
+   "model": {
+    "top": "Heart",
+    "meaning": 86.7
+   },
+   "intended": 3.3,
+   "sameIntended": false
+  },
+  {
+   "name": "branch",
+   "names": {
+    "network": 9,
+    "flowchart": 5,
+    "tree": 4,
+    "path": 3,
+    "diagram": 3,
+    "connection": 2,
+    "route": 2,
+    "git": 1,
+    "map": 1
+   },
+   "score": {
+    "top": "network",
+    "meaning": 30,
+    "intended": 16.7,
+    "agree": 30,
+    "sameIntended": false,
+    "word": 30
+   },
+   "model": {
+    "top": "network",
+    "meaning": 30
+   },
+   "intended": 16.7,
+   "sameIntended": false
+  },
+  {
+   "name": "bridge",
+   "names": {
+    "bridge": 22,
+    "gate": 3,
+    "arch": 2,
+    "crown": 1,
+    "castle": 1,
+    "dam": 1
+   },
+   "score": {
+    "top": "bridge",
+    "meaning": 73.3,
+    "intended": 80,
+    "agree": 80,
+    "sameIntended": true,
+    "word": 73.3
+   },
+   "model": {
+    "top": "bridge",
+    "meaning": 80
+   },
+   "intended": 80,
+   "sameIntended": true
+  },
+  {
+   "name": "broom",
+   "names": {
+    "broom": 18,
+    "mop": 5,
+    "bell": 3,
+    "brush": 2,
+    "dustpan": 1,
+    "shovel": 1
+   },
+   "score": {
+    "top": "broom",
+    "meaning": 60,
+    "intended": 83.3,
+    "agree": 83.3,
+    "sameIntended": true,
+    "word": 60
+   },
+   "model": {
+    "top": "broom",
+    "meaning": 83.3
+   },
+   "intended": 83.3,
+   "sameIntended": true
+  },
+  {
+   "name": "browser",
+   "names": {
+    "window": 9,
+    "browser": 6,
+    "app": 4,
+    "website": 3,
+    "image": 3,
+    "layout": 2,
+    "picture": 2,
+    "form": 1
+   },
+   "score": {
+    "top": "window",
+    "meaning": 30,
+    "intended": 60,
+    "agree": 60,
+    "sameIntended": true,
+    "word": 30
+   },
+   "model": {
+    "top": "window",
+    "meaning": 60
+   },
+   "intended": 60,
+   "sameIntended": true
+  },
+  {
+   "name": "brush",
+   "names": {
+    "knife": 18,
+    "sword": 5,
+    "dagger": 4,
+    "screwdriver": 2,
+    "blade": 1
+   },
+   "score": {
+    "top": "knife",
+    "meaning": 60,
+    "intended": 0,
+    "agree": 60,
+    "sameIntended": false,
+    "word": 60
+   },
+   "model": {
+    "top": "knife",
+    "meaning": 60
+   },
+   "intended": 0,
+   "sameIntended": false
+  },
+  {
+   "name": "bug",
+   "names": {
+    "ladybug": 19,
+    "bug": 5,
+    "beetle": 3,
+    "ladybird": 2,
+    "insect": 1
+   },
+   "score": {
+    "top": "ladybug",
+    "meaning": 70,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 63.3
+   },
+   "model": {
+    "top": "ladybug",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true
+  },
+  {
+   "name": "building",
+   "names": {
+    "building": 16,
+    "office building": 5,
+    "apartment": 3,
+    "skyscraper": 3,
+    "tower": 2,
+    "hotel": 1
+   },
+   "score": {
+    "top": "building",
+    "meaning": 80,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 53.3
+   },
+   "model": {
+    "top": "building",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true
+  },
+  {
+   "name": "calendar",
+   "names": {
+    "Calendar": 26,
+    "Date": 2,
+    "Schedule": 1,
+    "Planner": 1
+   },
+   "score": {
+    "top": "Calendar",
+    "meaning": 86.7,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 86.7
+   },
+   "model": {
+    "top": "Calendar",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true
+  },
+  {
+   "name": "camera",
+   "names": {
+    "camera": 27,
+    "photo": 1,
+    "box": 1,
+    "radio": 1
+   },
+   "score": {
+    "top": "camera",
+    "meaning": 90,
+    "intended": 93.3,
+    "agree": 93.3,
+    "sameIntended": true,
+    "word": 90
+   },
+   "model": {
+    "top": "camera",
+    "meaning": 93.3
+   },
+   "intended": 93.3,
+   "sameIntended": true
+  },
+  {
+   "name": "card",
+   "names": {
+    "credit card": 14,
+    "card": 5,
+    "debit card": 4,
+    "bank card": 3,
+    "payment card": 2,
+    "id card": 2
+   },
+   "score": {
+    "top": "credit card",
+    "meaning": 46.7,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 46.7
+   },
+   "model": {
+    "top": "credit card",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true
+  },
+  {
+   "name": "cart",
+   "names": {
+    "shopping cart": 27,
+    "cart": 2,
+    "trolley": 1
+   },
+   "score": {
+    "top": "shopping cart",
+    "meaning": 100,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 90
+   },
+   "model": {
+    "top": "shopping cart",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true
+  },
+  {
+   "name": "chart",
+   "names": {
+    "bar chart": 14,
+    "chart": 6,
+    "graph": 5,
+    "histogram": 2,
+    "statistics": 2,
+    "analytics": 1
+   },
+   "score": {
+    "top": "bar chart",
+    "meaning": 53.3,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 46.7
+   },
+   "model": {
+    "top": "bar chart",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true
+  },
+  {
+   "name": "checkbox",
+   "names": {
+    "checkmark": 12,
+    "graph": 7,
+    "chart": 4,
+    "arrow": 3,
+    "tick": 2,
+    "trend": 2
+   },
+   "score": {
+    "top": "checkmark",
+    "meaning": 46.7,
+    "intended": 46.7,
+    "agree": 46.7,
+    "sameIntended": true,
+    "word": 40
+   },
+   "model": {
+    "top": "checkmark",
+    "meaning": 46.7
+   },
+   "intended": 46.7,
+   "sameIntended": true
+  },
+  {
+   "name": "cloud",
+   "names": {
+    "cloud": 26,
+    "blob": 2,
+    "sky": 1,
+    "bubble": 1
+   },
+   "score": {
+    "top": "cloud",
+    "meaning": 86.7,
+    "intended": 90,
+    "agree": 90,
+    "sameIntended": true,
+    "word": 86.7
+   },
+   "model": {
+    "top": "cloud",
+    "meaning": 90
+   },
+   "intended": 90,
+   "sameIntended": true
+  },
+  {
+   "name": "code",
+   "names": {
+    "code": 12,
+    "brackets": 6,
+    "programming": 3,
+    "html": 3,
+    "terminal": 2,
+    "coding": 2,
+    "less than greater than": 2
+   },
+   "score": {
+    "top": "code",
+    "meaning": 63.3,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 40
+   },
+   "model": {
+    "top": "code",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true
+  },
+  {
+   "name": "commit",
+   "names": {
+    "plus": 9,
+    "button": 5,
+    "medical": 3,
+    "add": 3,
+    "circle": 2,
+    "cross": 2,
+    "health": 2,
+    "target": 1,
+    "knob": 1,
+    "power": 1,
+    "switch": 1,
+    "pin": 1
+   },
+   "score": {
+    "top": "plus",
+    "meaning": 38.7,
+    "intended": 0,
+    "agree": 38.7,
+    "sameIntended": false,
+    "word": 29
+   },
+   "model": {
+    "top": "plus",
+    "meaning": 38.7
+   },
+   "intended": 0,
+   "sameIntended": false
+  },
+  {
+   "name": "compass",
+   "names": {
+    "pencil": 8,
+    "knife": 4,
+    "sword": 3,
+    "stick": 3,
+    "match": 3,
+    "thermometer": 2,
+    "marker": 2,
+    "pen": 2,
+    "cigarette": 2,
+    "lipstick": 1
+   },
+   "score": {
+    "top": "pencil",
+    "meaning": 26.7,
+    "intended": 0,
+    "agree": 26.7,
+    "sameIntended": false,
+    "word": 26.7
+   },
+   "model": {
+    "top": "pencil",
+    "meaning": 26.7
+   },
+   "intended": 0,
+   "sameIntended": false
+  },
+  {
+   "name": "cone",
+   "names": {
+    "traffic cone": 20,
+    "cone": 6,
+    "construction cone": 2,
+    "pylon": 1,
+    "triangle": 1
+   },
+   "score": {
+    "top": "traffic cone",
+    "meaning": 96.7,
+    "intended": 96.7,
+    "agree": 96.7,
+    "sameIntended": true,
+    "word": 66.7
+   },
+   "model": {
+    "top": "traffic cone",
+    "meaning": 96.7
+   },
+   "intended": 96.7,
+   "sameIntended": true
+  },
+  {
+   "name": "copy",
+   "names": {
+    "copy": 9,
+    "documents": 6,
+    "files": 5,
+    "duplicate": 3,
+    "pages": 2,
+    "paste": 2,
+    "notes": 1,
+    "text": 1,
+    "list": 1
+   },
+   "score": {
+    "top": "copy",
+    "meaning": 83.3,
+    "intended": 83.3,
+    "agree": 83.3,
+    "sameIntended": true,
+    "word": 30
+   },
+   "model": {
+    "top": "copy",
+    "meaning": 83.3
+   },
+   "intended": 83.3,
+   "sameIntended": true
+  },
+  {
+   "name": "cube",
+   "names": {
+    "diamond": 14,
+    "gem": 9,
+    "crystal": 3,
+    "shield": 2,
+    "jewel": 1,
+    "ice": 1
+   },
+   "score": {
+    "top": "diamond",
+    "meaning": 80,
+    "intended": 3.3,
+    "agree": 80,
+    "sameIntended": false,
+    "word": 46.7
+   },
+   "model": {
+    "top": "diamond",
+    "meaning": 80
+   },
+   "intended": 3.3,
+   "sameIntended": false
+  },
+  {
+   "name": "cursor",
+   "names": {
+    "arrow": 14,
+    "cursor": 9,
+    "pointer": 4,
+    "mouse pointer": 2,
+    "mouse cursor": 1
+   },
+   "score": {
+    "top": "arrow",
+    "meaning": 100,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 46.7
+   },
+   "model": {
+    "top": "arrow",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true
+  },
+  {
+   "name": "database",
+   "names": {
+    "bucket": 9,
+    "cup": 7,
+    "pot": 4,
+    "jar": 3,
+    "water": 3,
+    "mug": 2,
+    "cauldron": 1,
+    "container": 1
+   },
+   "score": {
+    "top": "bucket",
+    "meaning": 30,
+    "intended": 0,
+    "agree": 30,
+    "sameIntended": false,
+    "word": 30
+   },
+   "model": {
+    "top": "bucket",
+    "meaning": 30
+   },
+   "intended": 0,
+   "sameIntended": false
+  },
+  {
+   "name": "diamond",
+   "names": {
+    "diamond": 22,
+    "gem": 5,
+    "crystal": 2,
+    "jewel": 1
+   },
+   "score": {
+    "top": "diamond",
+    "meaning": 93.3,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 73.3
+   },
+   "model": {
+    "top": "diamond",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true
+  },
+  {
+   "name": "dice",
+   "names": {
+    "dice": 14,
+    "die": 6,
+    "five": 2,
+    "button": 3,
+    "target": 2,
+    "square": 2,
+    "record": 1
+   },
+   "score": {
+    "top": "dice",
+    "meaning": 66.7,
+    "intended": 73.3,
+    "agree": 73.3,
+    "sameIntended": true,
+    "word": 46.7
+   },
+   "model": {
+    "top": "dice",
+    "meaning": 73.3
+   },
+   "intended": 73.3,
+   "sameIntended": true
+  },
+  {
+   "name": "diff",
+   "names": {
+    "Sliders": 6,
+    "Equalizer": 5,
+    "Bars": 4,
+    "Abstract": 3,
+    "Chart": 3,
+    "Pink and green": 2,
+    "Window": 2,
+    "Flag": 2,
+    "Menu": 1,
+    "Battery": 1,
+    "Pixel art": 1
+   },
+   "score": {
+    "top": "Sliders",
+    "meaning": 36.7,
+    "intended": 0,
+    "agree": 36.7,
+    "sameIntended": false,
+    "word": 20
+   },
+   "model": {
+    "top": "Sliders",
+    "meaning": 36.7
+   },
+   "intended": 0,
+   "sameIntended": false
+  },
+  {
+   "name": "doc",
+   "names": {
+    "document": 13,
+    "file": 9,
+    "text": 3,
+    "paper": 2,
+    "page": 2,
+    "note": 1
+   },
+   "score": {
+    "top": "document",
+    "meaning": 86.7,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 43.3
+   },
+   "model": {
+    "top": "document",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true
+  },
+  {
+   "name": "done",
+   "names": {
+    "checkmark": 24,
+    "tick": 3,
+    "check": 2,
+    "done": 1
+   },
+   "score": {
+    "top": "checkmark",
+    "meaning": 100,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 80
+   },
+   "model": {
+    "top": "checkmark",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true
+  },
+  {
+   "name": "door",
+   "names": {
+    "door": 22,
+    "picture": 3,
+    "frame": 2,
+    "window": 2,
+    "box": 1
+   },
+   "score": {
+    "top": "door",
+    "meaning": 73.3,
+    "intended": 73.3,
+    "agree": 73.3,
+    "sameIntended": true,
+    "word": 73.3
+   },
+   "model": {
+    "top": "door",
+    "meaning": 73.3
+   },
+   "intended": 73.3,
+   "sameIntended": true
+  },
+  {
+   "name": "download",
+   "names": {
+    "download": 22,
+    "arrow down": 4,
+    "inbox": 2,
+    "save": 1,
+    "down arrow": 1
+   },
+   "score": {
+    "top": "download",
+    "meaning": 73.3,
+    "intended": 93.3,
+    "agree": 93.3,
+    "sameIntended": true,
+    "word": 73.3
+   },
+   "model": {
+    "top": "download",
+    "meaning": 93.3
+   },
+   "intended": 93.3,
+   "sameIntended": true
+  },
+  {
+   "name": "drop",
+   "names": {
+    "water drop": 11,
+    "droplet": 6,
+    "raindrop": 4,
+    "teardrop": 3,
+    "drop": 3,
+    "water": 1,
+    "tear": 1,
+    "gem": 1
+   },
+   "score": {
+    "top": "water drop",
+    "meaning": 90,
+    "intended": 96.7,
+    "agree": 96.7,
+    "sameIntended": true,
+    "word": 36.7
+   },
+   "model": {
+    "top": "water drop",
+    "meaning": 96.7
+   },
+   "intended": 96.7,
+   "sameIntended": true
+  },
+  {
+   "name": "exclaim",
+   "names": {
+    "exclamation mark": 22,
+    "warning": 4,
+    "alert": 2,
+    "error": 1,
+    "stop": 1
+   },
+   "score": {
+    "top": "exclamation mark",
+    "meaning": 73.3,
+    "intended": 96.7,
+    "agree": 96.7,
+    "sameIntended": true,
+    "word": 73.3
+   },
+   "model": {
+    "top": "exclamation mark",
+    "meaning": 96.7
+   },
+   "intended": 96.7,
+   "sameIntended": true
+  },
+  {
+   "name": "eye",
+   "names": {
+    "eye": 22,
+    "eyeball": 4,
+    "blue eye": 2,
+    "watch": 1,
+    "look": 1
+   },
+   "score": {
+    "top": "eye",
+    "meaning": 86.7,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 73.3
+   },
+   "model": {
+    "top": "eye",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true
+  },
+  {
+   "name": "fail",
+   "names": {
+    "X": 20,
+    "Cross": 5,
+    "Close": 3,
+    "Wrong": 1,
+    "Multiply": 1
+   },
+   "score": {
+    "top": "X",
+    "meaning": 86.7,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 66.7
+   },
+   "model": {
+    "top": "X",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true
+  },
+  {
+   "name": "fingerprint",
+   "names": {
+    "jellyfish": 14,
+    "octopus": 6,
+    "squid": 4,
+    "tentacles": 2,
+    "alien": 2,
+    "ghost": 1,
+    "tree": 1
+   },
+   "score": {
+    "top": "jellyfish",
+    "meaning": 46.7,
+    "intended": 0,
+    "agree": 46.7,
+    "sameIntended": false,
+    "word": 46.7
+   },
+   "model": {
+    "top": "jellyfish",
+    "meaning": 46.7
+   },
+   "intended": 0,
+   "sameIntended": false
+  },
+  {
+   "name": "fire",
+   "names": {
+    "fire": 19,
+    "flame": 6,
+    "lava": 2,
+    "torch": 2,
+    "hot": 1
+   },
+   "score": {
+    "top": "fire",
+    "meaning": 83.3,
+    "intended": 93.3,
+    "agree": 93.3,
+    "sameIntended": true,
+    "word": 63.3
+   },
+   "model": {
+    "top": "fire",
+    "meaning": 93.3
+   },
+   "intended": 93.3,
+   "sameIntended": true
+  },
+  {
+   "name": "flag",
+   "names": {
+    "flag": 22,
+    "red flag": 5,
+    "pennant": 2,
+    "banner": 1
+   },
+   "score": {
+    "top": "flag",
+    "meaning": 96.7,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 73.3
+   },
+   "model": {
+    "top": "flag",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true
+  },
+  {
+   "name": "floppy",
+   "names": {
+    "floppy disk": 14,
+    "save": 6,
+    "floppy": 4,
+    "disk": 3,
+    "diskette": 1,
+    "storage": 1,
+    "memory": 1
+   },
+   "score": {
+    "top": "floppy disk",
+    "meaning": 73.3,
+    "intended": 96.7,
+    "agree": 96.7,
+    "sameIntended": true,
+    "word": 46.7
+   },
+   "model": {
+    "top": "floppy disk",
+    "meaning": 96.7
+   },
+   "intended": 96.7,
+   "sameIntended": true
+  },
+  {
+   "name": "folder",
+   "names": {
+    "folder": 27,
+    "file folder": 2,
+    "directory": 1
+   },
+   "score": {
+    "top": "folder",
+    "meaning": 100,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 90
+   },
+   "model": {
+    "top": "folder",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true
+  },
+  {
+   "name": "funnel",
+   "names": {
+    "funnel": 13,
+    "filter": 11,
+    "triangle": 3,
+    "arrow": 2,
+    "cone": 1
+   },
+   "score": {
+    "top": "funnel",
+    "meaning": 80,
+    "intended": 80,
+    "agree": 80,
+    "sameIntended": true,
+    "word": 43.3
+   },
+   "model": {
+    "top": "funnel",
+    "meaning": 80
+   },
+   "intended": 80,
+   "sameIntended": true
+  },
+  {
+   "name": "game",
+   "names": {
+    "game controller": 14,
+    "controller": 8,
+    "gamepad": 4,
+    "video game controller": 2,
+    "joystick": 1,
+    "console": 1
+   },
+   "score": {
+    "top": "game controller",
+    "meaning": 93.3,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 46.7
+   },
+   "model": {
+    "top": "game controller",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true
+  },
+  {
+   "name": "gear",
+   "names": {
+    "gear": 22,
+    "cog": 5,
+    "settings": 2,
+    "sun": 1
+   },
+   "score": {
+    "top": "gear",
+    "meaning": 90,
+    "intended": 96.7,
+    "agree": 96.7,
+    "sameIntended": true,
+    "word": 73.3
+   },
+   "model": {
+    "top": "gear",
+    "meaning": 96.7
+   },
+   "intended": 96.7,
+   "sameIntended": true
+  },
+  {
+   "name": "ghost",
+   "names": {
+    "ghost": 24,
+    "Pac-Man ghost": 2,
+    "spirit": 1,
+    "Boo": 1,
+    "skull": 1,
+    "monster": 1
+   },
+   "score": {
+    "top": "ghost",
+    "meaning": 93.3,
+    "intended": 93.3,
+    "agree": 93.3,
+    "sameIntended": true,
+    "word": 80
+   },
+   "model": {
+    "top": "ghost",
+    "meaning": 93.3
+   },
+   "intended": 93.3,
+   "sameIntended": true
+  },
+  {
+   "name": "gift",
+   "names": {
+    "gift": 14,
+    "present": 8,
+    "gift box": 4,
+    "box": 2,
+    "package": 1,
+    "christmas present": 1
+   },
+   "score": {
+    "top": "gift",
+    "meaning": 90,
+    "intended": 90,
+    "agree": 90,
+    "sameIntended": true,
+    "word": 46.7
+   },
+   "model": {
+    "top": "gift",
+    "meaning": 90
+   },
+   "intended": 90,
+   "sameIntended": true
+  },
+  {
+   "name": "hammer",
+   "names": {
+    "hammer": 22,
+    "mallet": 4,
+    "gavel": 2,
+    "tool": 1,
+    "sledgehammer": 1
+   },
+   "score": {
+    "top": "hammer",
+    "meaning": 73.3,
+    "intended": 93.3,
+    "agree": 93.3,
+    "sameIntended": true,
+    "word": 73.3
+   },
+   "model": {
+    "top": "hammer",
+    "meaning": 93.3
+   },
+   "intended": 93.3,
+   "sameIntended": true
+  },
+  {
+   "name": "hash",
+   "names": {
+    "hashtag": 14,
+    "hash": 5,
+    "pound": 4,
+    "number sign": 2,
+    "tic-tac-toe": 2,
+    "grid": 2,
+    "pound sign": 1
+   },
+   "score": {
+    "top": "hashtag",
+    "meaning": 86.7,
+    "intended": 86.7,
+    "agree": 86.7,
+    "sameIntended": true,
+    "word": 46.7
+   },
+   "model": {
+    "top": "hashtag",
+    "meaning": 86.7
+   },
+   "intended": 86.7,
+   "sameIntended": true
+  },
+  {
+   "name": "heart",
+   "names": {
+    "heart": 28,
+    "love": 1,
+    "red heart": 1
+   },
+   "score": {
+    "top": "heart",
+    "meaning": 96.7,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 93.3
+   },
+   "model": {
+    "top": "heart",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true
+  },
+  {
+   "name": "home",
+   "names": {
+    "house": 24,
+    "home": 4,
+    "cottage": 1,
+    "building": 1
+   },
+   "score": {
+    "top": "house",
+    "meaning": 96.7,
+    "intended": 96.7,
+    "agree": 96.7,
+    "sameIntended": true,
+    "word": 80
+   },
+   "model": {
+    "top": "house",
+    "meaning": 96.7
+   },
+   "intended": 96.7,
+   "sameIntended": true
+  },
+  {
+   "name": "hourglass",
+   "names": {
+    "hourglass": 26,
+    "sand timer": 2,
+    "timer": 1,
+    "time": 1
+   },
+   "score": {
+    "top": "hourglass",
+    "meaning": 96.7,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 86.7
+   },
+   "model": {
+    "top": "hourglass",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true
+  },
+  {
+   "name": "idcard",
+   "names": {
+    "image": 9,
+    "picture": 5,
+    "profile": 5,
+    "photo": 3,
+    "id card": 3,
+    "avatar": 2,
+    "document": 2,
+    "person": 1
+   },
+   "score": {
+    "top": "image",
+    "meaning": 56.7,
+    "intended": 26.7,
+    "agree": 56.7,
+    "sameIntended": false,
+    "word": 30
+   },
+   "model": {
+    "top": "image",
+    "meaning": 56.7
+   },
+   "intended": 26.7,
+   "sameIntended": false
+  },
+  {
+   "name": "idea",
+   "names": {
+    "lightbulb": 28,
+    "light bulb": 1,
+    "bulb": 1
+   },
+   "score": {
+    "top": "lightbulb",
+    "meaning": 100,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 93.3
+   },
+   "model": {
+    "top": "lightbulb",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true
+  },
+  {
+   "name": "image",
+   "names": {
+    "landscape": 10,
+    "hills": 6,
+    "mountain": 5,
+    "sun": 4,
+    "picture": 2,
+    "grass": 2,
+    "island": 1
+   },
+   "score": {
+    "top": "landscape",
+    "meaning": 33.3,
+    "intended": 76.7,
+    "agree": 76.7,
+    "sameIntended": true,
+    "word": 33.3
+   },
+   "model": {
+    "top": "landscape",
+    "meaning": 76.7
+   },
+   "intended": 76.7,
+   "sameIntended": true
+  },
+  {
+   "name": "inbox",
+   "names": {
+    "inbox": 14,
+    "tray": 6,
+    "print": 3,
+    "archive": 3,
+    "document": 2,
+    "file": 2
+   },
+   "score": {
+    "top": "inbox",
+    "meaning": 66.7,
+    "intended": 66.7,
+    "agree": 66.7,
+    "sameIntended": true,
+    "word": 46.7
+   },
+   "model": {
+    "top": "inbox",
+    "meaning": 66.7
+   },
+   "intended": 66.7,
+   "sameIntended": true
+  },
+  {
+   "name": "info",
+   "names": {
+    "info": 14,
+    "i": 6,
+    "information": 4,
+    "letter i": 3,
+    "exclamation": 2,
+    "alert": 1
+   },
+   "score": {
+    "top": "info",
+    "meaning": 90,
+    "intended": 90,
+    "agree": 90,
+    "sameIntended": true,
+    "word": 46.7
+   },
+   "model": {
+    "top": "info",
+    "meaning": 90
+   },
+   "intended": 90,
+   "sameIntended": true
+  },
+  {
+   "name": "key",
+   "names": {
+    "key": 24,
+    "skeleton key": 2,
+    "old key": 1,
+    "door key": 1,
+    "lock": 1,
+    "gold key": 1
+   },
+   "score": {
+    "top": "key",
+    "meaning": 96.7,
+    "intended": 96.7,
+    "agree": 96.7,
+    "sameIntended": true,
+    "word": 80
+   },
+   "model": {
+    "top": "key",
+    "meaning": 96.7
+   },
+   "intended": 96.7,
+   "sameIntended": true
+  },
+  {
+   "name": "keyboard",
+   "names": {
+    "keyboard": 24,
+    "computer keyboard": 3,
+    "keys": 2,
+    "typing": 1
+   },
+   "score": {
+    "top": "keyboard",
+    "meaning": 90,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 80
+   },
+   "model": {
+    "top": "keyboard",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true
+  },
+  {
+   "name": "laptop",
+   "names": {
+    "terminal": 12,
+    "computer": 6,
+    "prompt": 4,
+    "console": 3,
+    "monitor": 2,
+    "command line": 2,
+    "cursor": 1
+   },
+   "score": {
+    "top": "terminal",
+    "meaning": 56.7,
+    "intended": 26.7,
+    "agree": 56.7,
+    "sameIntended": false,
+    "word": 40
+   },
+   "model": {
+    "top": "terminal",
+    "meaning": 56.7
+   },
+   "intended": 26.7,
+   "sameIntended": false
+  },
+  {
+   "name": "link",
+   "names": {
+    "infinity": 8,
+    "chain": 7,
+    "rings": 5,
+    "links": 4,
+    "circles": 3,
+    "linked rings": 2,
+    "loop": 1
+   },
+   "score": {
+    "top": "infinity",
+    "meaning": 26.7,
+    "intended": 60,
+    "agree": 60,
+    "sameIntended": false,
+    "word": 26.7
+   },
+   "model": {
+    "top": "infinity",
+    "meaning": 60
+   },
+   "intended": 60,
+   "sameIntended": false
+  },
+  {
+   "name": "list",
+   "names": {
+    "clipboard": 14,
+    "checklist": 6,
+    "list": 3,
+    "document": 2,
+    "notes": 2,
+    "form": 1,
+    "paper": 1,
+    "todo": 1
+   },
+   "score": {
+    "top": "clipboard",
+    "meaning": 46.7,
+    "intended": 86.7,
+    "agree": 86.7,
+    "sameIntended": true,
+    "word": 46.7
+   },
+   "model": {
+    "top": "clipboard",
+    "meaning": 86.7
+   },
+   "intended": 86.7,
+   "sameIntended": true
+  },
+  {
+   "name": "lock",
+   "names": {
+    "lock": 28,
+    "padlock": 2
+   },
+   "score": {
+    "top": "lock",
+    "meaning": 100,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 93.3
+   },
+   "model": {
+    "top": "lock",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true
+  },
+  {
+   "name": "loop",
+   "names": {
+    "refresh": 12,
+    "sync": 6,
+    "reload": 4,
+    "C": 3,
+    "loop": 2,
+    "arrows": 2,
+    "circle": 1
+   },
+   "score": {
+    "top": "refresh",
+    "meaning": 73.3,
+    "intended": 86.7,
+    "agree": 86.7,
+    "sameIntended": true,
+    "word": 40
+   },
+   "model": {
+    "top": "refresh",
+    "meaning": 86.7
+   },
+   "intended": 86.7,
+   "sameIntended": true
+  },
+  {
+   "name": "magnet",
+   "names": {
+    "Magnet": 17,
+    "Horseshoe magnet": 6,
+    "U magnet": 4,
+    "Horseshoe": 2,
+    "Arch": 1
+   },
+   "score": {
+    "top": "Magnet",
+    "meaning": 90,
+    "intended": 96.7,
+    "agree": 96.7,
+    "sameIntended": true,
+    "word": 56.7
+   },
+   "model": {
+    "top": "Magnet",
+    "meaning": 96.7
+   },
+   "intended": 96.7,
+   "sameIntended": true
+  },
+  {
+   "name": "mail",
+   "names": {
+    "envelope": 26,
+    "mail": 3,
+    "email": 1
+   },
+   "score": {
+    "top": "envelope",
+    "meaning": 100,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 86.7
+   },
+   "model": {
+    "top": "envelope",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true
+  },
+  {
+   "name": "medal",
+   "names": {
+    "medal": 17,
+    "award": 4,
+    "trophy": 3,
+    "ribbon": 2,
+    "badge": 2,
+    "prize": 1,
+    "gold medal": 1
+   },
+   "score": {
+    "top": "medal",
+    "meaning": 73.3,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 56.7
+   },
+   "model": {
+    "top": "medal",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true
+  },
+  {
+   "name": "menu",
+   "names": {
+    "hamburger menu": 20,
+    "menu": 5,
+    "hamburger": 3,
+    "three lines": 1,
+    "list": 1
+   },
+   "score": {
+    "top": "hamburger menu",
+    "meaning": 80,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 66.7
+   },
+   "model": {
+    "top": "hamburger menu",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true
+  },
+  {
+   "name": "merge",
+   "names": {
+    "tree": 7,
+    "alien": 5,
+    "robot": 4,
+    "plant": 3,
+    "monster": 2,
+    "bird": 2,
+    "person": 2,
+    "cactus": 1,
+    "flower": 1,
+    "abstract": 1,
+    "man": 1,
+    "dinosaur": 1
+   },
+   "score": {
+    "top": "tree",
+    "meaning": 23.3,
+    "intended": 0,
+    "agree": 23.3,
+    "sameIntended": false,
+    "word": 23.3
+   },
+   "model": {
+    "top": "tree",
+    "meaning": 23.3
+   },
+   "intended": 0,
+   "sameIntended": false
+  },
+  {
+   "name": "message",
+   "names": {
+    "chat": 14,
+    "speech bubble": 8,
+    "message": 5,
+    "comment": 2,
+    "text": 1
+   },
+   "score": {
+    "top": "chat",
+    "meaning": 96.7,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 46.7
+   },
+   "model": {
+    "top": "chat",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true
+  },
+  {
+   "name": "microphone",
+   "names": {
+    "robot": 14,
+    "person": 6,
+    "user": 4,
+    "alien": 2,
+    "ghost": 2,
+    "avatar": 2
+   },
+   "score": {
+    "top": "robot",
+    "meaning": 46.7,
+    "intended": 0,
+    "agree": 46.7,
+    "sameIntended": false,
+    "word": 46.7
+   },
+   "model": {
+    "top": "robot",
+    "meaning": 46.7
+   },
+   "intended": 0,
+   "sameIntended": false
+  },
+  {
+   "name": "microscope",
+   "names": {
+    "microscope": 24,
+    "telescope": 2,
+    "lab equipment": 1,
+    "science": 1,
+    "lamp": 1,
+    "projector": 1
+   },
+   "score": {
+    "top": "microscope",
+    "meaning": 80,
+    "intended": 86.7,
+    "agree": 86.7,
+    "sameIntended": true,
+    "word": 80
+   },
+   "model": {
+    "top": "microscope",
+    "meaning": 86.7
+   },
+   "intended": 86.7,
+   "sameIntended": true
+  },
+  {
+   "name": "model",
+   "names": {
+    "robot": 26,
+    "android": 2,
+    "computer": 1,
+    "tv": 1
+   },
+   "score": {
+    "top": "robot",
+    "meaning": 93.3,
+    "intended": 93.3,
+    "agree": 93.3,
+    "sameIntended": true,
+    "word": 86.7
+   },
+   "model": {
+    "top": "robot",
+    "meaning": 93.3
+   },
+   "intended": 93.3,
+   "sameIntended": true
+  },
+  {
+   "name": "money",
+   "names": {
+    "Coin": 12,
+    "Dollar": 8,
+    "Money": 4,
+    "Gold coin": 3,
+    "Dollar sign": 2,
+    "Currency": 1
+   },
+   "score": {
+    "top": "Coin",
+    "meaning": 50,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 40
+   },
+   "model": {
+    "top": "Coin",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true
+  },
+  {
+   "name": "monitor",
+   "names": {
+    "Computer": 12,
+    "Monitor": 9,
+    "Desktop": 4,
+    "Screen": 2,
+    "TV": 2,
+    "Display": 1
+   },
+   "score": {
+    "top": "Computer",
+    "meaning": 93.3,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 40
+   },
+   "model": {
+    "top": "Computer",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true
+  },
+  {
+   "name": "moon",
+   "names": {
+    "moon": 24,
+    "crescent moon": 4,
+    "banana": 1,
+    "pac-man": 1
+   },
+   "score": {
+    "top": "moon",
+    "meaning": 93.3,
+    "intended": 93.3,
+    "agree": 93.3,
+    "sameIntended": true,
+    "word": 80
+   },
+   "model": {
+    "top": "moon",
+    "meaning": 93.3
+   },
+   "intended": 93.3,
+   "sameIntended": true
+  },
+  {
+   "name": "network",
+   "names": {
+    "tree": 8,
+    "network": 6,
+    "hierarchy": 5,
+    "diagram": 4,
+    "flowchart": 2,
+    "org chart": 2,
+    "branch": 2,
+    "fork": 1
+   },
+   "score": {
+    "top": "tree",
+    "meaning": 26.7,
+    "intended": 56.7,
+    "agree": 56.7,
+    "sameIntended": false,
+    "word": 26.7
+   },
+   "model": {
+    "top": "tree",
+    "meaning": 56.7
+   },
+   "intended": 56.7,
+   "sameIntended": false
+  },
+  {
+   "name": "next",
+   "names": {
+    "arrow": 14,
+    "left arrow": 8,
+    "back": 3,
+    "pointer": 2,
+    "previous": 2,
+    "left": 1
+   },
+   "score": {
+    "top": "arrow",
+    "meaning": 80,
+    "intended": 46.7,
+    "agree": 80,
+    "sameIntended": true,
+    "word": 46.7
+   },
+   "model": {
+    "top": "arrow",
+    "meaning": 80
+   },
+   "intended": 46.7,
+   "sameIntended": true
+  },
+  {
+   "name": "notebook",
+   "names": {
+    "notebook": 11,
+    "notepad": 6,
+    "document": 4,
+    "note": 3,
+    "book": 2,
+    "file": 2,
+    "list": 1,
+    "memo": 1
+   },
+   "score": {
+    "top": "notebook",
+    "meaning": 56.7,
+    "intended": 76.7,
+    "agree": 76.7,
+    "sameIntended": true,
+    "word": 36.7
+   },
+   "model": {
+    "top": "notebook",
+    "meaning": 76.7
+   },
+   "intended": 76.7,
+   "sameIntended": true
+  },
+  {
+   "name": "package",
+   "names": {
+    "treasure chest": 14,
+    "chest": 6,
+    "box": 4,
+    "trunk": 3,
+    "crate": 2,
+    "suitcase": 1
+   },
+   "score": {
+    "top": "treasure chest",
+    "meaning": 76.7,
+    "intended": 20,
+    "agree": 76.7,
+    "sameIntended": false,
+    "word": 46.7
+   },
+   "model": {
+    "top": "treasure chest",
+    "meaning": 76.7
+   },
+   "intended": 20,
+   "sameIntended": false
+  },
+  {
+   "name": "palette",
+   "names": {
+    "face": 9,
+    "person": 5,
+    "character": 4,
+    "potato": 3,
+    "emoji": 3,
+    "smiley": 2,
+    "head": 2,
+    "pixel art": 2
+   },
+   "score": {
+    "top": "face",
+    "meaning": 36.7,
+    "intended": 0,
+    "agree": 36.7,
+    "sameIntended": false,
+    "word": 30
+   },
+   "model": {
+    "top": "face",
+    "meaning": 36.7
+   },
+   "intended": 0,
+   "sameIntended": false
+  },
+  {
+   "name": "paperclip",
+   "names": {
+    "0": 14,
+    "zero": 6,
+    "oval": 4,
+    "rectangle": 3,
+    "capsule": 2,
+    "number": 1
+   },
+   "score": {
+    "top": "0",
+    "meaning": 66.7,
+    "intended": 0,
+    "agree": 66.7,
+    "sameIntended": false,
+    "word": 46.7
+   },
+   "model": {
+    "top": "0",
+    "meaning": 66.7
+   },
+   "intended": 0,
+   "sameIntended": false
+  },
+  {
+   "name": "pen",
+   "names": {
+    "Pencil": 14,
+    "Sword": 9,
+    "Knife": 2,
+    "Torch": 2,
+    "Dagger": 1,
+    "Crayon": 1,
+    "Stick": 1
+   },
+   "score": {
+    "top": "Pencil",
+    "meaning": 46.7,
+    "intended": 50,
+    "agree": 50,
+    "sameIntended": true,
+    "word": 46.7
+   },
+   "model": {
+    "top": "Pencil",
+    "meaning": 50
+   },
+   "intended": 50,
+   "sameIntended": true
+  },
+  {
+   "name": "people",
+   "names": {
+    "people": 9,
+    "characters": 6,
+    "two people": 4,
+    "avatars": 3,
+    "figures": 2,
+    "men": 2,
+    "boys": 2,
+    "twins": 1,
+    "Minecraft characters": 1
+   },
+   "score": {
+    "top": "people",
+    "meaning": 43.3,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 30
+   },
+   "model": {
+    "top": "people",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true
+  },
+  {
+   "name": "percent",
+   "names": {
+    "percent": 14,
+    "percent sign": 6,
+    "percentage": 5,
+    "discount": 3,
+    "sale": 2
+   },
+   "score": {
+    "top": "percent",
+    "meaning": 83.3,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 46.7
+   },
+   "model": {
+    "top": "percent",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true
+  },
+  {
+   "name": "person",
+   "names": {
+    "person": 9,
+    "avatar": 6,
+    "man": 5,
+    "boy": 4,
+    "character": 3,
+    "user": 2,
+    "face": 1
+   },
+   "score": {
+    "top": "person",
+    "meaning": 36.7,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 30
+   },
+   "model": {
+    "top": "person",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true
+  },
+  {
+   "name": "phone",
+   "names": {
+    "phone": 9,
+    "mobile": 4,
+    "document": 4,
+    "list": 3,
+    "menu": 3,
+    "file": 2,
+    "card": 2,
+    "battery": 1,
+    "button": 1,
+    "sign": 1,
+    "computer": 1
+   },
+   "score": {
+    "top": "phone",
+    "meaning": 41.9,
+    "intended": 41.9,
+    "agree": 41.9,
+    "sameIntended": true,
+    "word": 29
+   },
+   "model": {
+    "top": "phone",
+    "meaning": 41.9
+   },
+   "intended": 41.9,
+   "sameIntended": true
+  },
+  {
+   "name": "pie",
+   "names": {
+    "circle": 6,
+    "Pac-Man": 5,
+    "blob": 4,
+    "cloud": 3,
+    "ghost": 3,
+    "bird": 2,
+    "sun": 2,
+    "pixel art": 2,
+    "square": 1,
+    "star": 1,
+    "duck": 1
+   },
+   "score": {
+    "top": "circle",
+    "meaning": 20,
+    "intended": 0,
+    "agree": 20,
+    "sameIntended": false,
+    "word": 20
+   },
+   "model": {
+    "top": "circle",
+    "meaning": 20
+   },
+   "intended": 0,
+   "sameIntended": false
+  },
+  {
+   "name": "pin",
+   "names": {
+    "Hospital": 14,
+    "Medical": 4,
+    "Location": 3,
+    "Map pin": 3,
+    "First aid": 2,
+    "Pharmacy": 2,
+    "Health": 1,
+    "Marker": 1
+   },
+   "score": {
+    "top": "Hospital",
+    "meaning": 46.7,
+    "intended": 23.3,
+    "agree": 46.7,
+    "sameIntended": false,
+    "word": 46.7
+   },
+   "model": {
+    "top": "Hospital",
+    "meaning": 46.7
+   },
+   "intended": 23.3,
+   "sameIntended": false
+  },
+  {
+   "name": "play",
+   "names": {
+    "Play": 17,
+    "Triangle": 5,
+    "Arrow": 4,
+    "Play button": 2,
+    "Forward": 1,
+    "Megaphone": 1
+   },
+   "score": {
+    "top": "Play",
+    "meaning": 63.3,
+    "intended": 93.3,
+    "agree": 93.3,
+    "sameIntended": true,
+    "word": 56.7
+   },
+   "model": {
+    "top": "Play",
+    "meaning": 93.3
+   },
+   "intended": 93.3,
+   "sameIntended": true
+  },
+  {
+   "name": "plug",
+   "names": {
+    "plug": 22,
+    "power plug": 3,
+    "electric plug": 2,
+    "charger": 2,
+    "outlet": 1
+   },
+   "score": {
+    "top": "plug",
+    "meaning": 90,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 73.3
+   },
+   "model": {
+    "top": "plug",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true
+  },
+  {
+   "name": "plus",
+   "names": {
+    "plus": 12,
+    "add": 6,
+    "cross": 3,
+    "plus sign": 3,
+    "medical": 2,
+    "health": 1,
+    "green circle": 1,
+    "positive": 1,
+    "button": 1,
+    "sign": 1
+   },
+   "score": {
+    "top": "plus",
+    "meaning": 67.7,
+    "intended": 80.6,
+    "agree": 80.6,
+    "sameIntended": true,
+    "word": 38.7
+   },
+   "model": {
+    "top": "plus",
+    "meaning": 80.6
+   },
+   "intended": 80.6,
+   "sameIntended": true
+  },
+  {
+   "name": "podium",
+   "names": {
+    "bottle": 10,
+    "drinks": 4,
+    "juice": 3,
+    "honey": 3,
+    "jar": 3,
+    "potion": 2,
+    "beer": 2,
+    "cans": 2,
+    "cup": 1
+   },
+   "score": {
+    "top": "bottle",
+    "meaning": 33.3,
+    "intended": 0,
+    "agree": 33.3,
+    "sameIntended": false,
+    "word": 33.3
+   },
+   "model": {
+    "top": "bottle",
+    "meaning": 33.3
+   },
+   "intended": 0,
+   "sameIntended": false
+  },
+  {
+   "name": "printer",
+   "names": {
+    "printer": 24,
+    "fax machine": 3,
+    "machine": 2,
+    "copier": 1
+   },
+   "score": {
+    "top": "printer",
+    "meaning": 80,
+    "intended": 93.3,
+    "agree": 93.3,
+    "sameIntended": true,
+    "word": 80
+   },
+   "model": {
+    "top": "printer",
+    "meaning": 93.3
+   },
+   "intended": 93.3,
+   "sameIntended": true
+  },
+  {
+   "name": "puzzle",
+   "names": {
+    "puzzle piece": 9,
+    "tree": 6,
+    "cloud": 4,
+    "bush": 3,
+    "blob": 3,
+    "cactus": 2,
+    "plant": 2,
+    "shape": 1
+   },
+   "score": {
+    "top": "puzzle piece",
+    "meaning": 30,
+    "intended": 30,
+    "agree": 30,
+    "sameIntended": true,
+    "word": 30
+   },
+   "model": {
+    "top": "puzzle piece",
+    "meaning": 30
+   },
+   "intended": 30,
+   "sameIntended": true
+  },
+  {
+   "name": "question",
+   "names": {
+    "question mark": 27,
+    "help": 1,
+    "unknown": 1,
+    "mystery": 1
+   },
+   "score": {
+    "top": "question mark",
+    "meaning": 90,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 90
+   },
+   "model": {
+    "top": "question mark",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true
+  },
+  {
+   "name": "receipt",
+   "names": {
+    "document": 12,
+    "file": 8,
+    "paper": 4,
+    "page": 2,
+    "receipt": 2,
+    "note": 1,
+    "text": 1
+   },
+   "score": {
+    "top": "document",
+    "meaning": 86.7,
+    "intended": 93.3,
+    "agree": 93.3,
+    "sameIntended": true,
+    "word": 40
+   },
+   "model": {
+    "top": "document",
+    "meaning": 93.3
+   },
+   "intended": 93.3,
+   "sameIntended": true
+  },
+  {
+   "name": "rocket",
+   "names": {
+    "rocket": 26,
+    "spaceship": 2,
+    "missile": 1,
+    "shuttle": 1
+   },
+   "score": {
+    "top": "rocket",
+    "meaning": 93.3,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 86.7
+   },
+   "model": {
+    "top": "rocket",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true
+  },
+  {
+   "name": "ruler",
+   "names": {
+    "ruler": 22,
+    "measuring tape": 3,
+    "tape measure": 2,
+    "yardstick": 1,
+    "scale": 1,
+    "meter stick": 1
+   },
+   "score": {
+    "top": "ruler",
+    "meaning": 80,
+    "intended": 96.7,
+    "agree": 96.7,
+    "sameIntended": true,
+    "word": 73.3
+   },
+   "model": {
+    "top": "ruler",
+    "meaning": 96.7
+   },
+   "intended": 96.7,
+   "sameIntended": true
+  },
+  {
+   "name": "safe",
+   "names": {
+    "safe": 14,
+    "lock": 6,
+    "vault": 4,
+    "key": 3,
+    "security": 1,
+    "strongbox": 1,
+    "combination lock": 1
+   },
+   "score": {
+    "top": "safe",
+    "meaning": 63.3,
+    "intended": 90,
+    "agree": 90,
+    "sameIntended": true,
+    "word": 46.7
+   },
+   "model": {
+    "top": "safe",
+    "meaning": 90
+   },
+   "intended": 90,
+   "sameIntended": true
+  },
+  {
+   "name": "scissors",
+   "names": {
+    "scissors": 22,
+    "X": 3,
+    "sunglasses": 2,
+    "glasses": 2,
+    "cut": 1
+   },
+   "score": {
+    "top": "scissors",
+    "meaning": 73.3,
+    "intended": 76.7,
+    "agree": 76.7,
+    "sameIntended": true,
+    "word": 73.3
+   },
+   "model": {
+    "top": "scissors",
+    "meaning": 76.7
+   },
+   "intended": 76.7,
+   "sameIntended": true
+  },
+  {
+   "name": "search",
+   "names": {
+    "magnifying glass": 18,
+    "magnifier": 4,
+    "search": 3,
+    "lens": 2,
+    "zoom": 2,
+    "mirror": 1
+   },
+   "score": {
+    "top": "magnifying glass",
+    "meaning": 73.3,
+    "intended": 96.7,
+    "agree": 96.7,
+    "sameIntended": true,
+    "word": 60
+   },
+   "model": {
+    "top": "magnifying glass",
+    "meaning": 96.7
+   },
+   "intended": 96.7,
+   "sameIntended": true
+  },
+  {
+   "name": "send",
+   "names": {
+    "wave": 9,
+    "iceberg": 6,
+    "water": 4,
+    "shark": 3,
+    "fish": 2,
+    "mountain": 2,
+    "ocean": 2,
+    "boat": 1,
+    "bird": 1
+   },
+   "score": {
+    "top": "wave",
+    "meaning": 30,
+    "intended": 0,
+    "agree": 30,
+    "sameIntended": false,
+    "word": 30
+   },
+   "model": {
+    "top": "wave",
+    "meaning": 30
+   },
+   "intended": 0,
+   "sameIntended": false
+  },
+  {
+   "name": "server",
+   "names": {
+    "server": 14,
+    "rack": 5,
+    "database": 4,
+    "computer": 3,
+    "storage": 2,
+    "network": 2
+   },
+   "score": {
+    "top": "server",
+    "meaning": 46.7,
+    "intended": 93.3,
+    "agree": 93.3,
+    "sameIntended": true,
+    "word": 46.7
+   },
+   "model": {
+    "top": "server",
+    "meaning": 93.3
+   },
+   "intended": 93.3,
+   "sameIntended": true
+  },
+  {
+   "name": "shield",
+   "names": {
+    "shield": 12,
+    "checkmark": 8,
+    "verified": 5,
+    "security": 3,
+    "badge": 2
+   },
+   "score": {
+    "top": "shield",
+    "meaning": 40,
+    "intended": 73.3,
+    "agree": 73.3,
+    "sameIntended": true,
+    "word": 40
+   },
+   "model": {
+    "top": "shield",
+    "meaning": 73.3
+   },
+   "intended": 73.3,
+   "sameIntended": true
+  },
+  {
+   "name": "shuffle",
+   "names": {
+    "X": 18,
+    "cross": 5,
+    "close": 3,
+    "multiply": 2,
+    "letter X": 2
+   },
+   "score": {
+    "top": "X",
+    "meaning": 90,
+    "intended": 0,
+    "agree": 90,
+    "sameIntended": false,
+    "word": 60
+   },
+   "model": {
+    "top": "X",
+    "meaning": 90
+   },
+   "intended": 0,
+   "sameIntended": false
+  },
+  {
+   "name": "skull",
+   "names": {
+    "skull": 27,
+    "ghost": 1,
+    "alien": 1,
+    "robot": 1
+   },
+   "score": {
+    "top": "skull",
+    "meaning": 90,
+    "intended": 90,
+    "agree": 90,
+    "sameIntended": true,
+    "word": 90
+   },
+   "model": {
+    "top": "skull",
+    "meaning": 90
+   },
+   "intended": 90,
+   "sameIntended": true
+  },
+  {
+   "name": "sliders",
+   "names": {
+    "slider": 12,
+    "sliders": 8,
+    "equalizer": 4,
+    "volume": 2,
+    "settings": 2,
+    "mixer": 1,
+    "controls": 1
+   },
+   "score": {
+    "top": "slider",
+    "meaning": 66.7,
+    "intended": 93.3,
+    "agree": 93.3,
+    "sameIntended": true,
+    "word": 40
+   },
+   "model": {
+    "top": "slider",
+    "meaning": 93.3
+   },
+   "intended": 93.3,
+   "sameIntended": true
+  },
+  {
+   "name": "snowflake",
+   "names": {
+    "snowflake": 22,
+    "star": 3,
+    "asterisk": 2,
+    "sparkle": 1,
+    "flower": 1,
+    "sun": 1
+   },
+   "score": {
+    "top": "snowflake",
+    "meaning": 73.3,
+    "intended": 80,
+    "agree": 80,
+    "sameIntended": true,
+    "word": 73.3
+   },
+   "model": {
+    "top": "snowflake",
+    "meaning": 80
+   },
+   "intended": 80,
+   "sameIntended": true
+  },
+  {
+   "name": "sort",
+   "names": {
+    "bar chart": 11,
+    "chart": 6,
+    "graph": 4,
+    "menu": 3,
+    "lines": 2,
+    "stats": 2,
+    "histogram": 1,
+    "bars": 1
+   },
+   "score": {
+    "top": "bar chart",
+    "meaning": 43.3,
+    "intended": 10,
+    "agree": 43.3,
+    "sameIntended": false,
+    "word": 36.7
+   },
+   "model": {
+    "top": "bar chart",
+    "meaning": 43.3
+   },
+   "intended": 10,
+   "sameIntended": false
+  },
+  {
+   "name": "speaker",
+   "names": {
+    "Speaker": 12,
+    "Volume": 8,
+    "Sound": 5,
+    "Audio": 3,
+    "Megaphone": 2
+   },
+   "score": {
+    "top": "Speaker",
+    "meaning": 40,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 40
+   },
+   "model": {
+    "top": "Speaker",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true
+  },
+  {
+   "name": "spider",
+   "names": {
+    "spider": 12,
+    "bug": 8,
+    "alien": 5,
+    "crab": 3,
+    "beetle": 2
+   },
+   "score": {
+    "top": "spider",
+    "meaning": 40,
+    "intended": 66.7,
+    "agree": 66.7,
+    "sameIntended": true,
+    "word": 40
+   },
+   "model": {
+    "top": "spider",
+    "meaning": 66.7
+   },
+   "intended": 66.7,
+   "sameIntended": true
+  },
+  {
+   "name": "stamp",
+   "names": {
+    "bell": 10,
+    "button": 6,
+    "cake": 3,
+    "lamp": 3,
+    "mushroom": 2,
+    "stamp": 2,
+    "hat": 2,
+    "trophy": 2
+   },
+   "score": {
+    "top": "bell",
+    "meaning": 33.3,
+    "intended": 6.7,
+    "agree": 33.3,
+    "sameIntended": false,
+    "word": 33.3
+   },
+   "model": {
+    "top": "bell",
+    "meaning": 33.3
+   },
+   "intended": 6.7,
+   "sameIntended": false
+  },
+  {
+   "name": "star",
+   "names": {
+    "star": 27,
+    "yellow star": 2,
+    "sun": 1
+   },
+   "score": {
+    "top": "star",
+    "meaning": 96.7,
+    "intended": 96.7,
+    "agree": 96.7,
+    "sameIntended": true,
+    "word": 90
+   },
+   "model": {
+    "top": "star",
+    "meaning": 96.7
+   },
+   "intended": 96.7,
+   "sameIntended": true
+  },
+  {
+   "name": "stop",
+   "names": {
+    "no entry": 14,
+    "stop": 6,
+    "do not enter": 3,
+    "prohibited": 3,
+    "minus": 2,
+    "forbidden": 1,
+    "restricted": 1
+   },
+   "score": {
+    "top": "no entry",
+    "meaning": 70,
+    "intended": 93.3,
+    "agree": 93.3,
+    "sameIntended": true,
+    "word": 46.7
+   },
+   "model": {
+    "top": "no entry",
+    "meaning": 93.3
+   },
+   "intended": 93.3,
+   "sameIntended": true
+  },
+  {
+   "name": "stopwatch",
+   "names": {
+    "stopwatch": 14,
+    "timer": 8,
+    "clock": 5,
+    "alarm clock": 2,
+    "watch": 1
+   },
+   "score": {
+    "top": "stopwatch",
+    "meaning": 73.3,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 46.7
+   },
+   "model": {
+    "top": "stopwatch",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true
+  },
+  {
+   "name": "sun",
+   "names": {
+    "Sun": 24,
+    "Star": 2,
+    "Sunny": 1,
+    "Light": 1,
+    "Flower": 1,
+    "Ball": 1
+   },
+   "score": {
+    "top": "Sun",
+    "meaning": 83.3,
+    "intended": 86.7,
+    "agree": 86.7,
+    "sameIntended": true,
+    "word": 80
+   },
+   "model": {
+    "top": "Sun",
+    "meaning": 86.7
+   },
+   "intended": 86.7,
+   "sameIntended": true
+  },
+  {
+   "name": "sync",
+   "names": {
+    "swap": 9,
+    "exchange": 6,
+    "arrows": 5,
+    "switch": 3,
+    "transfer": 2,
+    "sync": 2,
+    "refresh": 1,
+    "left and right arrows": 1,
+    "trade": 1
+   },
+   "score": {
+    "top": "swap",
+    "meaning": 73.3,
+    "intended": 90,
+    "agree": 90,
+    "sameIntended": true,
+    "word": 30
+   },
+   "model": {
+    "top": "swap",
+    "meaning": 90
+   },
+   "intended": 90,
+   "sameIntended": true
+  },
+  {
+   "name": "table",
+   "names": {
+    "table": 14,
+    "grid": 6,
+    "spreadsheet": 4,
+    "layout": 3,
+    "window": 2,
+    "calendar": 1
+   },
+   "score": {
+    "top": "table",
+    "meaning": 60,
+    "intended": 90,
+    "agree": 90,
+    "sameIntended": true,
+    "word": 46.7
+   },
+   "model": {
+    "top": "table",
+    "meaning": 90
+   },
+   "intended": 90,
+   "sameIntended": true
+  },
+  {
+   "name": "tag",
+   "names": {
+    "jar": 9,
+    "bottle": 7,
+    "cup": 4,
+    "can": 3,
+    "lantern": 2,
+    "battery": 2,
+    "pill bottle": 1,
+    "drink": 1,
+    "pumpkin": 1
+   },
+   "score": {
+    "top": "jar",
+    "meaning": 30,
+    "intended": 0,
+    "agree": 30,
+    "sameIntended": false,
+    "word": 30
+   },
+   "model": {
+    "top": "jar",
+    "meaning": 30
+   },
+   "intended": 0,
+   "sameIntended": false
+  },
+  {
+   "name": "target",
+   "names": {
+    "target": 12,
+    "bullseye": 6,
+    "circle": 4,
+    "record": 3,
+    "button": 2,
+    "stop": 2,
+    "ring": 1
+   },
+   "score": {
+    "top": "target",
+    "meaning": 60,
+    "intended": 60,
+    "agree": 60,
+    "sameIntended": true,
+    "word": 40
+   },
+   "model": {
+    "top": "target",
+    "meaning": 60
+   },
+   "intended": 60,
+   "sameIntended": true
+  },
+  {
+   "name": "terminal",
+   "names": {
+    "Terminal": 14,
+    "Console": 4,
+    "Command prompt": 3,
+    "Prompt": 2,
+    "Shell": 2,
+    "Cursor": 2,
+    "Arrow": 1,
+    "Greater than": 1,
+    "Code": 1
+   },
+   "score": {
+    "top": "Terminal",
+    "meaning": 76.7,
+    "intended": 96.7,
+    "agree": 96.7,
+    "sameIntended": true,
+    "word": 46.7
+   },
+   "model": {
+    "top": "Terminal",
+    "meaning": 96.7
+   },
+   "intended": 96.7,
+   "sameIntended": true
+  },
+  {
+   "name": "test",
+   "names": {
+    "potion": 10,
+    "flask": 8,
+    "bottle": 4,
+    "beaker": 4,
+    "erlenmeyer flask": 2,
+    "chemistry": 1,
+    "poison": 1
+   },
+   "score": {
+    "top": "potion",
+    "meaning": 93.3,
+    "intended": 50,
+    "agree": 93.3,
+    "sameIntended": false,
+    "word": 33.3
+   },
+   "model": {
+    "top": "potion",
+    "meaning": 93.3
+   },
+   "intended": 50,
+   "sameIntended": false
+  },
+  {
+   "name": "thumbdown",
+   "names": {
+    "thumbs down": 14,
+    "fist": 5,
+    "hand": 4,
+    "punch": 3,
+    "glove": 2,
+    "mitten": 1,
+    "pointing": 1
+   },
+   "score": {
+    "top": "thumbs down",
+    "meaning": 46.7,
+    "intended": 46.7,
+    "agree": 46.7,
+    "sameIntended": true,
+    "word": 46.7
+   },
+   "model": {
+    "top": "thumbs down",
+    "meaning": 46.7
+   },
+   "intended": 46.7,
+   "sameIntended": true
+  },
+  {
+   "name": "thumbup",
+   "names": {
+    "thumbs up": 22,
+    "like": 4,
+    "hand": 2,
+    "approve": 2
+   },
+   "score": {
+    "top": "thumbs up",
+    "meaning": 93.3,
+    "intended": 93.3,
+    "agree": 93.3,
+    "sameIntended": true,
+    "word": 73.3
+   },
+   "model": {
+    "top": "thumbs up",
+    "meaning": 93.3
+   },
+   "intended": 93.3,
+   "sameIntended": true
+  },
+  {
+   "name": "time",
+   "names": {
+    "clock": 22,
+    "time": 4,
+    "watch": 2,
+    "timer": 1,
+    "alarm": 1
+   },
+   "score": {
+    "top": "clock",
+    "meaning": 83.3,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 73.3
+   },
+   "model": {
+    "top": "clock",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true
+  },
+  {
+   "name": "toggle",
+   "names": {
+    "battery": 18,
+    "charging": 4,
+    "battery charging": 3,
+    "plus": 2,
+    "power": 2,
+    "cross": 1
+   },
+   "score": {
+    "top": "battery",
+    "meaning": 60,
+    "intended": 0,
+    "agree": 60,
+    "sameIntended": false,
+    "word": 60
+   },
+   "model": {
+    "top": "battery",
+    "meaning": 60
+   },
+   "intended": 0,
+   "sameIntended": false
+  },
+  {
+   "name": "traffic",
+   "names": {
+    "traffic light": 14,
+    "stoplight": 8,
+    "stop light": 3,
+    "traffic signal": 3,
+    "signal": 1,
+    "lights": 1
+   },
+   "score": {
+    "top": "traffic light",
+    "meaning": 93.3,
+    "intended": 96.7,
+    "agree": 96.7,
+    "sameIntended": true,
+    "word": 46.7
+   },
+   "model": {
+    "top": "traffic light",
+    "meaning": 96.7
+   },
+   "intended": 96.7,
+   "sameIntended": true
+  },
+  {
+   "name": "trash",
+   "names": {
+    "trash can": 22,
+    "trash": 4,
+    "garbage can": 2,
+    "bin": 1,
+    "waste basket": 1
+   },
+   "score": {
+    "top": "trash can",
+    "meaning": 100,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 73.3
+   },
+   "model": {
+    "top": "trash can",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true
+  },
+  {
+   "name": "tree",
+   "names": {
+    "tree": 27,
+    "bush": 1,
+    "plant": 1,
+    "broccoli": 1
+   },
+   "score": {
+    "top": "tree",
+    "meaning": 90,
+    "intended": 93.3,
+    "agree": 93.3,
+    "sameIntended": true,
+    "word": 90
+   },
+   "model": {
+    "top": "tree",
+    "meaning": 93.3
+   },
+   "intended": 93.3,
+   "sameIntended": true
+  },
+  {
+   "name": "trend",
+   "names": {
+    "Graph": 9,
+    "Chart": 6,
+    "Growth": 5,
+    "Trend": 3,
+    "Arrow": 2,
+    "Stocks": 2,
+    "Increase": 1,
+    "Profit": 1,
+    "Line graph": 1
+   },
+   "score": {
+    "top": "Graph",
+    "meaning": 53.3,
+    "intended": 96.7,
+    "agree": 96.7,
+    "sameIntended": true,
+    "word": 30
+   },
+   "model": {
+    "top": "Graph",
+    "meaning": 96.7
+   },
+   "intended": 96.7,
+   "sameIntended": true
+  },
+  {
+   "name": "trenddown",
+   "names": {
+    "downward trend": 8,
+    "graph": 6,
+    "chart": 5,
+    "decline": 3,
+    "stairs": 3,
+    "line graph": 2,
+    "zigzag": 2,
+    "drop": 1
+   },
+   "score": {
+    "top": "downward trend",
+    "meaning": 40,
+    "intended": 40,
+    "agree": 40,
+    "sameIntended": true,
+    "word": 26.7
+   },
+   "model": {
+    "top": "downward trend",
+    "meaning": 40
+   },
+   "intended": 40,
+   "sameIntended": true
+  },
+  {
+   "name": "trophy",
+   "names": {
+    "trophy": 26,
+    "cup": 3,
+    "award": 1
+   },
+   "score": {
+    "top": "trophy",
+    "meaning": 96.7,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 86.7
+   },
+   "model": {
+    "top": "trophy",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true
+  },
+  {
+   "name": "truck",
+   "names": {
+    "truck": 20,
+    "delivery truck": 4,
+    "van": 3,
+    "vehicle": 2,
+    "lorry": 1
+   },
+   "score": {
+    "top": "truck",
+    "meaning": 83.3,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 66.7
+   },
+   "model": {
+    "top": "truck",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true
+  },
+  {
+   "name": "umbrella",
+   "names": {
+    "mushroom": 24,
+    "toadstool": 3,
+    "fungus": 1,
+    "amanita": 1,
+    "tree": 1
+   },
+   "score": {
+    "top": "mushroom",
+    "meaning": 93.3,
+    "intended": 0,
+    "agree": 93.3,
+    "sameIntended": false,
+    "word": 80
+   },
+   "model": {
+    "top": "mushroom",
+    "meaning": 93.3
+   },
+   "intended": 0,
+   "sameIntended": false
+  },
+  {
+   "name": "undo",
+   "names": {
+    "arrow": 12,
+    "undo": 9,
+    "back": 5,
+    "return": 2,
+    "reply": 2
+   },
+   "score": {
+    "top": "arrow",
+    "meaning": 40,
+    "intended": 53.3,
+    "agree": 53.3,
+    "sameIntended": false,
+    "word": 40
+   },
+   "model": {
+    "top": "arrow",
+    "meaning": 53.3
+   },
+   "intended": 53.3,
+   "sameIntended": false
+  },
+  {
+   "name": "upload",
+   "names": {
+    "upload": 14,
+    "arrow up": 6,
+    "eject": 4,
+    "export": 3,
+    "load": 2,
+    "send": 1
+   },
+   "score": {
+    "top": "upload",
+    "meaning": 46.7,
+    "intended": 80,
+    "agree": 80,
+    "sameIntended": true,
+    "word": 46.7
+   },
+   "model": {
+    "top": "upload",
+    "meaning": 80
+   },
+   "intended": 80,
+   "sameIntended": true
+  },
+  {
+   "name": "warning",
+   "names": {
+    "warning": 22,
+    "alert": 3,
+    "triangle": 2,
+    "caution": 2,
+    "danger": 1
+   },
+   "score": {
+    "top": "warning",
+    "meaning": 93.3,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 73.3
+   },
+   "model": {
+    "top": "warning",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true
+  },
+  {
+   "name": "wifi",
+   "names": {
+    "wifi": 19,
+    "signal": 4,
+    "wireless": 3,
+    "internet": 2,
+    "network": 1,
+    "antenna": 1
+   },
+   "score": {
+    "top": "wifi",
+    "meaning": 73.3,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 63.3
+   },
+   "model": {
+    "top": "wifi",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true
+  },
+  {
+   "name": "wrench",
+   "names": {
+    "Y": 12,
+    "slingshot": 4,
+    "tooth": 3,
+    "letter Y": 3,
+    "fork": 2,
+    "tuning fork": 2,
+    "trophy": 2,
+    "anchor": 1,
+    "wrench": 1
+   },
+   "score": {
+    "top": "Y",
+    "meaning": 50,
+    "intended": 3.3,
+    "agree": 50,
+    "sameIntended": false,
+    "word": 40
+   },
+   "model": {
+    "top": "Y",
+    "meaning": 50
+   },
+   "intended": 3.3,
+   "sameIntended": false
+  }
+ ]
+}

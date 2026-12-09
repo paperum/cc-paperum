@@ -1,0 +1,933 @@
+{
+ "summary": {
+  "name": "wg-haiku-sketch",
+  "model": "haiku",
+  "grader": "sonnet",
+  "salt": "",
+  "spend": {
+   "calls": 0,
+   "cached": 128,
+   "usd": 0,
+   "failed": 0
+  },
+  "sketches": 5872,
+  "sketches_without_image": 0,
+  "people_right_overall": "4685/5872",
+  "sample": 100,
+  "same_as_person": "39/100",
+  "agree_right_wrong": "63/100",
+  "kappa": 0.26,
+  "table": {
+   "person_right": {
+    "model_right": 36,
+    "model_wrong": 14
+   },
+   "person_wrong": {
+    "model_right": 23,
+    "model_wrong": 27
+   }
+  }
+ },
+ "rows": [
+  {
+   "category": "train",
+   "person": "train",
+   "id": "232/18553",
+   "personRight": true,
+   "model": "Car front grille",
+   "modelRight": false,
+   "sameAsPerson": false
+  },
+  {
+   "category": "wrist-watch",
+   "person": "watch",
+   "id": "249/19888",
+   "personRight": true,
+   "model": "Watch strap buckle",
+   "modelRight": false,
+   "sameAsPerson": false
+  },
+  {
+   "category": "zebra",
+   "person": "zebra",
+   "id": "250/19987",
+   "personRight": true,
+   "model": "Zebra sculpture",
+   "modelRight": true,
+   "sameAsPerson": true
+  },
+  {
+   "category": "hourglass",
+   "person": "hourglass",
+   "id": "110/8743",
+   "personRight": true,
+   "model": "Hourglass",
+   "modelRight": true,
+   "sameAsPerson": true
+  },
+  {
+   "category": "pizza",
+   "person": "pizza",
+   "id": "160/12739",
+   "personRight": true,
+   "model": "Pizza slice",
+   "modelRight": true,
+   "sameAsPerson": true
+  },
+  {
+   "category": "leaf",
+   "person": "leaf",
+   "id": "121/9647",
+   "personRight": true,
+   "model": "Leaf",
+   "modelRight": true,
+   "sameAsPerson": true
+  },
+  {
+   "category": "mushroom",
+   "person": "mushroom",
+   "id": "139/11061",
+   "personRight": true,
+   "model": "Mushroom",
+   "modelRight": true,
+   "sameAsPerson": true
+  },
+  {
+   "category": "mailbox",
+   "person": "postbox",
+   "id": "127/10104",
+   "personRight": true,
+   "model": "Hair dryer",
+   "modelRight": false,
+   "sameAsPerson": false
+  },
+  {
+   "category": "hourglass",
+   "person": "hourglass",
+   "id": "110/8782",
+   "personRight": true,
+   "model": "Hourglass",
+   "modelRight": true,
+   "sameAsPerson": true
+  },
+  {
+   "category": "wine-bottle",
+   "person": "bottle",
+   "id": "247/19684",
+   "personRight": true,
+   "model": "Wine bottle sketch",
+   "modelRight": true,
+   "sameAsPerson": true
+  },
+  {
+   "category": "ear",
+   "person": "ears",
+   "id": "074/5920",
+   "personRight": true,
+   "model": "Hand-drawn ear",
+   "modelRight": true,
+   "sameAsPerson": true
+  },
+  {
+   "category": "apple",
+   "person": "apple",
+   "id": "005/350",
+   "personRight": true,
+   "model": "Apple (drawing)",
+   "modelRight": true,
+   "sameAsPerson": true
+  },
+  {
+   "category": "umbrella",
+   "person": "umbrella",
+   "id": "239/19097",
+   "personRight": true,
+   "model": "Umbrella",
+   "modelRight": true,
+   "sameAsPerson": true
+  },
+  {
+   "category": "face",
+   "person": "face",
+   "id": "079/6284",
+   "personRight": true,
+   "model": "Smiling face sketch",
+   "modelRight": true,
+   "sameAsPerson": true
+  },
+  {
+   "category": "santa claus",
+   "person": "santa",
+   "id": "176/14025",
+   "personRight": true,
+   "model": "Santa Claus sketch",
+   "modelRight": true,
+   "sameAsPerson": true
+  },
+  {
+   "category": "hourglass",
+   "person": "hourglass",
+   "id": "110/8744",
+   "personRight": true,
+   "model": "Rope harness, sketched",
+   "modelRight": false,
+   "sameAsPerson": false
+  },
+  {
+   "category": "key",
+   "person": "key",
+   "id": "116/9277",
+   "personRight": true,
+   "model": "Hand-drawn key",
+   "modelRight": true,
+   "sameAsPerson": true
+  },
+  {
+   "category": "scissors",
+   "person": "scissors",
+   "id": "180/14400",
+   "personRight": true,
+   "model": "Hair clip",
+   "modelRight": false,
+   "sameAsPerson": false
+  },
+  {
+   "category": "spoon",
+   "person": "spoon",
+   "id": "202/16119",
+   "personRight": true,
+   "model": "Spoon",
+   "modelRight": true,
+   "sameAsPerson": true
+  },
+  {
+   "category": "camel",
+   "person": "camel",
+   "id": "041/3231",
+   "personRight": true,
+   "model": "Camel",
+   "modelRight": true,
+   "sameAsPerson": true
+  },
+  {
+   "category": "person walking",
+   "person": "person",
+   "id": "153/12201",
+   "personRight": true,
+   "model": "Stick figure walking",
+   "modelRight": true,
+   "sameAsPerson": true
+  },
+  {
+   "category": "frying-pan",
+   "person": "frying-pan",
+   "id": "092/7323",
+   "personRight": true,
+   "model": "Frying pan",
+   "modelRight": true,
+   "sameAsPerson": true
+  },
+  {
+   "category": "cat",
+   "person": "cat",
+   "id": "049/3909",
+   "personRight": true,
+   "model": "Cat sketch",
+   "modelRight": true,
+   "sameAsPerson": true
+  },
+  {
+   "category": "chair",
+   "person": "chair",
+   "id": "051/4056",
+   "personRight": true,
+   "model": "Giraffe",
+   "modelRight": false,
+   "sameAsPerson": false
+  },
+  {
+   "category": "cactus",
+   "person": "cactus",
+   "id": "038/2975",
+   "personRight": true,
+   "model": "Cactus",
+   "modelRight": true,
+   "sameAsPerson": true
+  },
+  {
+   "category": "octopus",
+   "person": "octopus",
+   "id": "141/11263",
+   "personRight": true,
+   "model": "Octopus",
+   "modelRight": true,
+   "sameAsPerson": true
+  },
+  {
+   "category": "fork",
+   "person": "fork",
+   "id": "090/7131",
+   "personRight": true,
+   "model": "Kitchen tongs",
+   "modelRight": false,
+   "sameAsPerson": false
+  },
+  {
+   "category": "sun",
+   "person": "sun",
+   "id": "210/16744",
+   "personRight": true,
+   "model": "Sun drawing",
+   "modelRight": true,
+   "sameAsPerson": true
+  },
+  {
+   "category": "airplane",
+   "person": "aeroplane",
+   "id": "001/58",
+   "personRight": true,
+   "model": "Airplane (side view)",
+   "modelRight": true,
+   "sameAsPerson": true
+  },
+  {
+   "category": "microscope",
+   "person": "microscope",
+   "id": "131/10469",
+   "personRight": true,
+   "model": "Microscope",
+   "modelRight": true,
+   "sameAsPerson": true
+  },
+  {
+   "category": "crab",
+   "person": "crab",
+   "id": "061/4880",
+   "personRight": true,
+   "model": "Crab",
+   "modelRight": true,
+   "sameAsPerson": true
+  },
+  {
+   "category": "angel",
+   "person": "angel",
+   "id": "003/231",
+   "personRight": true,
+   "model": "Angel with halo",
+   "modelRight": true,
+   "sameAsPerson": true
+  },
+  {
+   "category": "fan",
+   "person": "fan",
+   "id": "080/6355",
+   "personRight": true,
+   "model": "Ceiling fan",
+   "modelRight": true,
+   "sameAsPerson": true
+  },
+  {
+   "category": "fan",
+   "person": "fan",
+   "id": "080/6347",
+   "personRight": true,
+   "model": "Hair clip",
+   "modelRight": false,
+   "sameAsPerson": false
+  },
+  {
+   "category": "strawberry",
+   "person": "strawberry",
+   "id": "206/16428",
+   "personRight": true,
+   "model": "Strawberry",
+   "modelRight": true,
+   "sameAsPerson": true
+  },
+  {
+   "category": "lion",
+   "person": "lion",
+   "id": "124/9859",
+   "personRight": true,
+   "model": "Lion plush toy",
+   "modelRight": true,
+   "sameAsPerson": true
+  },
+  {
+   "category": "hand",
+   "person": "hand",
+   "id": "099/7918",
+   "personRight": true,
+   "model": "Hand with fingers",
+   "modelRight": true,
+   "sameAsPerson": true
+  },
+  {
+   "category": "windmill",
+   "person": "windmill",
+   "id": "246/19615",
+   "personRight": true,
+   "model": "Fire hydrant",
+   "modelRight": false,
+   "sameAsPerson": false
+  },
+  {
+   "category": "dragon",
+   "person": "dragon",
+   "id": "072/5690",
+   "personRight": true,
+   "model": "Black metal dragon sculpture",
+   "modelRight": true,
+   "sameAsPerson": true
+  },
+  {
+   "category": "spoon",
+   "person": "spoon",
+   "id": "202/16132",
+   "personRight": true,
+   "model": "Tongs (kitchen tongs)",
+   "modelRight": false,
+   "sameAsPerson": false
+  },
+  {
+   "category": "microscope",
+   "person": "microscope",
+   "id": "131/10453",
+   "personRight": true,
+   "model": "Microscope",
+   "modelRight": true,
+   "sameAsPerson": true
+  },
+  {
+   "category": "potted plant",
+   "person": "flowerpots",
+   "id": "161/12878",
+   "personRight": true,
+   "model": "Flower basket",
+   "modelRight": false,
+   "sameAsPerson": false
+  },
+  {
+   "category": "crab",
+   "person": "crab",
+   "id": "061/4802",
+   "personRight": true,
+   "model": "Crab",
+   "modelRight": true,
+   "sameAsPerson": true
+  },
+  {
+   "category": "crab",
+   "person": "crab",
+   "id": "061/4874",
+   "personRight": true,
+   "model": "Hand-drawn crab",
+   "modelRight": true,
+   "sameAsPerson": true
+  },
+  {
+   "category": "car (sedan)",
+   "person": "car",
+   "id": "046/3652",
+   "personRight": true,
+   "model": "Station wagon",
+   "modelRight": false,
+   "sameAsPerson": true
+  },
+  {
+   "category": "sun",
+   "person": "sun",
+   "id": "210/16796",
+   "personRight": true,
+   "model": "Sun with rays",
+   "modelRight": true,
+   "sameAsPerson": true
+  },
+  {
+   "category": "telephone",
+   "person": "telephone",
+   "id": "221/17659",
+   "personRight": true,
+   "model": "Rotary telephone",
+   "modelRight": true,
+   "sameAsPerson": true
+  },
+  {
+   "category": "head-phones",
+   "person": "headphones",
+   "id": "103/8204",
+   "personRight": true,
+   "model": "Handcuffs",
+   "modelRight": false,
+   "sameAsPerson": false
+  },
+  {
+   "category": "umbrella",
+   "person": "umbrella",
+   "id": "239/19109",
+   "personRight": true,
+   "model": "Umbrella",
+   "modelRight": true,
+   "sameAsPerson": true
+  },
+  {
+   "category": "cigarette",
+   "person": "cigarette",
+   "id": "054/4301",
+   "personRight": true,
+   "model": "Rack mounting rail",
+   "modelRight": false,
+   "sameAsPerson": false
+  },
+  {
+   "category": "socks",
+   "person": "shoes",
+   "id": "197/15744",
+   "personRight": false,
+   "model": "Boot shaper frame",
+   "modelRight": false,
+   "sameAsPerson": false
+  },
+  {
+   "category": "mouse (animal)",
+   "person": "squirrel",
+   "id": "136/10826",
+   "personRight": false,
+   "model": "Rat (sketch)",
+   "modelRight": false,
+   "sameAsPerson": false
+  },
+  {
+   "category": "wrist-watch",
+   "person": "hand",
+   "id": "249/19907",
+   "personRight": false,
+   "model": "Wristwatch",
+   "modelRight": true,
+   "sameAsPerson": false
+  },
+  {
+   "category": "pineapple",
+   "person": "vase",
+   "id": "158/12594",
+   "personRight": false,
+   "model": "Pineapple",
+   "modelRight": true,
+   "sameAsPerson": false
+  },
+  {
+   "category": "angel",
+   "person": "girl",
+   "id": "003/235",
+   "personRight": false,
+   "model": "Doll with skirt",
+   "modelRight": false,
+   "sameAsPerson": false
+  },
+  {
+   "category": "present",
+   "person": "flag",
+   "id": "163/13028",
+   "personRight": false,
+   "model": "Wrapped gift box",
+   "modelRight": true,
+   "sameAsPerson": false
+  },
+  {
+   "category": "bee",
+   "person": "butterfly",
+   "id": "018/1375",
+   "personRight": false,
+   "model": "Bee",
+   "modelRight": true,
+   "sameAsPerson": false
+  },
+  {
+   "category": "foot",
+   "person": "leg",
+   "id": "089/7092",
+   "personRight": false,
+   "model": "Human foot",
+   "modelRight": true,
+   "sameAsPerson": false
+  },
+  {
+   "category": "ant",
+   "person": "insect",
+   "id": "004/286",
+   "personRight": false,
+   "model": "Ant (insect)",
+   "modelRight": true,
+   "sameAsPerson": false
+  },
+  {
+   "category": "tree",
+   "person": "conifer",
+   "id": "233/18598",
+   "personRight": false,
+   "model": "Christmas tree",
+   "modelRight": true,
+   "sameAsPerson": true
+  },
+  {
+   "category": "frying-pan",
+   "person": "glass",
+   "id": "092/7317",
+   "personRight": false,
+   "model": "Magnifying glass",
+   "modelRight": false,
+   "sameAsPerson": false
+  },
+  {
+   "category": "lion",
+   "person": "sheep",
+   "id": "124/9884",
+   "personRight": false,
+   "model": "Cat",
+   "modelRight": false,
+   "sameAsPerson": false
+  },
+  {
+   "category": "windmill",
+   "person": "plant",
+   "id": "246/19657",
+   "personRight": false,
+   "model": "Wind turbine",
+   "modelRight": true,
+   "sameAsPerson": false
+  },
+  {
+   "category": "trousers",
+   "person": "jeans",
+   "id": "235/18747",
+   "personRight": false,
+   "model": "Garter belt",
+   "modelRight": false,
+   "sameAsPerson": false
+  },
+  {
+   "category": "crown",
+   "person": "vacuum",
+   "id": "064/5114",
+   "personRight": false,
+   "model": "Cooking pot with lid",
+   "modelRight": false,
+   "sameAsPerson": false
+  },
+  {
+   "category": "hammer",
+   "person": "window",
+   "id": "098/7790",
+   "personRight": false,
+   "model": "Wall-mounted coat hook",
+   "modelRight": false,
+   "sameAsPerson": false
+  },
+  {
+   "category": "human-skeleton",
+   "person": "animal",
+   "id": "112/8917",
+   "personRight": false,
+   "model": "Skeleton",
+   "modelRight": true,
+   "sameAsPerson": false
+  },
+  {
+   "category": "squirrel",
+   "person": "rabbit",
+   "id": "203/16198",
+   "personRight": false,
+   "model": "Squirrel",
+   "modelRight": true,
+   "sameAsPerson": false
+  },
+  {
+   "category": "computer-mouse",
+   "person": "coconut",
+   "id": "058/4619",
+   "personRight": false,
+   "model": "Apple",
+   "modelRight": false,
+   "sameAsPerson": false
+  },
+  {
+   "category": "piano",
+   "person": "harmonica",
+   "id": "154/12320",
+   "personRight": false,
+   "model": "Electronic music keyboard",
+   "modelRight": false,
+   "sameAsPerson": false
+  },
+  {
+   "category": "castle",
+   "person": "temple",
+   "id": "048/3840",
+   "personRight": false,
+   "model": "Gothic-style cathedral",
+   "modelRight": false,
+   "sameAsPerson": false
+  },
+  {
+   "category": "nose",
+   "person": "flower",
+   "id": "140/11168",
+   "personRight": false,
+   "model": "Nose (human nose)",
+   "modelRight": true,
+   "sameAsPerson": false
+  },
+  {
+   "category": "pear",
+   "person": "pumpkin",
+   "id": "149/11888",
+   "personRight": false,
+   "model": "Water flask",
+   "modelRight": false,
+   "sameAsPerson": false
+  },
+  {
+   "category": "sea turtle",
+   "person": "tortoise",
+   "id": "183/14629",
+   "personRight": false,
+   "model": "Sea turtle",
+   "modelRight": true,
+   "sameAsPerson": false
+  },
+  {
+   "category": "ant",
+   "person": "bird",
+   "id": "004/272",
+   "personRight": false,
+   "model": "Bird (duck-like)",
+   "modelRight": false,
+   "sameAsPerson": true
+  },
+  {
+   "category": "apple",
+   "person": "fruit",
+   "id": "005/390",
+   "personRight": false,
+   "model": "Apple (hand-drawn)",
+   "modelRight": true,
+   "sameAsPerson": false
+  },
+  {
+   "category": "flying bird",
+   "person": "dove",
+   "id": "087/6908",
+   "personRight": false,
+   "model": "Flying bird",
+   "modelRight": true,
+   "sameAsPerson": false
+  },
+  {
+   "category": "submarine",
+   "person": "snail",
+   "id": "208/16627",
+   "personRight": false,
+   "model": "Hair ribbon",
+   "modelRight": false,
+   "sameAsPerson": false
+  },
+  {
+   "category": "pipe (for smoking)",
+   "person": "cigar",
+   "id": "159/12678",
+   "personRight": false,
+   "model": "Valve cover gasket",
+   "modelRight": false,
+   "sameAsPerson": false
+  },
+  {
+   "category": "camera",
+   "person": "treasure-chest",
+   "id": "042/3334",
+   "personRight": false,
+   "model": "Briefcase",
+   "modelRight": false,
+   "sameAsPerson": false
+  },
+  {
+   "category": "submarine",
+   "person": "airplane",
+   "id": "208/16584",
+   "personRight": false,
+   "model": "Gasket",
+   "modelRight": false,
+   "sameAsPerson": false
+  },
+  {
+   "category": "carrot",
+   "person": "torch",
+   "id": "047/3742",
+   "personRight": false,
+   "model": "Dog muzzle",
+   "modelRight": false,
+   "sameAsPerson": false
+  },
+  {
+   "category": "mouth",
+   "person": "lips",
+   "id": "137/10935",
+   "personRight": false,
+   "model": "Rubber gasket seal",
+   "modelRight": false,
+   "sameAsPerson": false
+  },
+  {
+   "category": "mouth",
+   "person": "lips",
+   "id": "137/10942",
+   "personRight": false,
+   "model": "Fanny pack",
+   "modelRight": false,
+   "sameAsPerson": false
+  },
+  {
+   "category": "church",
+   "person": "house",
+   "id": "053/4218",
+   "personRight": false,
+   "model": "Church building",
+   "modelRight": true,
+   "sameAsPerson": false
+  },
+  {
+   "category": "sea turtle",
+   "person": "tortoise",
+   "id": "183/14610",
+   "personRight": false,
+   "model": "Sea turtle",
+   "modelRight": true,
+   "sameAsPerson": false
+  },
+  {
+   "category": "bread",
+   "person": "scrub",
+   "id": "031/2407",
+   "personRight": false,
+   "model": "Potato",
+   "modelRight": false,
+   "sameAsPerson": false
+  },
+  {
+   "category": "rollerblades",
+   "person": "stake",
+   "id": "173/13833",
+   "personRight": false,
+   "model": "Car door seal",
+   "modelRight": false,
+   "sameAsPerson": false
+  },
+  {
+   "category": "crocodile",
+   "person": "iguana",
+   "id": "063/4987",
+   "personRight": false,
+   "model": "Black plastic bike chain guide",
+   "modelRight": false,
+   "sameAsPerson": false
+  },
+  {
+   "category": "angel",
+   "person": "butterfly",
+   "id": "003/240",
+   "personRight": false,
+   "model": "Angel figure",
+   "modelRight": true,
+   "sameAsPerson": false
+  },
+  {
+   "category": "pipe (for smoking)",
+   "person": "hockey",
+   "id": "159/12660",
+   "personRight": false,
+   "model": "Race track outline",
+   "modelRight": false,
+   "sameAsPerson": false
+  },
+  {
+   "category": "cake",
+   "person": "ice-cream",
+   "id": "039/3074",
+   "personRight": false,
+   "model": "Muffin",
+   "modelRight": false,
+   "sameAsPerson": false
+  },
+  {
+   "category": "comb",
+   "person": "cheep",
+   "id": "056/4435",
+   "personRight": false,
+   "model": "Comb",
+   "modelRight": true,
+   "sameAsPerson": false
+  },
+  {
+   "category": "cat",
+   "person": "dog",
+   "id": "049/3858",
+   "personRight": false,
+   "model": "Cat sketch (wire-like outline)",
+   "modelRight": false,
+   "sameAsPerson": false
+  },
+  {
+   "category": "pipe (for smoking)",
+   "person": "bong",
+   "id": "159/12707",
+   "personRight": false,
+   "model": "Smoking pipe",
+   "modelRight": true,
+   "sameAsPerson": false
+  },
+  {
+   "category": "snake",
+   "person": "worm",
+   "id": "194/15480",
+   "personRight": false,
+   "model": "Snake",
+   "modelRight": true,
+   "sameAsPerson": false
+  },
+  {
+   "category": "frying-pan",
+   "person": "spoon",
+   "id": "092/7322",
+   "personRight": false,
+   "model": "Frying pan",
+   "modelRight": true,
+   "sameAsPerson": false
+  },
+  {
+   "category": "eyeglasses",
+   "person": "UNK",
+   "id": "078/6224",
+   "personRight": false,
+   "model": "Eyeglasses",
+   "modelRight": true,
+   "sameAsPerson": false
+  },
+  {
+   "category": "sponge bob",
+   "person": "songbook",
+   "id": "201/16022",
+   "personRight": false,
+   "model": "Cracker character",
+   "modelRight": false,
+   "sameAsPerson": false
+  },
+  {
+   "category": "rainbow",
+   "person": "hair",
+   "id": "170/13522",
+   "personRight": false,
+   "model": "Rainbow",
+   "modelRight": true,
+   "sameAsPerson": false
+  }
+ ]
+}

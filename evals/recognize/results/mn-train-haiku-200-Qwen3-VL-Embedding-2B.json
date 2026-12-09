@@ -1,0 +1,42 @@
+{
+ "stage1": {
+  "CLIP p(name), no training": {
+   "spearman": 0.365,
+   "auc": 0.687,
+   "kappa": 0.268
+  },
+  "ridge, naming features": {
+   "spearman": 0.294,
+   "auc": 0.639,
+   "kappa": 0.155
+  },
+  "ridge, naming + image": {
+   "spearman": 0.125,
+   "auc": 0.578,
+   "kappa": 0.127
+  },
+  "boosting, naming + image": {
+   "spearman": 0.184,
+   "auc": 0.585,
+   "kappa": 0.099
+  }
+ },
+ "stage1_best": "CLIP p(name), no training",
+ "stage2": {
+  "CLIP (stage 1 best)": {
+   "spearman": 0.365,
+   "auc": 0.687,
+   "kappa": 0.268
+  },
+  "haiku-200 crowd": {
+   "spearman": 0.494,
+   "auc": 0.726,
+   "kappa": 0.251
+  },
+  "haiku-200 crowd + CLIP": {
+   "spearman": 0.464,
+   "auc": 0.711,
+   "kappa": 0.212
+  }
+ }
+}

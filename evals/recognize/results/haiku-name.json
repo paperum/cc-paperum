@@ -1,0 +1,1026 @@
+{
+ "summary": {
+  "name": "haiku-name",
+  "model": "haiku",
+  "grader": "sonnet",
+  "salt": "",
+  "spend": {
+   "calls": 210,
+   "cached": 0,
+   "usd": 0.2807664999999999,
+   "failed": 0
+  },
+  "columbia_named": {
+   "n": 30,
+   "same": "23/30",
+   "near": "6/30",
+   "different": "1/30"
+  },
+  "quickdraw_recognized": {
+   "n": 30,
+   "same": "15/30",
+   "near": "1/30",
+   "different": "14/30"
+  },
+  "quickdraw_not_recognized": {
+   "n": 30,
+   "same": "15/30",
+   "near": "4/30",
+   "different": "11/30"
+  },
+  "columbia_unclear_guesses": [
+   "Fisheye view of ceiling",
+   "Glowing fire in darkness",
+   "Pencils in a vase",
+   "Green raisins",
+   "Yellow floral wallpaper kitchen",
+   "Glass perfume bottles",
+   "Hermit crabs in shells",
+   "Bread maker machine",
+   "Chocolate cocoa nibs drink",
+   "Frozen margarita cocktail",
+   "Cactus with white spines",
+   "Makeup brushes on table",
+   "Floral basket arrangement",
+   "Illuminated bar bottle",
+   "Ornate theater ceiling detail",
+   "Ornate domed ceiling painting",
+   "Box of assorted chocolates",
+   "Dried black lime (loomi)",
+   "Cake under glass dome",
+   "Textured block with red square",
+   "Garnished purple cocktail",
+   "Vacuum tubes in boxes",
+   "Glowing yellow abstract texture",
+   "Cup of coffee",
+   "Black fluffy animal figurine",
+   "Seaweed on rocks",
+   "Snack on patterned table",
+   "Dried spices and herbs",
+   "Santa Claus figurine",
+   "Mounted insect specimen"
+  ]
+ },
+ "rows": [
+  {
+   "i": 0,
+   "source": "columbia",
+   "truth": "yes",
+   "label": "food",
+   "guess": "Ramen noodle soup",
+   "match": "same"
+  },
+  {
+   "i": 1,
+   "source": "columbia",
+   "truth": "no",
+   "label": "unclear",
+   "guess": "Fisheye view of ceiling",
+   "match": null
+  },
+  {
+   "i": 2,
+   "source": "quickdraw",
+   "truth": "yes",
+   "label": "bicycle",
+   "guess": "Hand-drawn eyeglasses",
+   "match": "different"
+  },
+  {
+   "i": 3,
+   "source": "columbia",
+   "truth": "no",
+   "label": "unclear",
+   "guess": "Glowing fire in darkness",
+   "match": null
+  },
+  {
+   "i": 4,
+   "source": "columbia",
+   "truth": "no",
+   "label": "unclear",
+   "guess": "Pencils in a vase",
+   "match": null
+  },
+  {
+   "i": 5,
+   "source": "quickdraw",
+   "truth": "no",
+   "label": "cat",
+   "guess": "Stick figure bird",
+   "match": "different"
+  },
+  {
+   "i": 6,
+   "source": "columbia",
+   "truth": "no",
+   "label": "unclear",
+   "guess": "Green raisins",
+   "match": null
+  },
+  {
+   "i": 7,
+   "source": "quickdraw",
+   "truth": "no",
+   "label": "t-shirt",
+   "guess": "T-shirt drawing",
+   "match": "same"
+  },
+  {
+   "i": 8,
+   "source": "columbia",
+   "truth": "yes",
+   "label": "hamburger",
+   "guess": "Fried chicken sandwich",
+   "match": "near"
+  },
+  {
+   "i": 9,
+   "source": "quickdraw",
+   "truth": "no",
+   "label": "bread",
+   "guess": "A black curved line",
+   "match": "different"
+  },
+  {
+   "i": 10,
+   "source": "quickdraw",
+   "truth": "yes",
+   "label": "bread",
+   "guess": "Boat hull sketch",
+   "match": "different"
+  },
+  {
+   "i": 11,
+   "source": "columbia",
+   "truth": "yes",
+   "label": "soup",
+   "guess": "Congee with meatballs",
+   "match": "same"
+  },
+  {
+   "i": 12,
+   "source": "quickdraw",
+   "truth": "yes",
+   "label": "bread",
+   "guess": "Rounded rectangle",
+   "match": "different"
+  },
+  {
+   "i": 13,
+   "source": "columbia",
+   "truth": "no",
+   "label": "unclear",
+   "guess": "Yellow floral wallpaper kitchen",
+   "match": null
+  },
+  {
+   "i": 14,
+   "source": "columbia",
+   "truth": "yes",
+   "label": "drink",
+   "guess": "Two cocktails",
+   "match": "same"
+  },
+  {
+   "i": 15,
+   "source": "columbia",
+   "truth": "yes",
+   "label": "food",
+   "guess": "Creamy pasta with herbs",
+   "match": "same"
+  },
+  {
+   "i": 16,
+   "source": "columbia",
+   "truth": "yes",
+   "label": "bread",
+   "guess": "Baked pastries with wine",
+   "match": "near"
+  },
+  {
+   "i": 17,
+   "source": "columbia",
+   "truth": "yes",
+   "label": "soup",
+   "guess": "Soup with dumpling",
+   "match": "same"
+  },
+  {
+   "i": 18,
+   "source": "columbia",
+   "truth": "no",
+   "label": "unclear",
+   "guess": "Glass perfume bottles",
+   "match": null
+  },
+  {
+   "i": 19,
+   "source": "quickdraw",
+   "truth": "yes",
+   "label": "bicycle",
+   "guess": "Scooter or handlebar sketch.\n\nActually, that's a bicycle-style doodle: \"Simple bicycle drawing.",
+   "match": "same"
+  },
+  {
+   "i": 20,
+   "source": "columbia",
+   "truth": "yes",
+   "label": "food",
+   "guess": "Bento box lunch",
+   "match": "same"
+  },
+  {
+   "i": 21,
+   "source": "columbia",
+   "truth": "yes",
+   "label": "cake",
+   "guess": "Yellow frosted cake",
+   "match": "same"
+  },
+  {
+   "i": 22,
+   "source": "quickdraw",
+   "truth": "yes",
+   "label": "bicycle",
+   "guess": "Stick-figure bicycle",
+   "match": "same"
+  },
+  {
+   "i": 23,
+   "source": "quickdraw",
+   "truth": "no",
+   "label": "cat",
+   "guess": "Line-drawn dachshund",
+   "match": "different"
+  },
+  {
+   "i": 24,
+   "source": "quickdraw",
+   "truth": "no",
+   "label": "cat",
+   "guess": "Drawn caterpillar, or bug",
+   "match": "different"
+  },
+  {
+   "i": 25,
+   "source": "columbia",
+   "truth": "no",
+   "label": "unclear",
+   "guess": "Hermit crabs in shells",
+   "match": null
+  },
+  {
+   "i": 26,
+   "source": "columbia",
+   "truth": "no",
+   "label": "unclear",
+   "guess": "Bread maker machine",
+   "match": null
+  },
+  {
+   "i": 27,
+   "source": "quickdraw",
+   "truth": "no",
+   "label": "cat",
+   "guess": "Cartoon cat face",
+   "match": "same"
+  },
+  {
+   "i": 28,
+   "source": "columbia",
+   "truth": "no",
+   "label": "unclear",
+   "guess": "Chocolate cocoa nibs drink",
+   "match": null
+  },
+  {
+   "i": 29,
+   "source": "quickdraw",
+   "truth": "no",
+   "label": "cat",
+   "guess": "Hand-drawn cat sketch",
+   "match": "same"
+  },
+  {
+   "i": 30,
+   "source": "quickdraw",
+   "truth": "no",
+   "label": "bicycle",
+   "guess": "Doodle of a helicopter",
+   "match": "different"
+  },
+  {
+   "i": 31,
+   "source": "columbia",
+   "truth": "yes",
+   "label": "wine",
+   "guess": "White wine bottle",
+   "match": "same"
+  },
+  {
+   "i": 32,
+   "source": "quickdraw",
+   "truth": "no",
+   "label": "cat",
+   "guess": "Stick figure dog",
+   "match": "near"
+  },
+  {
+   "i": 33,
+   "source": "quickdraw",
+   "truth": "yes",
+   "label": "bicycle",
+   "guess": "Simple hand-drawn doodle",
+   "match": "different"
+  },
+  {
+   "i": 34,
+   "source": "columbia",
+   "truth": "no",
+   "label": "unclear",
+   "guess": "Frozen margarita cocktail",
+   "match": null
+  },
+  {
+   "i": 35,
+   "source": "quickdraw",
+   "truth": "no",
+   "label": "cat",
+   "guess": "Line-drawn fox",
+   "match": "near"
+  },
+  {
+   "i": 36,
+   "source": "columbia",
+   "truth": "no",
+   "label": "unclear",
+   "guess": "Cactus with white spines",
+   "match": null
+  },
+  {
+   "i": 37,
+   "source": "columbia",
+   "truth": "no",
+   "label": "unclear",
+   "guess": "Makeup brushes on table",
+   "match": null
+  },
+  {
+   "i": 38,
+   "source": "columbia",
+   "truth": "yes",
+   "label": "steak",
+   "guess": "Grilled beef short ribs",
+   "match": "near"
+  },
+  {
+   "i": 39,
+   "source": "columbia",
+   "truth": "no",
+   "label": "unclear",
+   "guess": "Floral basket arrangement",
+   "match": null
+  },
+  {
+   "i": 40,
+   "source": "columbia",
+   "truth": "no",
+   "label": "unclear",
+   "guess": "Illuminated bar bottle",
+   "match": null
+  },
+  {
+   "i": 41,
+   "source": "columbia",
+   "truth": "no",
+   "label": "unclear",
+   "guess": "Ornate theater ceiling detail",
+   "match": null
+  },
+  {
+   "i": 42,
+   "source": "quickdraw",
+   "truth": "yes",
+   "label": "bicycle",
+   "guess": "Doodle of a bicycle",
+   "match": "same"
+  },
+  {
+   "i": 43,
+   "source": "columbia",
+   "truth": "no",
+   "label": "unclear",
+   "guess": "Ornate domed ceiling painting",
+   "match": null
+  },
+  {
+   "i": 44,
+   "source": "columbia",
+   "truth": "yes",
+   "label": "sushi",
+   "guess": "Sushi platter",
+   "match": "same"
+  },
+  {
+   "i": 45,
+   "source": "columbia",
+   "truth": "no",
+   "label": "unclear",
+   "guess": "Box of assorted chocolates",
+   "match": null
+  },
+  {
+   "i": 46,
+   "source": "columbia",
+   "truth": "yes",
+   "label": "hamburger",
+   "guess": "Veggie burger",
+   "match": "near"
+  },
+  {
+   "i": 47,
+   "source": "quickdraw",
+   "truth": "yes",
+   "label": "bicycle",
+   "guess": "Simple drawing of a bicycle",
+   "match": "same"
+  },
+  {
+   "i": 48,
+   "source": "columbia",
+   "truth": "yes",
+   "label": "food",
+   "guess": "Shrimp curry",
+   "match": "same"
+  },
+  {
+   "i": 49,
+   "source": "columbia",
+   "truth": "yes",
+   "label": "soup",
+   "guess": "Bowl of cream soup",
+   "match": "same"
+  },
+  {
+   "i": 50,
+   "source": "quickdraw",
+   "truth": "no",
+   "label": "cat",
+   "guess": "Doodle of a cat",
+   "match": "same"
+  },
+  {
+   "i": 51,
+   "source": "quickdraw",
+   "truth": "no",
+   "label": "cat",
+   "guess": "Cat face drawing",
+   "match": "same"
+  },
+  {
+   "i": 52,
+   "source": "quickdraw",
+   "truth": "yes",
+   "label": "bread",
+   "guess": "Hand-drawn square",
+   "match": "different"
+  },
+  {
+   "i": 53,
+   "source": "quickdraw",
+   "truth": "no",
+   "label": "cat",
+   "guess": "Rough sketch of a cat",
+   "match": "same"
+  },
+  {
+   "i": 54,
+   "source": "columbia",
+   "truth": "yes",
+   "label": "pizza",
+   "guess": "Pizza with tomatoes",
+   "match": "same"
+  },
+  {
+   "i": 55,
+   "source": "quickdraw",
+   "truth": "yes",
+   "label": "t-shirt",
+   "guess": "Hand-drawn blob shape",
+   "match": "different"
+  },
+  {
+   "i": 56,
+   "source": "quickdraw",
+   "truth": "yes",
+   "label": "bread",
+   "guess": "Hand-drawn seashell",
+   "match": "different"
+  },
+  {
+   "i": 57,
+   "source": "columbia",
+   "truth": "yes",
+   "label": "cake",
+   "guess": "Candle centerpiece arrangement",
+   "match": "different"
+  },
+  {
+   "i": 58,
+   "source": "quickdraw",
+   "truth": "no",
+   "label": "t-shirt",
+   "guess": "The letter \"T\" shape",
+   "match": "near"
+  },
+  {
+   "i": 59,
+   "source": "columbia",
+   "truth": "no",
+   "label": "unclear",
+   "guess": "Dried black lime (loomi)",
+   "match": null
+  },
+  {
+   "i": 60,
+   "source": "quickdraw",
+   "truth": "no",
+   "label": "t-shirt",
+   "guess": "Hand-drawn stepped line",
+   "match": "different"
+  },
+  {
+   "i": 61,
+   "source": "columbia",
+   "truth": "yes",
+   "label": "noodle",
+   "guess": "Khao soi noodles",
+   "match": "same"
+  },
+  {
+   "i": 62,
+   "source": "columbia",
+   "truth": "yes",
+   "label": "cake",
+   "guess": "Chocolate cake with strawberries",
+   "match": "same"
+  },
+  {
+   "i": 63,
+   "source": "columbia",
+   "truth": "yes",
+   "label": "food",
+   "guess": "Sushi platter with appetizers",
+   "match": "same"
+  },
+  {
+   "i": 64,
+   "source": "columbia",
+   "truth": "yes",
+   "label": "wine",
+   "guess": "Wine bottle",
+   "match": "same"
+  },
+  {
+   "i": 65,
+   "source": "columbia",
+   "truth": "yes",
+   "label": "beer",
+   "guess": "Glass of Kirin beer",
+   "match": "same"
+  },
+  {
+   "i": 66,
+   "source": "columbia",
+   "truth": "yes",
+   "label": "wine",
+   "guess": "Three bottles of wine",
+   "match": "same"
+  },
+  {
+   "i": 67,
+   "source": "columbia",
+   "truth": "no",
+   "label": "unclear",
+   "guess": "Cake under glass dome",
+   "match": null
+  },
+  {
+   "i": 68,
+   "source": "quickdraw",
+   "truth": "yes",
+   "label": "t-shirt",
+   "guess": "T-shirt",
+   "match": "same"
+  },
+  {
+   "i": 69,
+   "source": "quickdraw",
+   "truth": "yes",
+   "label": "bicycle",
+   "guess": "Pulley with weight",
+   "match": "different"
+  },
+  {
+   "i": 70,
+   "source": "quickdraw",
+   "truth": "yes",
+   "label": "bicycle",
+   "guess": "Hand-drawn bicycle",
+   "match": "same"
+  },
+  {
+   "i": 71,
+   "source": "quickdraw",
+   "truth": "yes",
+   "label": "bicycle",
+   "guess": "Simple tractor drawing",
+   "match": "different"
+  },
+  {
+   "i": 72,
+   "source": "quickdraw",
+   "truth": "no",
+   "label": "t-shirt",
+   "guess": "Hand-drawn t-shirt",
+   "match": "same"
+  },
+  {
+   "i": 73,
+   "source": "columbia",
+   "truth": "no",
+   "label": "unclear",
+   "guess": "Textured block with red square",
+   "match": null
+  },
+  {
+   "i": 74,
+   "source": "columbia",
+   "truth": "yes",
+   "label": "pizza",
+   "guess": "Arugula pizza",
+   "match": "same"
+  },
+  {
+   "i": 75,
+   "source": "quickdraw",
+   "truth": "no",
+   "label": "cat",
+   "guess": "Sketched dog (doodle)",
+   "match": "near"
+  },
+  {
+   "i": 76,
+   "source": "quickdraw",
+   "truth": "yes",
+   "label": "bicycle",
+   "guess": "Hand-drawn bicycle",
+   "match": "same"
+  },
+  {
+   "i": 77,
+   "source": "quickdraw",
+   "truth": "no",
+   "label": "cat",
+   "guess": "Stick-figure cat drawing",
+   "match": "same"
+  },
+  {
+   "i": 78,
+   "source": "quickdraw",
+   "truth": "yes",
+   "label": "bread",
+   "guess": "Hand-drawn tooth shape",
+   "match": "different"
+  },
+  {
+   "i": 79,
+   "source": "quickdraw",
+   "truth": "yes",
+   "label": "cat",
+   "guess": "Cat face drawing",
+   "match": "same"
+  },
+  {
+   "i": 80,
+   "source": "columbia",
+   "truth": "no",
+   "label": "unclear",
+   "guess": "Garnished purple cocktail",
+   "match": null
+  },
+  {
+   "i": 81,
+   "source": "quickdraw",
+   "truth": "yes",
+   "label": "cat",
+   "guess": "Cat drawing",
+   "match": "same"
+  },
+  {
+   "i": 82,
+   "source": "columbia",
+   "truth": "no",
+   "label": "unclear",
+   "guess": "Vacuum tubes in boxes",
+   "match": null
+  },
+  {
+   "i": 83,
+   "source": "quickdraw",
+   "truth": "yes",
+   "label": "t-shirt",
+   "guess": "Hand-drawn T-shape outline",
+   "match": "near"
+  },
+  {
+   "i": 84,
+   "source": "quickdraw",
+   "truth": "no",
+   "label": "cat",
+   "guess": "Cat face drawing",
+   "match": "same"
+  },
+  {
+   "i": 85,
+   "source": "quickdraw",
+   "truth": "no",
+   "label": "cat",
+   "guess": "Hand-drawn cat",
+   "match": "same"
+  },
+  {
+   "i": 86,
+   "source": "quickdraw",
+   "truth": "no",
+   "label": "t-shirt",
+   "guess": "Two hand-drawn shapes",
+   "match": "different"
+  },
+  {
+   "i": 87,
+   "source": "quickdraw",
+   "truth": "no",
+   "label": "cat",
+   "guess": "A teapot",
+   "match": "different"
+  },
+  {
+   "i": 88,
+   "source": "quickdraw",
+   "truth": "yes",
+   "label": "t-shirt",
+   "guess": "Hand-drawn t-shirt",
+   "match": "same"
+  },
+  {
+   "i": 89,
+   "source": "columbia",
+   "truth": "no",
+   "label": "unclear",
+   "guess": "Glowing yellow abstract texture",
+   "match": null
+  },
+  {
+   "i": 90,
+   "source": "columbia",
+   "truth": "no",
+   "label": "unclear",
+   "guess": "Cup of coffee",
+   "match": null
+  },
+  {
+   "i": 91,
+   "source": "quickdraw",
+   "truth": "no",
+   "label": "cat",
+   "guess": "Cat face doodle",
+   "match": "same"
+  },
+  {
+   "i": 92,
+   "source": "columbia",
+   "truth": "no",
+   "label": "unclear",
+   "guess": "Black fluffy animal figurine",
+   "match": null
+  },
+  {
+   "i": 93,
+   "source": "quickdraw",
+   "truth": "yes",
+   "label": "bicycle",
+   "guess": "Abstract line doodle",
+   "match": "different"
+  },
+  {
+   "i": 94,
+   "source": "quickdraw",
+   "truth": "no",
+   "label": "cat",
+   "guess": "Drawing of a cat",
+   "match": "same"
+  },
+  {
+   "i": 95,
+   "source": "columbia",
+   "truth": "no",
+   "label": "unclear",
+   "guess": "Seaweed on rocks",
+   "match": null
+  },
+  {
+   "i": 96,
+   "source": "quickdraw",
+   "truth": "no",
+   "label": "cat",
+   "guess": "Cat drawing (doodle)",
+   "match": "same"
+  },
+  {
+   "i": 97,
+   "source": "columbia",
+   "truth": "no",
+   "label": "unclear",
+   "guess": "Snack on patterned table",
+   "match": null
+  },
+  {
+   "i": 98,
+   "source": "quickdraw",
+   "truth": "yes",
+   "label": "bread",
+   "guess": "Hand-drawn oval outline",
+   "match": "different"
+  },
+  {
+   "i": 99,
+   "source": "quickdraw",
+   "truth": "yes",
+   "label": "bicycle",
+   "guess": "Hand-drawn bicycle sketch",
+   "match": "same"
+  },
+  {
+   "i": 100,
+   "source": "columbia",
+   "truth": "no",
+   "label": "unclear",
+   "guess": "Dried spices and herbs",
+   "match": null
+  },
+  {
+   "i": 101,
+   "source": "quickdraw",
+   "truth": "yes",
+   "label": "bicycle",
+   "guess": "Cherries on a stem",
+   "match": "different"
+  },
+  {
+   "i": 102,
+   "source": "quickdraw",
+   "truth": "no",
+   "label": "cat",
+   "guess": "Simple line drawing of a cat",
+   "match": "same"
+  },
+  {
+   "i": 103,
+   "source": "columbia",
+   "truth": "no",
+   "label": "unclear",
+   "guess": "Santa Claus figurine",
+   "match": null
+  },
+  {
+   "i": 104,
+   "source": "quickdraw",
+   "truth": "yes",
+   "label": "t-shirt",
+   "guess": "Hand-drawn t-shirt",
+   "match": "same"
+  },
+  {
+   "i": 105,
+   "source": "quickdraw",
+   "truth": "yes",
+   "label": "bicycle",
+   "guess": "Hand-drawn bicycle",
+   "match": "same"
+  },
+  {
+   "i": 106,
+   "source": "columbia",
+   "truth": "yes",
+   "label": "wine",
+   "guess": "Champagne glasses toasting",
+   "match": "near"
+  },
+  {
+   "i": 107,
+   "source": "columbia",
+   "truth": "yes",
+   "label": "cake",
+   "guess": "Birthday cake, colorful",
+   "match": "same"
+  },
+  {
+   "i": 108,
+   "source": "quickdraw",
+   "truth": "no",
+   "label": "cat",
+   "guess": "Stick figure with horns",
+   "match": "different"
+  },
+  {
+   "i": 109,
+   "source": "quickdraw",
+   "truth": "yes",
+   "label": "t-shirt",
+   "guess": "Hand-drawn shirt",
+   "match": "same"
+  },
+  {
+   "i": 110,
+   "source": "columbia",
+   "truth": "no",
+   "label": "unclear",
+   "guess": "Mounted insect specimen",
+   "match": null
+  },
+  {
+   "i": 111,
+   "source": "columbia",
+   "truth": "yes",
+   "label": "hamburger",
+   "guess": "Sandwich with french fries",
+   "match": "near"
+  },
+  {
+   "i": 112,
+   "source": "quickdraw",
+   "truth": "yes",
+   "label": "bread",
+   "guess": "Slice of bread",
+   "match": "same"
+  },
+  {
+   "i": 113,
+   "source": "columbia",
+   "truth": "yes",
+   "label": "hamburger",
+   "guess": "Double Texas Burger",
+   "match": "same"
+  },
+  {
+   "i": 114,
+   "source": "columbia",
+   "truth": "yes",
+   "label": "food",
+   "guess": "Beef noodle soup",
+   "match": "same"
+  },
+  {
+   "i": 115,
+   "source": "columbia",
+   "truth": "yes",
+   "label": "beer",
+   "guess": "Glass of beer",
+   "match": "same"
+  },
+  {
+   "i": 116,
+   "source": "quickdraw",
+   "truth": "no",
+   "label": "bread",
+   "guess": "Scribbled abstract doodle",
+   "match": "different"
+  },
+  {
+   "i": 117,
+   "source": "quickdraw",
+   "truth": "yes",
+   "label": "cat",
+   "guess": "A rough bird sketch",
+   "match": "different"
+  },
+  {
+   "i": 118,
+   "source": "quickdraw",
+   "truth": "no",
+   "label": "cat",
+   "guess": "Doodle of a cat",
+   "match": "same"
+  },
+  {
+   "i": 119,
+   "source": "quickdraw",
+   "truth": "no",
+   "label": "cat",
+   "guess": "Scribbled black shopping bag",
+   "match": "different"
+  }
+ ]
+}

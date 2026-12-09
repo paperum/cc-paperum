@@ -1,0 +1,9355 @@
+{
+ "model": "haiku",
+ "grader": "sonnet",
+ "mode": "icon",
+ "theme": "light",
+ "runs": 3,
+ "spend": {
+  "calls": 12,
+  "cached": 577,
+  "usd": 0.137048,
+  "failed": 0
+ },
+ "rows": [
+  {
+   "name": "archive",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside old chat sessions moved out of the active list.",
+   "names": {
+    "box": 24,
+    "archive": 25,
+    "package": 10,
+    "drawer": 8,
+    "trash": 6,
+    "folder": 9,
+    "cabinet": 3,
+    "inbox": 2,
+    "file": 1,
+    "crate": 2
+   },
+   "runs": [
+    {
+     "box": 9,
+     "archive": 8,
+     "package": 4,
+     "drawer": 3,
+     "trash": 2,
+     "folder": 2,
+     "cabinet": 1,
+     "inbox": 1
+    },
+    {
+     "archive": 9,
+     "box": 6,
+     "folder": 4,
+     "drawer": 3,
+     "package": 2,
+     "trash": 2,
+     "cabinet": 2,
+     "file": 1,
+     "inbox": 1
+    },
+    {
+     "box": 9,
+     "archive": 8,
+     "package": 4,
+     "folder": 3,
+     "drawer": 2,
+     "trash": 2,
+     "crate": 2
+    }
+   ],
+   "score": {
+    "top": "archive",
+    "meaning": 54.4,
+    "intended": 90,
+    "agree": 90,
+    "sameIntended": true,
+    "word": 27.8
+   },
+   "model": {
+    "top": "archive",
+    "meaning": 90
+   },
+   "intended": 90,
+   "sameIntended": true,
+   "runIntended": [
+    90,
+    86.7,
+    93.3
+   ]
+  },
+  {
+   "name": "atom",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown next to a React component file in the project tree.",
+   "names": {
+    "drone": 21,
+    "quadcopter": 5,
+    "fan": 10,
+    "propeller": 9,
+    "x": 6,
+    "asterisk": 4,
+    "star": 6,
+    "crosshair": 1,
+    "flower": 11,
+    "sparkle": 2,
+    "react": 6,
+    "butterfly": 2,
+    "atom": 2,
+    "fidget spinner": 1,
+    "pinwheel": 2,
+    "snowflake": 2,
+    "bow": 1
+   },
+   "runs": [
+    {
+     "drone": 12,
+     "quadcopter": 5,
+     "fan": 3,
+     "propeller": 3,
+     "X": 2,
+     "asterisk": 2,
+     "star": 1,
+     "crosshair": 1,
+     "flower": 1,
+     "sparkle": 1
+    },
+    {
+     "React": 6,
+     "Drone": 4,
+     "Flower": 3,
+     "Propeller": 3,
+     "Fan": 3,
+     "X": 3,
+     "Butterfly": 2,
+     "Atom": 2,
+     "Star": 2,
+     "Fidget spinner": 1,
+     "Sparkle": 1
+    },
+    {
+     "flower": 7,
+     "drone": 5,
+     "fan": 4,
+     "propeller": 3,
+     "star": 3,
+     "asterisk": 2,
+     "pinwheel": 2,
+     "snowflake": 2,
+     "bow": 1,
+     "X": 1
+    }
+   ],
+   "score": {
+    "top": "drone",
+    "meaning": 28.6,
+    "intended": 8.8,
+    "agree": 28.6,
+    "sameIntended": false,
+    "word": 23.1
+   },
+   "model": {
+    "top": "drone",
+    "meaning": 28.6
+   },
+   "intended": 8.8,
+   "sameIntended": false,
+   "runIntended": [
+    0,
+    26.7,
+    0
+   ]
+  },
+  {
+   "name": "bandage",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown on a quick temporary patch the AI applied to failing code.",
+   "names": {
+    "bandage": 39,
+    "band-aid": 24,
+    "patch": 13,
+    "plaster": 6,
+    "tape": 5,
+    "gauze": 1,
+    "wrap": 2
+   },
+   "runs": [
+    {
+     "bandage": 12,
+     "band-aid": 8,
+     "patch": 5,
+     "plaster": 2,
+     "tape": 2,
+     "gauze": 1
+    },
+    {
+     "bandage": 13,
+     "band-aid": 8,
+     "patch": 4,
+     "plaster": 2,
+     "tape": 2,
+     "wrap": 1
+    },
+    {
+     "bandage": 14,
+     "band-aid": 8,
+     "patch": 4,
+     "plaster": 2,
+     "tape": 1,
+     "wrap": 1
+    }
+   ],
+   "score": {
+    "top": "bandage",
+    "meaning": 76.7,
+    "intended": 94.4,
+    "agree": 94.4,
+    "sameIntended": true,
+    "word": 43.3
+   },
+   "model": {
+    "top": "bandage",
+    "meaning": 94.4
+   },
+   "intended": 94.4,
+   "sameIntended": true,
+   "runIntended": [
+    93.3,
+    93.3,
+    96.7
+   ]
+  },
+  {
+   "name": "battery",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown in the status bar showing remaining context window capacity.",
+   "names": {
+    "battery": 62,
+    "battery full": 4,
+    "charge": 9,
+    "power": 4,
+    "energy": 4,
+    "battery level": 1,
+    "full battery": 4,
+    "context": 2
+   },
+   "runs": [
+    {
+     "Battery": 18,
+     "Battery full": 4,
+     "Charge": 3,
+     "Power": 2,
+     "Energy": 2,
+     "Battery level": 1
+    },
+    {
+     "battery": 22,
+     "charge": 3,
+     "full battery": 2,
+     "power": 1,
+     "energy": 1,
+     "context": 1
+    },
+    {
+     "battery": 22,
+     "charge": 3,
+     "full battery": 2,
+     "context": 1,
+     "power": 1,
+     "energy": 1
+    }
+   ],
+   "score": {
+    "top": "battery",
+    "meaning": 78.9,
+    "intended": 97.8,
+    "agree": 97.8,
+    "sameIntended": true,
+    "word": 68.9
+   },
+   "model": {
+    "top": "battery",
+    "meaning": 97.8
+   },
+   "intended": 97.8,
+   "sameIntended": true,
+   "runIntended": [
+    100,
+    96.7,
+    96.7
+   ]
+  },
+  {
+   "name": "bell",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown in the corner when a long-running task finishes in the background.",
+   "names": {
+    "bell": 60,
+    "notification": 11,
+    "alarm": 8,
+    "ringer": 1,
+    "gong": 2,
+    "lamp": 3,
+    "alert": 1,
+    "chime": 1,
+    "hat": 2,
+    "cone": 1
+   },
+   "runs": [
+    {
+     "bell": 20,
+     "notification": 4,
+     "alarm": 3,
+     "ringer": 1,
+     "gong": 1,
+     "lamp": 1
+    },
+    {
+     "Bell": 22,
+     "Notification": 3,
+     "Alarm": 2,
+     "Alert": 1,
+     "Chime": 1,
+     "Gong": 1
+    },
+    {
+     "bell": 18,
+     "notification": 4,
+     "alarm": 3,
+     "lamp": 2,
+     "hat": 2,
+     "cone": 1
+    }
+   ],
+   "score": {
+    "top": "bell",
+    "meaning": 66.7,
+    "intended": 91.1,
+    "agree": 91.1,
+    "sameIntended": true,
+    "word": 66.7
+   },
+   "model": {
+    "top": "bell",
+    "meaning": 91.1
+   },
+   "intended": 91.1,
+   "sameIntended": true,
+   "runIntended": [
+    93.3,
+    96.7,
+    83.3
+   ]
+  },
+  {
+   "name": "board",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown next to a spreadsheet-like layout of cells in a game level file.",
+   "names": {
+    "checkerboard": 46,
+    "chess": 10,
+    "checkers": 10,
+    "grid": 8,
+    "board": 2,
+    "chessboard": 7,
+    "tiles": 4,
+    "squares": 3
+   },
+   "runs": [
+    {
+     "checkerboard": 18,
+     "chess": 5,
+     "checkers": 4,
+     "grid": 2,
+     "board": 1
+    },
+    {
+     "checkerboard": 14,
+     "chessboard": 7,
+     "grid": 3,
+     "checkers": 2,
+     "tiles": 2,
+     "squares": 1,
+     "board": 1
+    },
+    {
+     "checkerboard": 14,
+     "chess": 5,
+     "checkers": 4,
+     "grid": 3,
+     "tiles": 2,
+     "squares": 2
+    }
+   ],
+   "score": {
+    "top": "checkerboard",
+    "meaning": 58.9,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 51.1
+   },
+   "model": {
+    "top": "checkerboard",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true,
+   "runIntended": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "name": "bolt",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside a pre-commit script configured to run on file save.",
+   "names": {
+    "lightning bolt": 26,
+    "lightning": 25,
+    "bolt": 15,
+    "zap": 6,
+    "thunder": 5,
+    "electricity": 1,
+    "energy": 2,
+    "flash": 4,
+    "power": 2,
+    "electric": 4
+   },
+   "runs": [
+    {
+     "lightning bolt": 14,
+     "lightning": 6,
+     "bolt": 3,
+     "zap": 2,
+     "thunder": 1,
+     "electricity": 1,
+     "energy": 1,
+     "flash": 1,
+     "power": 1
+    },
+    {
+     "lightning bolt": 12,
+     "lightning": 6,
+     "bolt": 4,
+     "zap": 2,
+     "electric": 2,
+     "thunder": 1,
+     "flash": 1,
+     "power": 1,
+     "energy": 1
+    },
+    {
+     "lightning": 13,
+     "bolt": 8,
+     "thunder": 3,
+     "electric": 2,
+     "zap": 2,
+     "flash": 2
+    }
+   ],
+   "score": {
+    "top": "lightning bolt",
+    "meaning": 84.4,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 28.9
+   },
+   "model": {
+    "top": "lightning bolt",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true,
+   "runIntended": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "name": "book",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown next to the project's README and setup guide files.",
+   "names": {
+    "book": 46,
+    "docs": 13,
+    "manual": 7,
+    "notebook": 8,
+    "documentation": 7,
+    "guide": 6,
+    "open book": 1,
+    "journal": 1,
+    "bookmark": 1
+   },
+   "runs": [
+    {
+     "book": 14,
+     "docs": 6,
+     "manual": 3,
+     "notebook": 2,
+     "documentation": 2,
+     "guide": 2,
+     "open book": 1
+    },
+    {
+     "book": 14,
+     "documentation": 5,
+     "notebook": 3,
+     "manual": 2,
+     "guide": 2,
+     "docs": 2,
+     "journal": 1,
+     "bookmark": 1
+    },
+    {
+     "book": 18,
+     "docs": 5,
+     "notebook": 3,
+     "manual": 2,
+     "guide": 2
+    }
+   ],
+   "score": {
+    "top": "book",
+    "meaning": 52.2,
+    "intended": 98.9,
+    "agree": 98.9,
+    "sameIntended": true,
+    "word": 51.1
+   },
+   "model": {
+    "top": "book",
+    "meaning": 98.9
+   },
+   "intended": 98.9,
+   "sameIntended": true,
+   "runIntended": [
+    100,
+    96.7,
+    100
+   ]
+  },
+  {
+   "name": "bookmark",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside a saved line in a file you want to revisit later.",
+   "names": {
+    "bookmark": 34,
+    "flag": 10,
+    "pin": 10,
+    "save": 3,
+    "note": 9,
+    "tag": 4,
+    "clipboard": 8,
+    "document": 4,
+    "file": 2,
+    "trash": 4,
+    "cup": 2,
+    "card": 1,
+    "box": 1
+   },
+   "runs": [
+    {
+     "bookmark": 16,
+     "flag": 4,
+     "pin": 3,
+     "save": 3,
+     "note": 2,
+     "tag": 2
+    },
+    {
+     "bookmark": 9,
+     "clipboard": 6,
+     "note": 4,
+     "document": 3,
+     "file": 2,
+     "trash": 2,
+     "cup": 2,
+     "pin": 2,
+     "flag": 2
+    },
+    {
+     "bookmark": 9,
+     "pin": 5,
+     "flag": 4,
+     "note": 3,
+     "tag": 2,
+     "clipboard": 2,
+     "trash": 2,
+     "card": 1,
+     "document": 1,
+     "box": 1
+    }
+   ],
+   "score": {
+    "top": "bookmark",
+    "meaning": 37,
+    "intended": 66.3,
+    "agree": 66.3,
+    "sameIntended": true,
+    "word": 37
+   },
+   "model": {
+    "top": "bookmark",
+    "meaning": 66.3
+   },
+   "intended": 66.3,
+   "sameIntended": true,
+   "runIntended": [
+    93.3,
+    40.6,
+    66.7
+   ]
+  },
+  {
+   "name": "braces",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside a JSON config file in the project tree.",
+   "names": {
+    "curly braces": 33,
+    "braces": 18,
+    "brackets": 11,
+    "json": 12,
+    "code": 6,
+    "curly brackets": 7,
+    "bracket": 1,
+    "object": 2
+   },
+   "runs": [
+    {
+     "curly braces": 12,
+     "braces": 6,
+     "brackets": 4,
+     "JSON": 3,
+     "code": 2,
+     "curly brackets": 2,
+     "bracket": 1
+    },
+    {
+     "curly braces": 9,
+     "braces": 6,
+     "JSON": 5,
+     "brackets": 4,
+     "curly brackets": 3,
+     "code": 2,
+     "object": 1
+    },
+    {
+     "curly braces": 12,
+     "braces": 6,
+     "JSON": 4,
+     "brackets": 3,
+     "curly brackets": 2,
+     "code": 2,
+     "object": 1
+    }
+   ],
+   "score": {
+    "top": "curly braces",
+    "meaning": 64.4,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 36.7
+   },
+   "model": {
+    "top": "curly braces",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true,
+   "runIntended": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "name": "brackets",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown next to an array value shown while inspecting a variable.",
+   "names": {
+    "brackets": 33,
+    "square brackets": 15,
+    "array": 22,
+    "list": 9,
+    "bracket": 2,
+    "code": 2,
+    "json": 2,
+    "empty array": 2,
+    "green brackets": 3
+   },
+   "runs": [
+    {
+     "brackets": 12,
+     "square brackets": 6,
+     "array": 7,
+     "list": 2,
+     "bracket": 1,
+     "code": 1,
+     "JSON": 1
+    },
+    {
+     "brackets": 9,
+     "array": 7,
+     "square brackets": 5,
+     "list": 4,
+     "empty array": 2,
+     "code": 1,
+     "bracket": 1,
+     "green brackets": 1
+    },
+    {
+     "brackets": 12,
+     "array": 8,
+     "square brackets": 4,
+     "list": 3,
+     "green brackets": 2,
+     "JSON": 1
+    }
+   ],
+   "score": {
+    "top": "brackets",
+    "meaning": 58.9,
+    "intended": 90,
+    "agree": 90,
+    "sameIntended": true,
+    "word": 36.7
+   },
+   "model": {
+    "top": "brackets",
+    "meaning": 90
+   },
+   "intended": 90,
+   "sameIntended": true,
+   "runIntended": [
+    93.3,
+    86.7,
+    90
+   ]
+  },
+  {
+   "name": "brain",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown while the AI is reasoning before writing its reply.",
+   "names": {
+    "brain": 66,
+    "pink brain": 9,
+    "thinking": 4,
+    "claude": 1,
+    "heart": 2,
+    "cloud": 2,
+    "cauliflower": 2,
+    "sponge": 1,
+    "coral": 1,
+    "meat": 1,
+    "pixel brain": 1
+   },
+   "runs": [
+    {
+     "brain": 22,
+     "pink brain": 3,
+     "thinking": 2,
+     "Claude": 1,
+     "heart": 1,
+     "cloud": 1
+    },
+    {
+     "brain": 22,
+     "pink brain": 3,
+     "cauliflower": 2,
+     "sponge": 1,
+     "coral": 1,
+     "meat": 1
+    },
+    {
+     "brain": 22,
+     "pink brain": 3,
+     "thinking": 2,
+     "cloud": 1,
+     "heart": 1,
+     "pixel brain": 1
+    }
+   ],
+   "score": {
+    "top": "brain",
+    "meaning": 84.4,
+    "intended": 88.9,
+    "agree": 88.9,
+    "sameIntended": true,
+    "word": 73.3
+   },
+   "model": {
+    "top": "brain",
+    "meaning": 88.9
+   },
+   "intended": 88.9,
+   "sameIntended": true,
+   "runIntended": [
+    90,
+    83.3,
+    93.3
+   ]
+  },
+  {
+   "name": "branch",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown in the status bar showing which line of git work you're on.",
+   "names": {
+    "git": 23,
+    "branch": 23,
+    "merge": 10,
+    "fork": 11,
+    "graph": 6,
+    "tree": 6,
+    "path": 3,
+    "diagram": 1,
+    "network": 3,
+    "flow": 2,
+    "nodes": 1,
+    "split": 1
+   },
+   "runs": [
+    {
+     "git": 9,
+     "branch": 7,
+     "merge": 4,
+     "fork": 3,
+     "graph": 2,
+     "tree": 2,
+     "path": 1,
+     "diagram": 1,
+     "network": 1
+    },
+    {
+     "branch": 9,
+     "git": 5,
+     "fork": 4,
+     "merge": 3,
+     "graph": 2,
+     "tree": 2,
+     "flow": 2,
+     "network": 1,
+     "path": 1,
+     "nodes": 1
+    },
+    {
+     "git": 9,
+     "branch": 7,
+     "fork": 4,
+     "merge": 3,
+     "tree": 2,
+     "graph": 2,
+     "split": 1,
+     "network": 1,
+     "path": 1
+    }
+   ],
+   "score": {
+    "top": "git",
+    "meaning": 25.6,
+    "intended": 71.1,
+    "agree": 71.1,
+    "sameIntended": true,
+    "word": 25.6
+   },
+   "model": {
+    "top": "git",
+    "meaning": 71.1
+   },
+   "intended": 71.1,
+   "sameIntended": true,
+   "runIntended": [
+    70,
+    66.7,
+    76.7
+   ]
+  },
+  {
+   "name": "bridge",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown next to an adapter layer connecting two separate services.",
+   "names": {
+    "bridge": 51,
+    "arch": 11,
+    "gateway": 3,
+    "tunnel": 5,
+    "portal": 4,
+    "river": 4,
+    "connector": 2,
+    "water": 1,
+    "pier": 2,
+    "gate": 4,
+    "water bridge": 1,
+    "dam": 2
+   },
+   "runs": [
+    {
+     "bridge": 14,
+     "arch": 4,
+     "gateway": 3,
+     "tunnel": 2,
+     "portal": 2,
+     "river": 2,
+     "connector": 1,
+     "water": 1,
+     "pier": 1
+    },
+    {
+     "bridge": 19,
+     "arch": 3,
+     "gate": 2,
+     "portal": 2,
+     "tunnel": 1,
+     "water bridge": 1,
+     "river": 1,
+     "connector": 1
+    },
+    {
+     "bridge": 18,
+     "arch": 4,
+     "gate": 2,
+     "tunnel": 2,
+     "dam": 2,
+     "river": 1,
+     "pier": 1
+    }
+   ],
+   "score": {
+    "top": "bridge",
+    "meaning": 56.7,
+    "intended": 72.2,
+    "agree": 72.2,
+    "sameIntended": true,
+    "word": 56.7
+   },
+   "model": {
+    "top": "bridge",
+    "meaning": 72.2
+   },
+   "intended": 72.2,
+   "sameIntended": true,
+   "runIntended": [
+    63.3,
+    80,
+    73.3
+   ]
+  },
+  {
+   "name": "broom",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown on a button that removes unused imports and dead code.",
+   "names": {
+    "broom": 58,
+    "sweep": 10,
+    "cleaner": 4,
+    "brush": 6,
+    "mop": 5,
+    "clean": 4,
+    "cleaning": 2,
+    "dust": 1
+   },
+   "runs": [
+    {
+     "broom": 19,
+     "sweep": 3,
+     "cleaner": 3,
+     "brush": 2,
+     "mop": 2,
+     "clean": 1
+    },
+    {
+     "broom": 17,
+     "sweep": 4,
+     "brush": 3,
+     "cleaning": 2,
+     "mop": 2,
+     "dust": 1,
+     "clean": 1
+    },
+    {
+     "broom": 22,
+     "sweep": 3,
+     "clean": 2,
+     "cleaner": 1,
+     "brush": 1,
+     "mop": 1
+    }
+   ],
+   "score": {
+    "top": "broom",
+    "meaning": 64.4,
+    "intended": 92.2,
+    "agree": 92.2,
+    "sameIntended": true,
+    "word": 64.4
+   },
+   "model": {
+    "top": "broom",
+    "meaning": 92.2
+   },
+   "intended": 92.2,
+   "sameIntended": true,
+   "runIntended": [
+    93.3,
+    86.7,
+    96.7
+   ]
+  },
+  {
+   "name": "browser",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside a local preview link of the frontend you're building.",
+   "names": {
+    "browser": 26,
+    "window": 18,
+    "webpage": 10,
+    "website": 9,
+    "preview": 11,
+    "layout": 7,
+    "app": 4,
+    "screen": 1,
+    "template": 1,
+    "ui": 2,
+    "frontend": 1
+   },
+   "runs": [
+    {
+     "browser": 9,
+     "window": 5,
+     "webpage": 4,
+     "website": 3,
+     "preview": 3,
+     "layout": 2,
+     "app": 2,
+     "screen": 1,
+     "template": 1
+    },
+    {
+     "browser": 8,
+     "window": 7,
+     "preview": 5,
+     "website": 4,
+     "webpage": 2,
+     "layout": 2,
+     "app": 1,
+     "UI": 1
+    },
+    {
+     "browser": 9,
+     "window": 6,
+     "webpage": 4,
+     "layout": 3,
+     "preview": 3,
+     "website": 2,
+     "app": 1,
+     "UI": 1,
+     "frontend": 1
+    }
+   ],
+   "score": {
+    "top": "browser",
+    "meaning": 28.9,
+    "intended": 70,
+    "agree": 70,
+    "sameIntended": true,
+    "word": 28.9
+   },
+   "model": {
+    "top": "browser",
+    "meaning": 70
+   },
+   "intended": 70,
+   "sameIntended": true,
+   "runIntended": [
+    70,
+    70,
+    70
+   ]
+  },
+  {
+   "name": "brush",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown next to the theme and color settings for the terminal.",
+   "names": {
+    "sword": 29,
+    "knife": 11,
+    "dagger": 8,
+    "blade": 3,
+    "paintbrush": 17,
+    "pencil": 4,
+    "brush": 8,
+    "pen": 5,
+    "stick": 1,
+    "paint brush": 4
+   },
+   "runs": [
+    {
+     "sword": 14,
+     "knife": 6,
+     "dagger": 4,
+     "blade": 3,
+     "paintbrush": 2,
+     "pencil": 1
+    },
+    {
+     "sword": 12,
+     "knife": 5,
+     "dagger": 4,
+     "paintbrush": 3,
+     "brush": 2,
+     "pen": 2,
+     "pencil": 1,
+     "stick": 1
+    },
+    {
+     "paintbrush": 12,
+     "brush": 6,
+     "paint brush": 4,
+     "pen": 3,
+     "sword": 3,
+     "pencil": 2
+    }
+   ],
+   "score": {
+    "top": "sword",
+    "meaning": 32.2,
+    "intended": 32.2,
+    "agree": 32.2,
+    "sameIntended": false,
+    "word": 32.2
+   },
+   "model": {
+    "top": "sword",
+    "meaning": 32.2
+   },
+   "intended": 32.2,
+   "sameIntended": false,
+   "runIntended": [
+    6.7,
+    16.7,
+    73.3
+   ]
+  },
+  {
+   "name": "bug",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside an issue reported in the tracker for this repo.",
+   "names": {
+    "bug": 48,
+    "ladybug": 27,
+    "beetle": 9,
+    "insect": 5,
+    "ladybird": 1
+   },
+   "runs": [
+    {
+     "bug": 18,
+     "ladybug": 9,
+     "beetle": 2,
+     "insect": 1
+    },
+    {
+     "bug": 16,
+     "ladybug": 9,
+     "beetle": 3,
+     "insect": 2
+    },
+    {
+     "bug": 14,
+     "ladybug": 9,
+     "beetle": 4,
+     "insect": 2,
+     "ladybird": 1
+    }
+   ],
+   "score": {
+    "top": "bug",
+    "meaning": 84.4,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 53.3
+   },
+   "model": {
+    "top": "bug",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true,
+   "runIntended": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "name": "building",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown next to the organization name on your team account.",
+   "names": {
+    "building": 40,
+    "office": 18,
+    "skyscraper": 12,
+    "tower": 9,
+    "company": 4,
+    "apartment": 3,
+    "city": 3,
+    "hotel": 1
+   },
+   "runs": [
+    {
+     "Building": 14,
+     "Office": 6,
+     "Skyscraper": 4,
+     "Tower": 3,
+     "Company": 2,
+     "Apartment": 1
+    },
+    {
+     "Building": 14,
+     "Office": 6,
+     "Skyscraper": 4,
+     "Tower": 3,
+     "City": 2,
+     "Company": 1
+    },
+    {
+     "building": 12,
+     "office": 6,
+     "skyscraper": 4,
+     "tower": 3,
+     "apartment": 2,
+     "city": 1,
+     "hotel": 1,
+     "company": 1
+    }
+   ],
+   "score": {
+    "top": "building",
+    "meaning": 77.8,
+    "intended": 92.2,
+    "agree": 92.2,
+    "sameIntended": true,
+    "word": 44.4
+   },
+   "model": {
+    "top": "building",
+    "meaning": 92.2
+   },
+   "intended": 92.2,
+   "sameIntended": true,
+   "runIntended": [
+    93.3,
+    90,
+    93.3
+   ]
+  },
+  {
+   "name": "calendar",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside the date filter when browsing past sessions.",
+   "names": {
+    "calendar": 62,
+    "date": 13,
+    "schedule": 7,
+    "events": 3,
+    "agenda": 2,
+    "planner": 3
+   },
+   "runs": [
+    {
+     "calendar": 22,
+     "date": 4,
+     "schedule": 2,
+     "events": 1,
+     "agenda": 1
+    },
+    {
+     "calendar": 22,
+     "date": 4,
+     "schedule": 2,
+     "events": 1,
+     "planner": 1
+    },
+    {
+     "Calendar": 18,
+     "Date": 5,
+     "Schedule": 3,
+     "Planner": 2,
+     "Agenda": 1,
+     "Events": 1
+    }
+   ],
+   "score": {
+    "top": "calendar",
+    "meaning": 83.3,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 68.9
+   },
+   "model": {
+    "top": "calendar",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true,
+   "runIntended": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "name": "camera",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown on a button to attach a screenshot to your prompt.",
+   "names": {
+    "camera": 66,
+    "photo": 7,
+    "screenshot": 7,
+    "image": 4,
+    "picture": 3,
+    "webcam": 1,
+    "photo camera": 1,
+    "snapshot": 1
+   },
+   "runs": [
+    {
+     "camera": 22,
+     "photo": 2,
+     "screenshot": 2,
+     "image": 2,
+     "picture": 1,
+     "webcam": 1
+    },
+    {
+     "camera": 22,
+     "photo": 3,
+     "screenshot": 2,
+     "picture": 1,
+     "image": 1,
+     "photo camera": 1
+    },
+    {
+     "camera": 22,
+     "screenshot": 3,
+     "photo": 2,
+     "picture": 1,
+     "image": 1,
+     "snapshot": 1
+    }
+   ],
+   "score": {
+    "top": "camera",
+    "meaning": 74.4,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 73.3
+   },
+   "model": {
+    "top": "camera",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true,
+   "runIntended": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "name": "card",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside a single task item in the project's planning view.",
+   "names": {
+    "credit card": 42,
+    "card": 17,
+    "payment": 12,
+    "debit card": 8,
+    "bank card": 5,
+    "billing": 2,
+    "wallet": 4
+   },
+   "runs": [
+    {
+     "credit card": 14,
+     "card": 5,
+     "payment": 4,
+     "debit card": 3,
+     "bank card": 2,
+     "billing": 1,
+     "wallet": 1
+    },
+    {
+     "credit card": 14,
+     "card": 6,
+     "payment": 4,
+     "debit card": 3,
+     "wallet": 2,
+     "bank card": 1
+    },
+    {
+     "credit card": 14,
+     "card": 6,
+     "payment": 4,
+     "bank card": 2,
+     "debit card": 2,
+     "wallet": 1,
+     "billing": 1
+    }
+   ],
+   "score": {
+    "top": "credit card",
+    "meaning": 61.1,
+    "intended": 95.6,
+    "agree": 95.6,
+    "sameIntended": true,
+    "word": 46.7
+   },
+   "model": {
+    "top": "credit card",
+    "meaning": 95.6
+   },
+   "intended": 95.6,
+   "sameIntended": true,
+   "runIntended": [
+    96.7,
+    93.3,
+    96.7
+   ]
+  },
+  {
+   "name": "cart",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown next to the usage cost shown for the current session.",
+   "names": {
+    "cart": 39,
+    "shopping cart": 24,
+    "basket": 9,
+    "checkout": 5,
+    "store": 2,
+    "trolley": 3,
+    "buy": 2,
+    "ecommerce": 1,
+    "shop": 3,
+    "price": 1,
+    "money": 1
+   },
+   "runs": [
+    {
+     "cart": 12,
+     "shopping cart": 8,
+     "basket": 3,
+     "checkout": 2,
+     "store": 2,
+     "trolley": 1,
+     "buy": 1,
+     "ecommerce": 1
+    },
+    {
+     "cart": 13,
+     "shopping cart": 8,
+     "basket": 3,
+     "shop": 2,
+     "checkout": 2,
+     "price": 1,
+     "buy": 1
+    },
+    {
+     "cart": 14,
+     "shopping cart": 8,
+     "basket": 3,
+     "trolley": 2,
+     "checkout": 1,
+     "shop": 1,
+     "money": 1
+    }
+   ],
+   "score": {
+    "top": "cart",
+    "meaning": 73.3,
+    "intended": 97.8,
+    "agree": 97.8,
+    "sameIntended": true,
+    "word": 43.3
+   },
+   "model": {
+    "top": "cart",
+    "meaning": 97.8
+   },
+   "intended": 97.8,
+   "sameIntended": true,
+   "runIntended": [
+    100,
+    96.7,
+    96.7
+   ]
+  },
+  {
+   "name": "chart",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside a benchmark results summary after a performance run.",
+   "names": {
+    "bar chart": 40,
+    "chart": 18,
+    "graph": 13,
+    "histogram": 5,
+    "stats": 7,
+    "bars": 2,
+    "analytics": 3,
+    "benchmark": 2
+   },
+   "runs": [
+    {
+     "Bar chart": 14,
+     "Chart": 6,
+     "Graph": 4,
+     "Histogram": 2,
+     "Stats": 2,
+     "Bars": 1,
+     "Analytics": 1
+    },
+    {
+     "Bar chart": 14,
+     "Chart": 6,
+     "Graph": 4,
+     "Stats": 2,
+     "Benchmark": 2,
+     "Histogram": 1,
+     "Analytics": 1
+    },
+    {
+     "Bar chart": 12,
+     "Chart": 6,
+     "Graph": 5,
+     "Stats": 3,
+     "Histogram": 2,
+     "Bars": 1,
+     "Analytics": 1
+    }
+   ],
+   "score": {
+    "top": "bar chart",
+    "meaning": 52.2,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 44.4
+   },
+   "model": {
+    "top": "bar chart",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true,
+   "runIntended": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "name": "checkbox",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown next to each step in the AI's todo list for a task.",
+   "names": {
+    "checkmark": 42,
+    "check": 17,
+    "tick": 8,
+    "done": 9,
+    "complete": 5,
+    "green check": 2,
+    "success": 5,
+    "checked": 2
+   },
+   "runs": [
+    {
+     "checkmark": 14,
+     "check": 6,
+     "tick": 3,
+     "done": 3,
+     "complete": 2,
+     "green check": 1,
+     "success": 1
+    },
+    {
+     "checkmark": 14,
+     "check": 5,
+     "tick": 3,
+     "done": 3,
+     "checked": 2,
+     "success": 2,
+     "complete": 1
+    },
+    {
+     "Checkmark": 14,
+     "Check": 6,
+     "Done": 3,
+     "Tick": 2,
+     "Success": 2,
+     "Complete": 2,
+     "Green check": 1
+    }
+   ],
+   "score": {
+    "top": "checkmark",
+    "meaning": 78.9,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 46.7
+   },
+   "model": {
+    "top": "checkmark",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true,
+   "runIntended": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "name": "cloud",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside the production environment after pushing a release.",
+   "names": {
+    "cloud": 73,
+    "sky": 6,
+    "weather": 2,
+    "puff": 2,
+    "fluff": 1,
+    "bubble": 2,
+    "smoke": 1,
+    "water": 1,
+    "blue cloud": 1,
+    "production": 1
+   },
+   "runs": [
+    {
+     "cloud": 25,
+     "sky": 2,
+     "weather": 1,
+     "puff": 1,
+     "fluff": 1
+    },
+    {
+     "cloud": 22,
+     "sky": 3,
+     "bubble": 2,
+     "smoke": 1,
+     "puff": 1,
+     "water": 1
+    },
+    {
+     "cloud": 26,
+     "sky": 1,
+     "blue cloud": 1,
+     "weather": 1,
+     "production": 1
+    }
+   ],
+   "score": {
+    "top": "cloud",
+    "meaning": 82.2,
+    "intended": 86.7,
+    "agree": 86.7,
+    "sameIntended": true,
+    "word": 81.1
+   },
+   "model": {
+    "top": "cloud",
+    "meaning": 86.7
+   },
+   "intended": 86.7,
+   "sameIntended": true,
+   "runIntended": [
+    90,
+    76.7,
+    93.3
+   ]
+  },
+  {
+   "name": "code",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown next to a .py file the AI is about to edit.",
+   "names": {
+    "code": 23,
+    "brackets": 15,
+    "infinity": 16,
+    "loop": 9,
+    "angle brackets": 7,
+    "python": 2,
+    "slash": 3,
+    "link": 3,
+    "snake": 2,
+    "pixel": 1,
+    "code brackets": 3,
+    "dev": 2,
+    "terminal": 2,
+    "html": 1,
+    "programming": 1
+   },
+   "runs": [
+    {
+     "code": 9,
+     "brackets": 6,
+     "infinity": 5,
+     "loop": 3,
+     "angle brackets": 3,
+     "python": 2,
+     "slash": 2
+    },
+    {
+     "infinity": 9,
+     "loop": 6,
+     "code": 5,
+     "brackets": 4,
+     "link": 3,
+     "snake": 2,
+     "pixel": 1
+    },
+    {
+     "code": 9,
+     "brackets": 5,
+     "angle brackets": 4,
+     "code brackets": 3,
+     "dev": 2,
+     "terminal": 2,
+     "infinity": 2,
+     "slash": 1,
+     "html": 1,
+     "programming": 1
+    }
+   ],
+   "score": {
+    "top": "code",
+    "meaning": 53.3,
+    "intended": 57.8,
+    "agree": 57.8,
+    "sameIntended": true,
+    "word": 25.6
+   },
+   "model": {
+    "top": "code",
+    "meaning": 57.8
+   },
+   "intended": 57.8,
+   "sameIntended": true,
+   "runIntended": [
+    60,
+    30,
+    83.3
+   ]
+  },
+  {
+   "name": "commit",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown on each dot in the git history timeline.",
+   "names": {
+    "commit": 13,
+    "circle": 17,
+    "ring": 18,
+    "node": 8,
+    "donut": 8,
+    "dumbbell": 4,
+    "link": 10,
+    "loop": 4,
+    "target": 3,
+    "bullet": 1,
+    "chain": 1,
+    "chain link": 3,
+    "dot": 1,
+    "o": 2
+   },
+   "runs": [
+    {
+     "commit": 9,
+     "circle": 5,
+     "ring": 4,
+     "node": 3,
+     "donut": 2,
+     "dumbbell": 2,
+     "link": 2,
+     "loop": 1,
+     "target": 1,
+     "bullet": 1,
+     "chain": 1
+    },
+    {
+     "ring": 9,
+     "circle": 6,
+     "link": 5,
+     "chain link": 3,
+     "donut": 2,
+     "node": 2,
+     "loop": 1,
+     "commit": 1,
+     "dot": 1
+    },
+    {
+     "circle": 6,
+     "ring": 5,
+     "donut": 4,
+     "commit": 3,
+     "node": 3,
+     "link": 3,
+     "dumbbell": 2,
+     "target": 2,
+     "O": 2,
+     "loop": 2
+    }
+   ],
+   "score": {
+    "top": "ring",
+    "meaning": 28,
+    "intended": 64.5,
+    "agree": 64.5,
+    "sameIntended": true,
+    "word": 19.4
+   },
+   "model": {
+    "top": "ring",
+    "meaning": 64.5
+   },
+   "intended": 64.5,
+   "sameIntended": true,
+   "runIntended": [
+    71,
+    63.3,
+    59.4
+   ]
+  },
+  {
+   "name": "compass",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside a prompt asking the AI to explore an unfamiliar repo.",
+   "names": {
+    "pencil": 17,
+    "slash": 8,
+    "match": 3,
+    "no entry": 3,
+    "stick": 5,
+    "knife": 4,
+    "eraser": 2,
+    "sword": 6,
+    "cursor": 2,
+    "line": 2,
+    "diagonal": 1,
+    "red line": 3,
+    "compass": 7,
+    "gauge": 5,
+    "clock": 4,
+    "dial": 3,
+    "speedometer": 3,
+    "needle": 2,
+    "gear": 2,
+    "pen": 4,
+    "wand": 3,
+    "stop": 2,
+    "marker": 1
+   },
+   "runs": [
+    {
+     "pencil": 7,
+     "slash": 5,
+     "match": 3,
+     "no entry": 3,
+     "stick": 2,
+     "knife": 2,
+     "eraser": 2,
+     "sword": 2,
+     "cursor": 2,
+     "line": 2,
+     "diagonal": 1,
+     "red line": 1
+    },
+    {
+     "Compass": 7,
+     "Gauge": 5,
+     "Clock": 4,
+     "Dial": 3,
+     "Speedometer": 3,
+     "Needle": 2,
+     "Pencil": 2,
+     "Sword": 2,
+     "Gear": 2
+    },
+    {
+     "pencil": 8,
+     "pen": 4,
+     "stick": 3,
+     "wand": 3,
+     "sword": 2,
+     "slash": 3,
+     "red line": 2,
+     "stop": 2,
+     "knife": 2,
+     "marker": 1
+    }
+   ],
+   "score": {
+    "top": "pencil",
+    "meaning": 18.5,
+    "intended": 7.6,
+    "agree": 18.5,
+    "sameIntended": false,
+    "word": 18.5
+   },
+   "model": {
+    "top": "pencil",
+    "meaning": 18.5
+   },
+   "intended": 7.6,
+   "sameIntended": false,
+   "runIntended": [
+    0,
+    23.3,
+    0
+   ]
+  },
+  {
+   "name": "cone",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown next to a section of the app still under construction.",
+   "names": {
+    "traffic cone": 51,
+    "cone": 19,
+    "construction cone": 3,
+    "warning cone": 1,
+    "road cone": 4,
+    "construction": 7,
+    "under construction": 3,
+    "warning": 1,
+    "pylon": 1
+   },
+   "runs": [
+    {
+     "traffic cone": 19,
+     "cone": 6,
+     "construction cone": 3,
+     "warning cone": 1,
+     "road cone": 1
+    },
+    {
+     "traffic cone": 14,
+     "cone": 7,
+     "construction": 4,
+     "under construction": 3,
+     "warning": 1,
+     "road cone": 1
+    },
+    {
+     "traffic cone": 18,
+     "cone": 6,
+     "construction": 3,
+     "road cone": 2,
+     "pylon": 1
+    }
+   ],
+   "score": {
+    "top": "traffic cone",
+    "meaning": 87.8,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 56.7
+   },
+   "model": {
+    "top": "traffic cone",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true,
+   "runIntended": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "name": "copy",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown on a button in the corner of a code snippet.",
+   "names": {
+    "copy": 57,
+    "duplicate": 8,
+    "files": 8,
+    "documents": 9,
+    "clipboard": 5,
+    "pages": 2,
+    "multiple files": 1
+   },
+   "runs": [
+    {
+     "Copy": 17,
+     "Duplicate": 4,
+     "Files": 3,
+     "Documents": 2,
+     "Clipboard": 2,
+     "Pages": 1,
+     "Multiple files": 1
+    },
+    {
+     "copy": 18,
+     "documents": 4,
+     "files": 3,
+     "duplicate": 2,
+     "clipboard": 2,
+     "pages": 1
+    },
+    {
+     "copy": 22,
+     "documents": 3,
+     "files": 2,
+     "duplicate": 2,
+     "clipboard": 1
+    }
+   ],
+   "score": {
+    "top": "copy",
+    "meaning": 94.4,
+    "intended": 94.4,
+    "agree": 94.4,
+    "sameIntended": true,
+    "word": 63.3
+   },
+   "model": {
+    "top": "copy",
+    "meaning": 94.4
+   },
+   "intended": 94.4,
+   "sameIntended": true,
+   "runIntended": [
+    93.3,
+    93.3,
+    96.7
+   ]
+  },
+  {
+   "name": "cube",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside a package listed in the project's dependencies.",
+   "names": {
+    "cube": 42,
+    "box": 19,
+    "package": 13,
+    "block": 9,
+    "square": 4,
+    "3d cube": 2,
+    "dice": 1
+   },
+   "runs": [
+    {
+     "cube": 14,
+     "box": 7,
+     "package": 4,
+     "block": 3,
+     "square": 2
+    },
+    {
+     "cube": 14,
+     "box": 6,
+     "package": 5,
+     "block": 3,
+     "3D cube": 2
+    },
+    {
+     "cube": 14,
+     "box": 6,
+     "package": 4,
+     "block": 3,
+     "square": 2,
+     "dice": 1
+    }
+   ],
+   "score": {
+    "top": "cube",
+    "meaning": 80,
+    "intended": 94.4,
+    "agree": 94.4,
+    "sameIntended": true,
+    "word": 46.7
+   },
+   "model": {
+    "top": "cube",
+    "meaning": 94.4
+   },
+   "intended": 94.4,
+   "sameIntended": true,
+   "runIntended": [
+    93.3,
+    100,
+    90
+   ]
+  },
+  {
+   "name": "cursor",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown at the exact spot in a file where editing will happen.",
+   "names": {
+    "cursor": 46,
+    "arrow": 26,
+    "pointer": 12,
+    "mouse pointer": 2,
+    "mouse": 3,
+    "select": 1
+   },
+   "runs": [
+    {
+     "Cursor": 14,
+     "Arrow": 10,
+     "Pointer": 4,
+     "Mouse pointer": 2
+    },
+    {
+     "cursor": 18,
+     "arrow": 7,
+     "pointer": 3,
+     "mouse": 1,
+     "select": 1
+    },
+    {
+     "cursor": 14,
+     "arrow": 9,
+     "pointer": 5,
+     "mouse": 2
+    }
+   ],
+   "score": {
+    "top": "cursor",
+    "meaning": 66.7,
+    "intended": 96.7,
+    "agree": 96.7,
+    "sameIntended": true,
+    "word": 51.1
+   },
+   "model": {
+    "top": "cursor",
+    "meaning": 96.7
+   },
+   "intended": 96.7,
+   "sameIntended": true,
+   "runIntended": [
+    100,
+    96.7,
+    93.3
+   ]
+  },
+  {
+   "name": "database",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown next to a SQL schema file or migration script.",
+   "names": {
+    "database": 47,
+    "db": 14,
+    "cylinder": 8,
+    "server": 4,
+    "storage": 5,
+    "barrel": 3,
+    "sql": 2,
+    "table": 1,
+    "stack": 2,
+    "data": 4
+   },
+   "runs": [
+    {
+     "database": 14,
+     "db": 5,
+     "cylinder": 3,
+     "server": 2,
+     "storage": 2,
+     "barrel": 1,
+     "sql": 1,
+     "table": 1,
+     "stack": 1
+    },
+    {
+     "database": 17,
+     "db": 4,
+     "data": 2,
+     "storage": 2,
+     "cylinder": 2,
+     "sql": 1,
+     "server": 1,
+     "barrel": 1
+    },
+    {
+     "database": 16,
+     "db": 5,
+     "cylinder": 3,
+     "data": 2,
+     "storage": 1,
+     "barrel": 1,
+     "server": 1,
+     "stack": 1
+    }
+   ],
+   "score": {
+    "top": "database",
+    "meaning": 76.7,
+    "intended": 95.6,
+    "agree": 95.6,
+    "sameIntended": true,
+    "word": 52.2
+   },
+   "model": {
+    "top": "database",
+    "meaning": 95.6
+   },
+   "intended": 95.6,
+   "sameIntended": true,
+   "runIntended": [
+    93.3,
+    96.7,
+    96.7
+   ]
+  },
+  {
+   "name": "diamond",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside a premium plan feature in account settings.",
+   "names": {
+    "diamond": 63,
+    "gem": 16,
+    "crystal": 7,
+    "jewel": 4
+   },
+   "runs": [
+    {
+     "diamond": 19,
+     "gem": 6,
+     "crystal": 3,
+     "jewel": 2
+    },
+    {
+     "Diamond": 22,
+     "Gem": 5,
+     "Crystal": 2,
+     "Jewel": 1
+    },
+    {
+     "Diamond": 22,
+     "Gem": 5,
+     "Crystal": 2,
+     "Jewel": 1
+    }
+   ],
+   "score": {
+    "top": "diamond",
+    "meaning": 92.2,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 70
+   },
+   "model": {
+    "top": "diamond",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true,
+   "runIntended": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "name": "dice",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown next to a seed setting for randomized test data.",
+   "names": {
+    "dice": 36,
+    "die": 16,
+    "five": 6,
+    "target": 8,
+    "red dot": 2,
+    "random": 5,
+    "seed": 3,
+    "bullseye": 2,
+    "dot": 3,
+    "button": 3,
+    "square": 3,
+    "record": 2,
+    "grid": 1
+   },
+   "runs": [
+    {
+     "dice": 12,
+     "die": 6,
+     "five": 3,
+     "target": 3,
+     "red dot": 2,
+     "random": 2,
+     "seed": 2
+    },
+    {
+     "Dice": 14,
+     "Die": 6,
+     "Random": 3,
+     "Target": 2,
+     "Bullseye": 2,
+     "Dot": 1,
+     "Button": 1,
+     "Square": 1
+    },
+    {
+     "dice": 10,
+     "die": 4,
+     "five": 3,
+     "target": 3,
+     "record": 2,
+     "button": 2,
+     "dot": 2,
+     "square": 2,
+     "seed": 1,
+     "grid": 1
+    }
+   ],
+   "score": {
+    "top": "dice",
+    "meaning": 57.8,
+    "intended": 63.3,
+    "agree": 63.3,
+    "sameIntended": true,
+    "word": 40
+   },
+   "model": {
+    "top": "dice",
+    "meaning": 63.3
+   },
+   "intended": 63.3,
+   "sameIntended": true,
+   "runIntended": [
+    66.7,
+    76.7,
+    46.7
+   ]
+  },
+  {
+   "name": "diff",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown on the panel showing added and removed lines before applying.",
+   "names": {
+    "minus": 13,
+    "plus": 13,
+    "add": 3,
+    "remove": 3,
+    "delete": 2,
+    "red minus": 2,
+    "green plus": 2,
+    "plus and minus": 6,
+    "add and remove": 5,
+    "red and green": 3,
+    "removed and added": 2,
+    "delete and add": 2,
+    "subtract and add": 2,
+    "minus sign": 1,
+    "plus sign": 1,
+    "addition and subtraction": 1,
+    "red minus, green plus": 1,
+    "plus minus": 8,
+    "add remove": 7,
+    "addition subtraction": 3,
+    "diff": 4,
+    "red green": 2,
+    "add delete": 3,
+    "changes": 1
+   },
+   "runs": [
+    {
+     "minus": 9,
+     "plus": 9,
+     "add": 3,
+     "remove": 3,
+     "delete": 2,
+     "red minus": 2,
+     "green plus": 2
+    },
+    {
+     "plus and minus": 6,
+     "add and remove": 5,
+     "minus": 3,
+     "plus": 3,
+     "red and green": 3,
+     "removed and added": 2,
+     "delete and add": 2,
+     "subtract and add": 2,
+     "minus sign": 1,
+     "plus sign": 1,
+     "addition and subtraction": 1,
+     "red minus, green plus": 1
+    },
+    {
+     "plus minus": 8,
+     "add remove": 7,
+     "addition subtraction": 3,
+     "diff": 4,
+     "red green": 2,
+     "add delete": 3,
+     "plus": 1,
+     "minus": 1,
+     "changes": 1
+    }
+   ],
+   "score": {
+    "top": "minus",
+    "meaning": 17.8,
+    "intended": 55.6,
+    "agree": 55.6,
+    "sameIntended": false,
+    "word": 14.4
+   },
+   "model": {
+    "top": "minus",
+    "meaning": 55.6
+   },
+   "intended": 55.6,
+   "sameIntended": false,
+   "runIntended": [
+    0,
+    73.3,
+    93.3
+   ]
+  },
+  {
+   "name": "doc",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside a plain notes.txt file in the project folder.",
+   "names": {
+    "document": 27,
+    "file": 17,
+    "text file": 17,
+    "notes": 11,
+    "txt": 8,
+    "paper": 4,
+    "page": 4,
+    "note": 2
+   },
+   "runs": [
+    {
+     "document": 9,
+     "file": 6,
+     "text file": 5,
+     "notes": 4,
+     "txt": 3,
+     "paper": 2,
+     "page": 1
+    },
+    {
+     "document": 9,
+     "file": 6,
+     "text file": 5,
+     "notes": 4,
+     "txt": 3,
+     "page": 2,
+     "paper": 1
+    },
+    {
+     "document": 9,
+     "text file": 7,
+     "file": 5,
+     "notes": 3,
+     "note": 2,
+     "txt": 2,
+     "paper": 1,
+     "page": 1
+    }
+   ],
+   "score": {
+    "top": "document",
+    "meaning": 76.7,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 30
+   },
+   "model": {
+    "top": "document",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true,
+   "runIntended": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "name": "done",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown next to the test suite after every test runs green.",
+   "names": {
+    "checkmark": 57,
+    "tick": 14,
+    "check": 9,
+    "done": 3,
+    "success": 3,
+    "pass": 1,
+    "green check": 3
+   },
+   "runs": [
+    {
+     "checkmark": 18,
+     "tick": 5,
+     "check": 3,
+     "done": 2,
+     "success": 1,
+     "pass": 1
+    },
+    {
+     "checkmark": 22,
+     "tick": 4,
+     "check": 2,
+     "green check": 1,
+     "success": 1
+    },
+    {
+     "checkmark": 17,
+     "tick": 5,
+     "check": 4,
+     "green check": 2,
+     "done": 1,
+     "success": 1
+    }
+   ],
+   "score": {
+    "top": "checkmark",
+    "meaning": 92.2,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 63.3
+   },
+   "model": {
+    "top": "checkmark",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true,
+   "runIntended": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "name": "door",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown on the menu option to leave the current session.",
+   "names": {
+    "door": 35,
+    "exit": 25,
+    "logout": 12,
+    "leave": 8,
+    "portal": 2,
+    "person": 4,
+    "doorway": 1,
+    "quit": 2,
+    "window": 1
+   },
+   "runs": [
+    {
+     "door": 12,
+     "exit": 9,
+     "logout": 4,
+     "leave": 3,
+     "portal": 2
+    },
+    {
+     "Door": 12,
+     "Exit": 8,
+     "Logout": 4,
+     "Person": 3,
+     "Leave": 2,
+     "Doorway": 1
+    },
+    {
+     "Door": 11,
+     "Exit": 8,
+     "Logout": 4,
+     "Leave": 3,
+     "Quit": 2,
+     "Person": 1,
+     "Window": 1
+    }
+   ],
+   "score": {
+    "top": "door",
+    "meaning": 40,
+    "intended": 94.4,
+    "agree": 94.4,
+    "sameIntended": true,
+    "word": 38.9
+   },
+   "model": {
+    "top": "door",
+    "meaning": 94.4
+   },
+   "intended": 94.4,
+   "sameIntended": true,
+   "runIntended": [
+    100,
+    90,
+    93.3
+   ]
+  },
+  {
+   "name": "download",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside a package the AI is fetching from the registry during install.",
+   "names": {
+    "download": 55,
+    "install": 14,
+    "arrow down": 6,
+    "import": 5,
+    "inbox": 4,
+    "save": 3,
+    "down arrow": 3
+   },
+   "runs": [
+    {
+     "download": 18,
+     "install": 5,
+     "arrow down": 3,
+     "import": 2,
+     "inbox": 1,
+     "save": 1
+    },
+    {
+     "download": 18,
+     "install": 5,
+     "arrow down": 3,
+     "inbox": 2,
+     "import": 1,
+     "save": 1
+    },
+    {
+     "download": 19,
+     "install": 4,
+     "down arrow": 3,
+     "import": 2,
+     "inbox": 1,
+     "save": 1
+    }
+   ],
+   "score": {
+    "top": "download",
+    "meaning": 61.1,
+    "intended": 92.2,
+    "agree": 92.2,
+    "sameIntended": true,
+    "word": 61.1
+   },
+   "model": {
+    "top": "download",
+    "meaning": 92.2
+   },
+   "intended": 92.2,
+   "sameIntended": true,
+   "runIntended": [
+    93.3,
+    90,
+    93.3
+   ]
+  },
+  {
+   "name": "drop",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown in the status bar when a dragged file hovers over the prompt input.",
+   "names": {
+    "drop": 19,
+    "water drop": 21,
+    "droplet": 19,
+    "teardrop": 11,
+    "raindrop": 6,
+    "blue drop": 2,
+    "map pin": 2,
+    "location": 1,
+    "water": 1,
+    "blob": 4,
+    "location pin": 2,
+    "blue circle": 1,
+    "ghost": 1
+   },
+   "runs": [
+    {
+     "Drop": 9,
+     "Water drop": 6,
+     "Droplet": 4,
+     "Teardrop": 3,
+     "Raindrop": 2,
+     "Blue drop": 2,
+     "Map pin": 2,
+     "Location": 1,
+     "Water": 1
+    },
+    {
+     "water drop": 9,
+     "droplet": 6,
+     "drop": 5,
+     "teardrop": 4,
+     "raindrop": 2,
+     "blob": 2,
+     "location pin": 1,
+     "blue circle": 1
+    },
+    {
+     "droplet": 9,
+     "water drop": 6,
+     "drop": 5,
+     "teardrop": 4,
+     "raindrop": 2,
+     "blob": 2,
+     "location pin": 1,
+     "ghost": 1
+    }
+   ],
+   "score": {
+    "top": "water drop",
+    "meaning": 86.7,
+    "intended": 87.8,
+    "agree": 87.8,
+    "sameIntended": true,
+    "word": 23.3
+   },
+   "model": {
+    "top": "water drop",
+    "meaning": 87.8
+   },
+   "intended": 87.8,
+   "sameIntended": true,
+   "runIntended": [
+    90,
+    86.7,
+    86.7
+   ]
+  },
+  {
+   "name": "exclaim",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown before a warning line in the build output after compiling.",
+   "names": {
+    "warning": 31,
+    "error": 28,
+    "exclamation": 14,
+    "alert": 9,
+    "red exclamation": 2,
+    "danger": 2,
+    "caution": 1,
+    "stop": 3
+   },
+   "runs": [
+    {
+     "warning": 11,
+     "error": 7,
+     "exclamation": 4,
+     "alert": 3,
+     "red exclamation": 2,
+     "danger": 1,
+     "caution": 1,
+     "stop": 1
+    },
+    {
+     "error": 13,
+     "warning": 8,
+     "exclamation": 4,
+     "alert": 3,
+     "stop": 1,
+     "danger": 1
+    },
+    {
+     "warning": 12,
+     "error": 8,
+     "exclamation": 6,
+     "alert": 3,
+     "stop": 1
+    }
+   ],
+   "score": {
+    "top": "warning",
+    "meaning": 45.6,
+    "intended": 96.7,
+    "agree": 96.7,
+    "sameIntended": true,
+    "word": 34.4
+   },
+   "model": {
+    "top": "warning",
+    "meaning": 96.7
+   },
+   "intended": 96.7,
+   "sameIntended": true,
+   "runIntended": [
+    96.7,
+    96.7,
+    96.7
+   ]
+  },
+  {
+   "name": "eye",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown next to a pull request awaiting a teammate's look before merging.",
+   "names": {
+    "eye": 42,
+    "review": 11,
+    "watch": 8,
+    "look": 5,
+    "eyeball": 10,
+    "visible": 1,
+    "preview": 5,
+    "peek": 1,
+    "view": 3,
+    "blue eye": 2,
+    "visibility": 2
+   },
+   "runs": [
+    {
+     "Eye": 14,
+     "Review": 6,
+     "Watch": 3,
+     "Look": 2,
+     "Eyeball": 2,
+     "Visible": 1,
+     "Preview": 1,
+     "Peek": 1
+    },
+    {
+     "eye": 14,
+     "eyeball": 4,
+     "view": 3,
+     "preview": 3,
+     "watch": 2,
+     "blue eye": 2,
+     "look": 1,
+     "review": 1
+    },
+    {
+     "Eye": 14,
+     "Review": 4,
+     "Eyeball": 4,
+     "Watch": 3,
+     "Look": 2,
+     "Visibility": 2,
+     "Preview": 1
+    }
+   ],
+   "score": {
+    "top": "eye",
+    "meaning": 60,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 46.7
+   },
+   "model": {
+    "top": "eye",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true,
+   "runIntended": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "name": "fail",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside a test name in red after the suite finishes running.",
+   "names": {
+    "x": 38,
+    "cross": 17,
+    "error": 11,
+    "close": 7,
+    "wrong": 4,
+    "failed": 1,
+    "multiply": 2,
+    "red x": 3,
+    "fail": 5,
+    "cancel": 1,
+    "x mark": 1
+   },
+   "runs": [
+    {
+     "X": 14,
+     "cross": 6,
+     "error": 3,
+     "close": 2,
+     "wrong": 2,
+     "failed": 1,
+     "multiply": 1,
+     "red X": 1
+    },
+    {
+     "X": 12,
+     "cross": 6,
+     "error": 4,
+     "fail": 3,
+     "close": 2,
+     "red X": 2,
+     "cancel": 1
+    },
+    {
+     "X": 12,
+     "cross": 5,
+     "error": 4,
+     "close": 3,
+     "wrong": 2,
+     "fail": 2,
+     "multiply": 1,
+     "x mark": 1
+    }
+   ],
+   "score": {
+    "top": "x",
+    "meaning": 67.8,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 42.2
+   },
+   "model": {
+    "top": "x",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true,
+   "runIntended": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "name": "fingerprint",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown in the prompt when verifying your identity before pushing signed commits.",
+   "names": {
+    "alien": 26,
+    "robot": 18,
+    "ghost": 13,
+    "invader": 3,
+    "monster": 9,
+    "bug": 8,
+    "skull": 6,
+    "face": 3,
+    "space invader": 4
+   },
+   "runs": [
+    {
+     "alien": 9,
+     "robot": 6,
+     "ghost": 4,
+     "invader": 3,
+     "monster": 3,
+     "bug": 2,
+     "skull": 2,
+     "face": 1
+    },
+    {
+     "alien": 9,
+     "robot": 6,
+     "ghost": 5,
+     "monster": 4,
+     "bug": 3,
+     "skull": 2,
+     "face": 1
+    },
+    {
+     "alien": 8,
+     "robot": 6,
+     "ghost": 4,
+     "space invader": 4,
+     "bug": 3,
+     "monster": 2,
+     "skull": 2,
+     "face": 1
+    }
+   ],
+   "score": {
+    "top": "alien",
+    "meaning": 36.7,
+    "intended": 0,
+    "agree": 36.7,
+    "sameIntended": false,
+    "word": 28.9
+   },
+   "model": {
+    "top": "alien",
+    "meaning": 36.7
+   },
+   "intended": 0,
+   "sameIntended": false,
+   "runIntended": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "fire",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown at the top of a stack trace after the server suddenly goes down.",
+   "names": {
+    "fire": 47,
+    "flame": 24,
+    "explosion": 5,
+    "torch": 5,
+    "crash": 1,
+    "heat": 1,
+    "bomb": 1,
+    "lightning": 1,
+    "bug": 1,
+    "blaze": 2,
+    "bonfire": 1,
+    "lava": 1
+   },
+   "runs": [
+    {
+     "fire": 16,
+     "flame": 8,
+     "explosion": 2,
+     "torch": 1,
+     "crash": 1,
+     "heat": 1,
+     "bomb": 1
+    },
+    {
+     "fire": 17,
+     "flame": 8,
+     "torch": 2,
+     "lightning": 1,
+     "bug": 1,
+     "explosion": 1
+    },
+    {
+     "Fire": 14,
+     "Flame": 8,
+     "Torch": 2,
+     "Explosion": 2,
+     "Blaze": 2,
+     "Bonfire": 1,
+     "Lava": 1
+    }
+   ],
+   "score": {
+    "top": "fire",
+    "meaning": 81.1,
+    "intended": 82.2,
+    "agree": 82.2,
+    "sameIntended": true,
+    "word": 52.2
+   },
+   "model": {
+    "top": "fire",
+    "meaning": 82.2
+   },
+   "intended": 82.2,
+   "sameIntended": true,
+   "runIntended": [
+    80,
+    83.3,
+    83.3
+   ]
+  },
+  {
+   "name": "flag",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown next to a command-line option the AI suggests passing to the CLI.",
+   "names": {
+    "flag": 50,
+    "red flag": 16,
+    "pennant": 7,
+    "banner": 6,
+    "warning": 7,
+    "alert": 1,
+    "stop": 1,
+    "bookmark": 2
+   },
+   "runs": [
+    {
+     "flag": 22,
+     "red flag": 4,
+     "pennant": 2,
+     "banner": 1,
+     "warning": 1
+    },
+    {
+     "flag": 14,
+     "red flag": 6,
+     "pennant": 3,
+     "banner": 3,
+     "warning": 2,
+     "alert": 1,
+     "stop": 1
+    },
+    {
+     "flag": 14,
+     "red flag": 6,
+     "warning": 4,
+     "pennant": 2,
+     "banner": 2,
+     "bookmark": 2
+    }
+   ],
+   "score": {
+    "top": "flag",
+    "meaning": 81.1,
+    "intended": 87.8,
+    "agree": 87.8,
+    "sameIntended": true,
+    "word": 55.6
+   },
+   "model": {
+    "top": "flag",
+    "meaning": 87.8
+   },
+   "intended": 87.8,
+   "sameIntended": true,
+   "runIntended": [
+    96.7,
+    86.7,
+    80
+   ]
+  },
+  {
+   "name": "floppy",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown on the button you press after finishing edits to a config file.",
+   "names": {
+    "save": 36,
+    "floppy disk": 32,
+    "floppy": 6,
+    "disk": 10,
+    "diskette": 4,
+    "storage": 2
+   },
+   "runs": [
+    {
+     "Save": 16,
+     "Floppy disk": 8,
+     "Floppy": 3,
+     "Disk": 2,
+     "Diskette": 1
+    },
+    {
+     "Floppy disk": 12,
+     "Save": 10,
+     "Disk": 4,
+     "Diskette": 2,
+     "Storage": 1,
+     "Floppy": 1
+    },
+    {
+     "Floppy disk": 12,
+     "Save": 10,
+     "Disk": 4,
+     "Floppy": 2,
+     "Diskette": 1,
+     "Storage": 1
+    }
+   ],
+   "score": {
+    "top": "save",
+    "meaning": 97.8,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 40
+   },
+   "model": {
+    "top": "save",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true,
+   "runIntended": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "name": "folder",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside each directory name in the project tree sidebar.",
+   "names": {
+    "folder": 81,
+    "directory": 6,
+    "file": 2,
+    "yellow folder": 1
+   },
+   "runs": [
+    {
+     "folder": 27,
+     "directory": 2,
+     "file": 1
+    },
+    {
+     "folder": 27,
+     "directory": 2,
+     "file": 1
+    },
+    {
+     "folder": 27,
+     "directory": 2,
+     "yellow folder": 1
+    }
+   ],
+   "score": {
+    "top": "folder",
+    "meaning": 97.8,
+    "intended": 97.8,
+    "agree": 97.8,
+    "sameIntended": true,
+    "word": 90
+   },
+   "model": {
+    "top": "folder",
+    "meaning": 97.8
+   },
+   "intended": 97.8,
+   "sameIntended": true,
+   "runIntended": [
+    96.7,
+    96.7,
+    100
+   ]
+  },
+  {
+   "name": "funnel",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown above the log panel when showing only lines matching a keyword.",
+   "names": {
+    "filter": 60,
+    "funnel": 17,
+    "triangle": 6,
+    "down arrow": 2,
+    "dropdown": 2,
+    "arrow": 1,
+    "sort": 1,
+    "cone": 1
+   },
+   "runs": [
+    {
+     "filter": 22,
+     "funnel": 5,
+     "triangle": 2,
+     "down arrow": 1
+    },
+    {
+     "filter": 17,
+     "funnel": 6,
+     "triangle": 2,
+     "dropdown": 2,
+     "arrow": 1,
+     "sort": 1,
+     "cone": 1
+    },
+    {
+     "filter": 21,
+     "funnel": 6,
+     "triangle": 2,
+     "down arrow": 1
+    }
+   ],
+   "score": {
+    "top": "filter",
+    "meaning": 85.6,
+    "intended": 85.6,
+    "agree": 85.6,
+    "sameIntended": true,
+    "word": 66.7
+   },
+   "model": {
+    "top": "filter",
+    "meaning": 85.6
+   },
+   "intended": 85.6,
+   "sameIntended": true,
+   "runIntended": [
+    90,
+    76.7,
+    90
+   ]
+  },
+  {
+   "name": "game",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside a side project in your workspace built with a physics engine.",
+   "names": {
+    "game controller": 32,
+    "gamepad": 31,
+    "controller": 15,
+    "joystick": 5,
+    "video game": 3,
+    "console": 3,
+    "xbox controller": 1
+   },
+   "runs": [
+    {
+     "game controller": 14,
+     "gamepad": 9,
+     "controller": 3,
+     "joystick": 2,
+     "video game": 1,
+     "console": 1
+    },
+    {
+     "gamepad": 13,
+     "controller": 9,
+     "game controller": 4,
+     "joystick": 2,
+     "video game": 1,
+     "console": 1
+    },
+    {
+     "game controller": 14,
+     "gamepad": 9,
+     "controller": 3,
+     "joystick": 1,
+     "video game": 1,
+     "console": 1,
+     "xbox controller": 1
+    }
+   ],
+   "score": {
+    "top": "game controller",
+    "meaning": 87.8,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 35.6
+   },
+   "model": {
+    "top": "game controller",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true,
+   "runIntended": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "name": "gear",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown in the corner of the window where you adjust model and theme preferences.",
+   "names": {
+    "gear": 46,
+    "settings": 18,
+    "cog": 12,
+    "sprocket": 2,
+    "wheel": 2,
+    "cogwheel": 4,
+    "config": 2,
+    "preferences": 1,
+    "sun": 3
+   },
+   "runs": [
+    {
+     "gear": 18,
+     "settings": 6,
+     "cog": 4,
+     "sprocket": 1,
+     "wheel": 1
+    },
+    {
+     "gear": 14,
+     "settings": 6,
+     "cog": 4,
+     "cogwheel": 2,
+     "config": 2,
+     "preferences": 1,
+     "sun": 1
+    },
+    {
+     "gear": 14,
+     "settings": 6,
+     "cog": 4,
+     "cogwheel": 2,
+     "sun": 2,
+     "sprocket": 1,
+     "wheel": 1
+    }
+   ],
+   "score": {
+    "top": "gear",
+    "meaning": 94.4,
+    "intended": 94.4,
+    "agree": 94.4,
+    "sameIntended": true,
+    "word": 51.1
+   },
+   "model": {
+    "top": "gear",
+    "meaning": 94.4
+   },
+   "intended": 94.4,
+   "sameIntended": true,
+   "runIntended": [
+    96.7,
+    96.7,
+    90
+   ]
+  },
+  {
+   "name": "ghost",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside greyed-out suggested text appearing ahead of your cursor.",
+   "names": {
+    "ghost": 54,
+    "alien": 11,
+    "robot": 8,
+    "monster": 3,
+    "skull": 2,
+    "spirit": 2,
+    "bear": 4,
+    "cat": 1,
+    "casper": 2,
+    "octopus": 1,
+    "blob": 2
+   },
+   "runs": [
+    {
+     "ghost": 20,
+     "alien": 3,
+     "robot": 2,
+     "monster": 1,
+     "skull": 1,
+     "spirit": 1,
+     "bear": 1,
+     "cat": 1
+    },
+    {
+     "ghost": 14,
+     "alien": 5,
+     "robot": 4,
+     "Casper": 2,
+     "bear": 2,
+     "monster": 2,
+     "octopus": 1
+    },
+    {
+     "ghost": 20,
+     "alien": 3,
+     "robot": 2,
+     "blob": 2,
+     "spirit": 1,
+     "skull": 1,
+     "bear": 1
+    }
+   ],
+   "score": {
+    "top": "ghost",
+    "meaning": 64.4,
+    "intended": 64.4,
+    "agree": 64.4,
+    "sameIntended": true,
+    "word": 60
+   },
+   "model": {
+    "top": "ghost",
+    "meaning": 64.4
+   },
+   "intended": 64.4,
+   "sameIntended": true,
+   "runIntended": [
+    70,
+    53.3,
+    70
+   ]
+  },
+  {
+   "name": "gift",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown in a banner announcing a new release with free extra usage.",
+   "names": {
+    "gift": 40,
+    "present": 19,
+    "box": 8,
+    "christmas": 5,
+    "package": 6,
+    "birthday": 2,
+    "bow": 2,
+    "surprise": 1,
+    "ribbon": 1,
+    "gift box": 3,
+    "christmas present": 2,
+    "reward": 1
+   },
+   "runs": [
+    {
+     "gift": 14,
+     "present": 6,
+     "box": 3,
+     "christmas": 3,
+     "package": 2,
+     "birthday": 2
+    },
+    {
+     "gift": 12,
+     "present": 7,
+     "box": 3,
+     "christmas": 2,
+     "package": 2,
+     "bow": 2,
+     "surprise": 1,
+     "ribbon": 1
+    },
+    {
+     "gift": 14,
+     "present": 6,
+     "gift box": 3,
+     "box": 2,
+     "package": 2,
+     "christmas present": 2,
+     "reward": 1
+    }
+   ],
+   "score": {
+    "top": "gift",
+    "meaning": 71.1,
+    "intended": 72.2,
+    "agree": 72.2,
+    "sameIntended": true,
+    "word": 44.4
+   },
+   "model": {
+    "top": "gift",
+    "meaning": 72.2
+   },
+   "intended": 72.2,
+   "sameIntended": true,
+   "runIntended": [
+    66.7,
+    63.3,
+    86.7
+   ]
+  },
+  {
+   "name": "hammer",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown next to the build task while the project compiles.",
+   "names": {
+    "hammer": 70,
+    "build": 5,
+    "mallet": 8,
+    "tool": 3,
+    "wrench": 1,
+    "gavel": 3
+   },
+   "runs": [
+    {
+     "hammer": 22,
+     "build": 3,
+     "mallet": 2,
+     "tool": 1,
+     "wrench": 1,
+     "gavel": 1
+    },
+    {
+     "hammer": 24,
+     "mallet": 3,
+     "build": 1,
+     "tool": 1,
+     "gavel": 1
+    },
+    {
+     "hammer": 24,
+     "mallet": 3,
+     "build": 1,
+     "tool": 1,
+     "gavel": 1
+    }
+   ],
+   "score": {
+    "top": "hammer",
+    "meaning": 77.8,
+    "intended": 96.7,
+    "agree": 96.7,
+    "sameIntended": true,
+    "word": 77.8
+   },
+   "model": {
+    "top": "hammer",
+    "meaning": 96.7
+   },
+   "intended": 96.7,
+   "sameIntended": true,
+   "runIntended": [
+    96.7,
+    96.7,
+    96.7
+   ]
+  },
+  {
+   "name": "hash",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside a commit identifier in the git log view.",
+   "names": {
+    "hashtag": 38,
+    "hash": 18,
+    "pound": 11,
+    "tic-tac-toe": 9,
+    "grid": 6,
+    "number sign": 4,
+    "octothorpe": 3,
+    "pixel": 1
+   },
+   "runs": [
+    {
+     "hashtag": 12,
+     "hash": 6,
+     "pound": 4,
+     "tic-tac-toe": 3,
+     "grid": 2,
+     "number sign": 2,
+     "octothorpe": 1
+    },
+    {
+     "hashtag": 14,
+     "hash": 6,
+     "pound": 3,
+     "tic-tac-toe": 3,
+     "grid": 2,
+     "number sign": 1,
+     "octothorpe": 1
+    },
+    {
+     "hashtag": 12,
+     "hash": 6,
+     "pound": 4,
+     "tic-tac-toe": 3,
+     "grid": 2,
+     "pixel": 1,
+     "octothorpe": 1,
+     "number sign": 1
+    }
+   ],
+   "score": {
+    "top": "hashtag",
+    "meaning": 82.2,
+    "intended": 82.2,
+    "agree": 82.2,
+    "sameIntended": true,
+    "word": 42.2
+   },
+   "model": {
+    "top": "hashtag",
+    "meaning": 82.2
+   },
+   "intended": 82.2,
+   "sameIntended": true,
+   "runIntended": [
+    83.3,
+    83.3,
+    80
+   ]
+  },
+  {
+   "name": "heart",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown next to a repository you starred on the project's web page.",
+   "names": {
+    "heart": 56,
+    "red heart": 9,
+    "love": 11,
+    "pixel heart": 4,
+    "favorite": 6,
+    "like": 4
+   },
+   "runs": [
+    {
+     "heart": 18,
+     "red heart": 4,
+     "love": 3,
+     "pixel heart": 2,
+     "favorite": 2,
+     "like": 1
+    },
+    {
+     "Heart": 16,
+     "Love": 5,
+     "Favorite": 3,
+     "Red heart": 3,
+     "Like": 2,
+     "Pixel heart": 1
+    },
+    {
+     "heart": 22,
+     "love": 3,
+     "red heart": 2,
+     "like": 1,
+     "favorite": 1,
+     "pixel heart": 1
+    }
+   ],
+   "score": {
+    "top": "heart",
+    "meaning": 76.7,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 62.2
+   },
+   "model": {
+    "top": "heart",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true,
+   "runIntended": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "name": "home",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown on the button returning you to the starting dashboard view.",
+   "names": {
+    "house": 54,
+    "home": 27,
+    "building": 5,
+    "main": 1,
+    "cabin": 1,
+    "cottage": 1,
+    "hut": 1
+   },
+   "runs": [
+    {
+     "House": 18,
+     "Home": 9,
+     "Building": 2,
+     "Main": 1
+    },
+    {
+     "house": 22,
+     "home": 6,
+     "cabin": 1,
+     "building": 1
+    },
+    {
+     "House": 14,
+     "Home": 12,
+     "Building": 2,
+     "Cottage": 1,
+     "Hut": 1
+    }
+   ],
+   "score": {
+    "top": "house",
+    "meaning": 90,
+    "intended": 93.3,
+    "agree": 93.3,
+    "sameIntended": true,
+    "word": 60
+   },
+   "model": {
+    "top": "house",
+    "meaning": 93.3
+   },
+   "intended": 93.3,
+   "sameIntended": true,
+   "runIntended": [
+    90,
+    96.7,
+    93.3
+   ]
+  },
+  {
+   "name": "hourglass",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside a long-running command while the terminal waits for output.",
+   "names": {
+    "hourglass": 66,
+    "timer": 7,
+    "loading": 5,
+    "sand timer": 8,
+    "waiting": 2,
+    "time": 1,
+    "wait": 1
+   },
+   "runs": [
+    {
+     "hourglass": 18,
+     "timer": 4,
+     "loading": 3,
+     "sand timer": 2,
+     "waiting": 2,
+     "time": 1
+    },
+    {
+     "hourglass": 24,
+     "sand timer": 3,
+     "timer": 2,
+     "loading": 1
+    },
+    {
+     "hourglass": 24,
+     "sand timer": 3,
+     "timer": 1,
+     "loading": 1,
+     "wait": 1
+    }
+   ],
+   "score": {
+    "top": "hourglass",
+    "meaning": 90,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 73.3
+   },
+   "model": {
+    "top": "hourglass",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true,
+   "runIntended": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "name": "idcard",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown on the account panel showing your signed-in profile details.",
+   "names": {
+    "id card": 24,
+    "id": 29,
+    "badge": 11,
+    "profile": 10,
+    "account": 7,
+    "card": 2,
+    "user card": 1,
+    "user": 4,
+    "identity": 1,
+    "contact card": 1
+   },
+   "runs": [
+    {
+     "ID card": 12,
+     "ID": 6,
+     "Badge": 4,
+     "Profile": 3,
+     "Account": 2,
+     "Card": 2,
+     "User card": 1
+    },
+    {
+     "ID": 11,
+     "ID card": 6,
+     "badge": 4,
+     "profile": 3,
+     "account": 2,
+     "user": 2,
+     "identity": 1,
+     "contact card": 1
+    },
+    {
+     "ID": 12,
+     "ID card": 6,
+     "Profile": 4,
+     "Badge": 3,
+     "Account": 3,
+     "User": 2
+    }
+   ],
+   "score": {
+    "top": "id",
+    "meaning": 73.3,
+    "intended": 76.7,
+    "agree": 76.7,
+    "sameIntended": true,
+    "word": 32.2
+   },
+   "model": {
+    "top": "id",
+    "meaning": 76.7
+   },
+   "intended": 76.7,
+   "sameIntended": true,
+   "runIntended": [
+    83.3,
+    76.7,
+    70
+   ]
+  },
+  {
+   "name": "idea",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside a suggested change the AI proposes after reading an error.",
+   "names": {
+    "lightbulb": 27,
+    "idea": 10,
+    "light bulb": 48,
+    "bulb": 3,
+    "lamp": 2
+   },
+   "runs": [
+    {
+     "lightbulb": 24,
+     "idea": 3,
+     "light bulb": 2,
+     "bulb": 1
+    },
+    {
+     "light bulb": 22,
+     "idea": 4,
+     "lightbulb": 2,
+     "bulb": 1,
+     "lamp": 1
+    },
+    {
+     "light bulb": 24,
+     "idea": 3,
+     "lightbulb": 1,
+     "bulb": 1,
+     "lamp": 1
+    }
+   ],
+   "score": {
+    "top": "light bulb",
+    "meaning": 97.8,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 53.3
+   },
+   "model": {
+    "top": "light bulb",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true,
+   "runIntended": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "name": "image",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown next to a pasted screenshot attached to your prompt.",
+   "names": {
+    "landscape": 27,
+    "mountains": 10,
+    "image": 9,
+    "picture": 9,
+    "hills": 9,
+    "scenery": 5,
+    "nature": 6,
+    "sun": 3,
+    "photo": 2,
+    "mountain": 5,
+    "sunset": 3,
+    "park": 1,
+    "scene": 1
+   },
+   "runs": [
+    {
+     "landscape": 9,
+     "mountains": 5,
+     "image": 4,
+     "picture": 3,
+     "hills": 3,
+     "scenery": 2,
+     "nature": 2,
+     "sun": 1,
+     "photo": 1
+    },
+    {
+     "landscape": 9,
+     "mountains": 5,
+     "hills": 3,
+     "scenery": 3,
+     "image": 3,
+     "picture": 2,
+     "nature": 2,
+     "sun": 2,
+     "photo": 1
+    },
+    {
+     "landscape": 9,
+     "mountain": 5,
+     "picture": 4,
+     "sunset": 3,
+     "hills": 3,
+     "nature": 2,
+     "image": 2,
+     "park": 1,
+     "scene": 1
+    }
+   ],
+   "score": {
+    "top": "landscape",
+    "meaning": 75.6,
+    "intended": 75.6,
+    "agree": 75.6,
+    "sameIntended": true,
+    "word": 30
+   },
+   "model": {
+    "top": "landscape",
+    "meaning": 75.6
+   },
+   "intended": 75.6,
+   "sameIntended": true,
+   "runIntended": [
+    80,
+    76.7,
+    70
+   ]
+  },
+  {
+   "name": "inbox",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown atop the panel collecting incoming review requests and notifications.",
+   "names": {
+    "inbox": 46,
+    "tray": 14,
+    "archive": 9,
+    "document": 6,
+    "mail": 5,
+    "download": 6,
+    "file": 1,
+    "notifications": 1,
+    "drawer": 2
+   },
+   "runs": [
+    {
+     "Inbox": 18,
+     "Tray": 4,
+     "Archive": 3,
+     "Document": 2,
+     "Mail": 1,
+     "Download": 1,
+     "File": 1
+    },
+    {
+     "inbox": 14,
+     "tray": 5,
+     "archive": 3,
+     "mail": 3,
+     "document": 2,
+     "download": 2,
+     "notifications": 1
+    },
+    {
+     "inbox": 14,
+     "tray": 5,
+     "archive": 3,
+     "download": 3,
+     "document": 2,
+     "drawer": 2,
+     "mail": 1
+    }
+   ],
+   "score": {
+    "top": "inbox",
+    "meaning": 66.7,
+    "intended": 72.2,
+    "agree": 72.2,
+    "sameIntended": true,
+    "word": 51.1
+   },
+   "model": {
+    "top": "inbox",
+    "meaning": 72.2
+   },
+   "intended": 72.2,
+   "sameIntended": true,
+   "runIntended": [
+    76.7,
+    73.3,
+    66.7
+   ]
+  },
+  {
+   "name": "info",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside a neutral note in the output explaining a deprecated flag.",
+   "names": {
+    "info": 42,
+    "i": 20,
+    "information": 12,
+    "letter i": 6,
+    "circle i": 2,
+    "exclamation": 2,
+    "warning": 2,
+    "alert": 2,
+    "circle": 2
+   },
+   "runs": [
+    {
+     "info": 14,
+     "i": 6,
+     "information": 4,
+     "letter i": 2,
+     "circle i": 2,
+     "exclamation": 1,
+     "warning": 1
+    },
+    {
+     "Info": 14,
+     "i": 6,
+     "Information": 4,
+     "Letter i": 2,
+     "Alert": 2,
+     "Warning": 1,
+     "Circle": 1
+    },
+    {
+     "info": 14,
+     "i": 8,
+     "information": 4,
+     "letter i": 2,
+     "exclamation": 1,
+     "circle": 1
+    }
+   ],
+   "score": {
+    "top": "info",
+    "meaning": 91.1,
+    "intended": 91.1,
+    "agree": 91.1,
+    "sameIntended": true,
+    "word": 46.7
+   },
+   "model": {
+    "top": "info",
+    "meaning": 91.1
+   },
+   "intended": 91.1,
+   "sameIntended": true,
+   "runIntended": [
+    93.3,
+    86.7,
+    93.3
+   ]
+  },
+  {
+   "name": "key",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside an API credential entry in the environment variables panel.",
+   "names": {
+    "key": 63,
+    "password": 10,
+    "lock": 5,
+    "api key": 6,
+    "secret": 3,
+    "token": 1,
+    "golden key": 1,
+    "keys": 1
+   },
+   "runs": [
+    {
+     "key": 24,
+     "password": 3,
+     "lock": 2,
+     "api key": 1
+    },
+    {
+     "key": 18,
+     "password": 4,
+     "api key": 3,
+     "lock": 2,
+     "secret": 2,
+     "token": 1
+    },
+    {
+     "key": 21,
+     "password": 3,
+     "api key": 2,
+     "lock": 1,
+     "golden key": 1,
+     "secret": 1,
+     "keys": 1
+    }
+   ],
+   "score": {
+    "top": "key",
+    "meaning": 78.9,
+    "intended": 94.4,
+    "agree": 94.4,
+    "sameIntended": true,
+    "word": 70
+   },
+   "model": {
+    "top": "key",
+    "meaning": 94.4
+   },
+   "intended": 94.4,
+   "sameIntended": true,
+   "runIntended": [
+    93.3,
+    93.3,
+    96.7
+   ]
+  },
+  {
+   "name": "keyboard",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown in the help panel listing shortcut combinations for common actions.",
+   "names": {
+    "keyboard": 72,
+    "keys": 9,
+    "typing": 3,
+    "keypad": 2,
+    "shortcut": 2,
+    "keyboard icon": 1,
+    "shortcuts": 1
+   },
+   "runs": [
+    {
+     "keyboard": 24,
+     "keys": 3,
+     "typing": 1,
+     "keypad": 1,
+     "shortcut": 1
+    },
+    {
+     "keyboard": 24,
+     "keys": 3,
+     "typing": 1,
+     "keypad": 1,
+     "shortcut": 1
+    },
+    {
+     "keyboard": 24,
+     "keys": 3,
+     "typing": 1,
+     "keyboard icon": 1,
+     "shortcuts": 1
+    }
+   ],
+   "score": {
+    "top": "keyboard",
+    "meaning": 81.1,
+    "intended": 97.8,
+    "agree": 97.8,
+    "sameIntended": true,
+    "word": 80
+   },
+   "model": {
+    "top": "keyboard",
+    "meaning": 97.8
+   },
+   "intended": 97.8,
+   "sameIntended": true,
+   "runIntended": [
+    96.7,
+    96.7,
+    100
+   ]
+  },
+  {
+   "name": "laptop",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside the local machine entry when choosing where code runs.",
+   "names": {
+    "computer": 38,
+    "laptop": 15,
+    "monitor": 19,
+    "screen": 6,
+    "pc": 3,
+    "desktop": 9
+   },
+   "runs": [
+    {
+     "computer": 14,
+     "laptop": 9,
+     "monitor": 3,
+     "screen": 2,
+     "pc": 1,
+     "desktop": 1
+    },
+    {
+     "computer": 12,
+     "monitor": 8,
+     "desktop": 4,
+     "laptop": 3,
+     "screen": 2,
+     "pc": 1
+    },
+    {
+     "computer": 12,
+     "monitor": 8,
+     "desktop": 4,
+     "laptop": 3,
+     "screen": 2,
+     "pc": 1
+    }
+   ],
+   "score": {
+    "top": "computer",
+    "meaning": 93.3,
+    "intended": 62.2,
+    "agree": 93.3,
+    "sameIntended": true,
+    "word": 42.2
+   },
+   "model": {
+    "top": "computer",
+    "meaning": 93.3
+   },
+   "intended": 62.2,
+   "sameIntended": true,
+   "runIntended": [
+    80,
+    53.3,
+    53.3
+   ]
+  },
+  {
+   "name": "link",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown next to a URL the AI cites from documentation it consulted.",
+   "names": {
+    "pencil": 12,
+    "pen": 18,
+    "paintbrush": 9,
+    "feather": 23,
+    "wand": 7,
+    "brush": 8,
+    "stick": 2,
+    "quill": 8,
+    "leaf": 2,
+    "tool": 1
+   },
+   "runs": [
+    {
+     "pencil": 9,
+     "pen": 6,
+     "paintbrush": 5,
+     "feather": 4,
+     "wand": 3,
+     "brush": 2,
+     "stick": 1
+    },
+    {
+     "feather": 10,
+     "pen": 6,
+     "quill": 4,
+     "paintbrush": 4,
+     "brush": 3,
+     "wand": 2,
+     "stick": 1
+    },
+    {
+     "feather": 9,
+     "pen": 6,
+     "quill": 4,
+     "pencil": 3,
+     "brush": 3,
+     "leaf": 2,
+     "wand": 2,
+     "tool": 1
+    }
+   ],
+   "score": {
+    "top": "feather",
+    "meaning": 34.4,
+    "intended": 0,
+    "agree": 34.4,
+    "sameIntended": false,
+    "word": 25.6
+   },
+   "model": {
+    "top": "feather",
+    "meaning": 34.4
+   },
+   "intended": 0,
+   "sameIntended": false,
+   "runIntended": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "list",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown above the AI's numbered plan of tasks before it starts editing.",
+   "names": {
+    "clipboard": 32,
+    "checklist": 25,
+    "to-do list": 9,
+    "list": 7,
+    "tasks": 7,
+    "plan": 4,
+    "notes": 2,
+    "todo list": 3,
+    "document": 1
+   },
+   "runs": [
+    {
+     "clipboard": 12,
+     "checklist": 8,
+     "to-do list": 4,
+     "list": 3,
+     "tasks": 2,
+     "plan": 1
+    },
+    {
+     "checklist": 9,
+     "clipboard": 8,
+     "to-do list": 5,
+     "tasks": 3,
+     "plan": 2,
+     "list": 2,
+     "notes": 1
+    },
+    {
+     "Clipboard": 12,
+     "Checklist": 8,
+     "Todo list": 3,
+     "List": 2,
+     "Tasks": 2,
+     "Notes": 1,
+     "Document": 1,
+     "Plan": 1
+    }
+   ],
+   "score": {
+    "top": "clipboard",
+    "meaning": 76.7,
+    "intended": 92.2,
+    "agree": 92.2,
+    "sameIntended": true,
+    "word": 35.6
+   },
+   "model": {
+    "top": "clipboard",
+    "meaning": 92.2
+   },
+   "intended": 92.2,
+   "sameIntended": true,
+   "runIntended": [
+    96.7,
+    90,
+    90
+   ]
+  },
+  {
+   "name": "lock",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside a .env file the AI is told not to read.",
+   "names": {
+    "lock": 80,
+    "padlock": 7,
+    "secure": 2,
+    "locked": 1
+   },
+   "runs": [
+    {
+     "lock": 26,
+     "padlock": 3,
+     "secure": 1
+    },
+    {
+     "lock": 27,
+     "padlock": 2,
+     "locked": 1
+    },
+    {
+     "lock": 27,
+     "padlock": 2,
+     "secure": 1
+    }
+   ],
+   "score": {
+    "top": "lock",
+    "meaning": 97.8,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 88.9
+   },
+   "model": {
+    "top": "lock",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true,
+   "runIntended": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "name": "loop",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown on the button rerunning a flaky test that just timed out.",
+   "names": {
+    "refresh": 33,
+    "reload": 18,
+    "retry": 13,
+    "sync": 9,
+    "loop": 6,
+    "arrow": 2,
+    "rotate": 2,
+    "c": 2,
+    "redo": 1,
+    "restart": 1,
+    "circle arrow": 1,
+    "circular arrows": 1,
+    "spinner": 1
+   },
+   "runs": [
+    {
+     "refresh": 9,
+     "reload": 6,
+     "retry": 5,
+     "sync": 3,
+     "loop": 2,
+     "arrow": 2,
+     "rotate": 1,
+     "C": 1,
+     "redo": 1
+    },
+    {
+     "refresh": 12,
+     "reload": 6,
+     "retry": 4,
+     "sync": 3,
+     "loop": 2,
+     "rotate": 1,
+     "restart": 1,
+     "circle arrow": 1
+    },
+    {
+     "refresh": 12,
+     "reload": 6,
+     "retry": 4,
+     "sync": 3,
+     "loop": 2,
+     "circular arrows": 1,
+     "C": 1,
+     "spinner": 1
+    }
+   ],
+   "score": {
+    "top": "refresh",
+    "meaning": 93.3,
+    "intended": 95.6,
+    "agree": 95.6,
+    "sameIntended": true,
+    "word": 36.7
+   },
+   "model": {
+    "top": "refresh",
+    "meaning": 95.6
+   },
+   "intended": 95.6,
+   "sameIntended": true,
+   "runIntended": [
+    90,
+    100,
+    96.7
+   ]
+  },
+  {
+   "name": "magnet",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside a pane that snaps to the window edge when dragged.",
+   "names": {
+    "magnet": 37,
+    "u": 16,
+    "v": 8,
+    "horseshoe": 11,
+    "checkmark": 4,
+    "arrow": 4,
+    "logo": 1,
+    "y": 1,
+    "tongs": 1,
+    "split": 2,
+    "arch": 2,
+    "snap": 1,
+    "pixels": 1,
+    "fork": 1
+   },
+   "runs": [
+    {
+     "magnet": 14,
+     "U": 5,
+     "V": 3,
+     "horseshoe": 3,
+     "checkmark": 2,
+     "arrow": 2,
+     "logo": 1
+    },
+    {
+     "magnet": 9,
+     "U": 6,
+     "V": 5,
+     "horseshoe": 4,
+     "checkmark": 2,
+     "arrow": 2,
+     "Y": 1,
+     "tongs": 1
+    },
+    {
+     "Magnet": 14,
+     "U": 5,
+     "Horseshoe": 4,
+     "Split": 2,
+     "Arch": 2,
+     "Snap": 1,
+     "Pixels": 1,
+     "Fork": 1
+    }
+   ],
+   "score": {
+    "top": "magnet",
+    "meaning": 53.3,
+    "intended": 71.1,
+    "agree": 71.1,
+    "sameIntended": true,
+    "word": 41.1
+   },
+   "model": {
+    "top": "magnet",
+    "meaning": 71.1
+   },
+   "intended": 71.1,
+   "sameIntended": true,
+   "runIntended": [
+    73.3,
+    63.3,
+    76.7
+   ]
+  },
+  {
+   "name": "mail",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown next to a notification sent when a background job finishes.",
+   "names": {
+    "envelope": 42,
+    "mail": 18,
+    "email": 14,
+    "letter": 7,
+    "notification": 5,
+    "message": 4
+   },
+   "runs": [
+    {
+     "envelope": 14,
+     "mail": 6,
+     "email": 4,
+     "letter": 3,
+     "notification": 2,
+     "message": 1
+    },
+    {
+     "envelope": 14,
+     "mail": 6,
+     "email": 5,
+     "notification": 2,
+     "letter": 2,
+     "message": 1
+    },
+    {
+     "envelope": 14,
+     "mail": 6,
+     "email": 5,
+     "message": 2,
+     "letter": 2,
+     "notification": 1
+    }
+   ],
+   "score": {
+    "top": "envelope",
+    "meaning": 90,
+    "intended": 94.4,
+    "agree": 94.4,
+    "sameIntended": true,
+    "word": 46.7
+   },
+   "model": {
+    "top": "envelope",
+    "meaning": 94.4
+   },
+   "intended": 94.4,
+   "sameIntended": true,
+   "runIntended": [
+    93.3,
+    93.3,
+    96.7
+   ]
+  },
+  {
+   "name": "medal",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown in a banner after the whole test suite passes for the first time.",
+   "names": {
+    "medal": 42,
+    "trophy": 17,
+    "award": 10,
+    "ribbon": 7,
+    "first place": 5,
+    "gold medal": 6,
+    "winner": 2,
+    "badge": 1
+   },
+   "runs": [
+    {
+     "medal": 14,
+     "trophy": 6,
+     "award": 3,
+     "ribbon": 3,
+     "first place": 2,
+     "gold medal": 1,
+     "winner": 1
+    },
+    {
+     "medal": 14,
+     "trophy": 6,
+     "award": 3,
+     "ribbon": 2,
+     "gold medal": 2,
+     "first place": 1,
+     "winner": 1,
+     "badge": 1
+    },
+    {
+     "medal": 14,
+     "trophy": 5,
+     "award": 4,
+     "gold medal": 3,
+     "ribbon": 2,
+     "first place": 2
+    }
+   ],
+   "score": {
+    "top": "medal",
+    "meaning": 64.4,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 46.7
+   },
+   "model": {
+    "top": "medal",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true,
+   "runIntended": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "name": "menu",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown in the top corner opening the list of panels and commands.",
+   "names": {
+    "menu": 50,
+    "hamburger": 23,
+    "list": 7,
+    "burger": 3,
+    "lines": 2,
+    "sidebar": 2,
+    "options": 1,
+    "stack": 1,
+    "more": 1
+   },
+   "runs": [
+    {
+     "menu": 17,
+     "hamburger": 8,
+     "list": 3,
+     "burger": 1,
+     "lines": 1
+    },
+    {
+     "Menu": 16,
+     "Hamburger": 7,
+     "List": 2,
+     "Burger": 2,
+     "Sidebar": 1,
+     "Options": 1,
+     "Stack": 1
+    },
+    {
+     "menu": 17,
+     "hamburger": 8,
+     "list": 2,
+     "sidebar": 1,
+     "more": 1,
+     "lines": 1
+    }
+   ],
+   "score": {
+    "top": "menu",
+    "meaning": 84.4,
+    "intended": 96.7,
+    "agree": 96.7,
+    "sameIntended": true,
+    "word": 55.6
+   },
+   "model": {
+    "top": "menu",
+    "meaning": 96.7
+   },
+   "intended": 96.7,
+   "sameIntended": true,
+   "runIntended": [
+    100,
+    93.3,
+    96.7
+   ]
+  },
+  {
+   "name": "merge",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside the branch name in the status bar when switching work.",
+   "names": {
+    "tree": 22,
+    "plant": 11,
+    "branch": 11,
+    "fork": 8,
+    "broccoli": 9,
+    "bush": 6,
+    "git": 2,
+    "merge": 2,
+    "y": 2,
+    "cactus": 3,
+    "shrub": 2,
+    "sprout": 1,
+    "pixel tree": 1,
+    "person": 2,
+    "arrow": 1,
+    "flower": 3,
+    "splitting": 1,
+    "robot": 1,
+    "square": 3,
+    "cloud": 2,
+    "abstract": 1
+   },
+   "runs": [
+    {
+     "tree": 7,
+     "plant": 4,
+     "branch": 4,
+     "fork": 3,
+     "broccoli": 3,
+     "bush": 2,
+     "git": 2,
+     "merge": 2,
+     "Y": 1,
+     "cactus": 1,
+     "shrub": 1,
+     "sprout": 1,
+     "pixel tree": 1
+    },
+    {
+     "tree": 7,
+     "plant": 4,
+     "fork": 3,
+     "branch": 3,
+     "cactus": 2,
+     "broccoli": 2,
+     "person": 2,
+     "bush": 2,
+     "Y": 1,
+     "arrow": 1,
+     "flower": 1,
+     "splitting": 1,
+     "robot": 1,
+     "square": 1,
+     "shrub": 1
+    },
+    {
+     "tree": 8,
+     "branch": 4,
+     "broccoli": 4,
+     "plant": 3,
+     "fork": 2,
+     "cloud": 2,
+     "bush": 2,
+     "flower": 2,
+     "square": 2,
+     "abstract": 1
+    }
+   ],
+   "score": {
+    "top": "tree",
+    "meaning": 24.5,
+    "intended": 16,
+    "agree": 24.5,
+    "sameIntended": false,
+    "word": 23.4
+   },
+   "model": {
+    "top": "tree",
+    "meaning": 24.5
+   },
+   "intended": 16,
+   "sameIntended": false,
+   "runIntended": [
+    21.9,
+    12.5,
+    13.3
+   ]
+  },
+  {
+   "name": "message",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside each turn in the conversation history with the AI.",
+   "names": {
+    "chat": 35,
+    "message": 18,
+    "speech bubble": 13,
+    "comment": 9,
+    "conversation": 5,
+    "text": 4,
+    "chat bubble": 2,
+    "dialog": 4
+   },
+   "runs": [
+    {
+     "chat": 12,
+     "message": 6,
+     "speech bubble": 5,
+     "comment": 3,
+     "conversation": 2,
+     "text": 2
+    },
+    {
+     "Chat": 12,
+     "Message": 6,
+     "Speech bubble": 4,
+     "Comment": 3,
+     "Chat bubble": 2,
+     "Dialog": 2,
+     "Conversation": 1
+    },
+    {
+     "Chat": 11,
+     "Message": 6,
+     "Speech bubble": 4,
+     "Comment": 3,
+     "Dialog": 2,
+     "Text": 2,
+     "Conversation": 2
+    }
+   ],
+   "score": {
+    "top": "chat",
+    "meaning": 91.1,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 38.9
+   },
+   "model": {
+    "top": "chat",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true,
+   "runIntended": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "name": "microphone",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown next to the prompt box for dictating instructions instead of typing.",
+   "names": {
+    "microphone": 54,
+    "mic": 20,
+    "dictation": 3,
+    "voice": 6,
+    "recording": 4,
+    "podcast mic": 1,
+    "podcast": 1,
+    "audio": 1
+   },
+   "runs": [
+    {
+     "Microphone": 14,
+     "Mic": 8,
+     "Dictation": 3,
+     "Voice": 2,
+     "Recording": 2,
+     "Podcast mic": 1
+    },
+    {
+     "microphone": 22,
+     "mic": 5,
+     "voice": 2,
+     "podcast": 1
+    },
+    {
+     "microphone": 18,
+     "mic": 7,
+     "voice": 2,
+     "recording": 2,
+     "audio": 1
+    }
+   ],
+   "score": {
+    "top": "microphone",
+    "meaning": 83.3,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 60
+   },
+   "model": {
+    "top": "microphone",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true,
+   "runIntended": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "name": "microscope",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside the debugger panel while stepping through variables line by line.",
+   "names": {
+    "microscope": 65,
+    "debugger": 10,
+    "inspect": 6,
+    "search": 3,
+    "bug": 2,
+    "lab": 3,
+    "telescope": 1
+   },
+   "runs": [
+    {
+     "microscope": 22,
+     "debugger": 3,
+     "inspect": 2,
+     "search": 1,
+     "bug": 1,
+     "lab": 1
+    },
+    {
+     "microscope": 21,
+     "debugger": 4,
+     "inspect": 2,
+     "lab": 1,
+     "bug": 1,
+     "search": 1
+    },
+    {
+     "microscope": 22,
+     "debugger": 3,
+     "inspect": 2,
+     "lab": 1,
+     "search": 1,
+     "telescope": 1
+    }
+   ],
+   "score": {
+    "top": "microscope",
+    "meaning": 72.2,
+    "intended": 85.6,
+    "agree": 85.6,
+    "sameIntended": true,
+    "word": 72.2
+   },
+   "model": {
+    "top": "microscope",
+    "meaning": 85.6
+   },
+   "intended": 85.6,
+   "sameIntended": true,
+   "runIntended": [
+    86.7,
+    83.3,
+    86.7
+   ]
+  },
+  {
+   "name": "model",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown in the status bar beside the name of the assistant currently answering you.",
+   "names": {
+    "robot": 42,
+    "bot": 18,
+    "claude": 4,
+    "android": 9,
+    "droid": 6,
+    "ai": 6,
+    "mech": 2,
+    "cyborg": 1,
+    "robo": 1,
+    "chatbot": 1
+   },
+   "runs": [
+    {
+     "robot": 14,
+     "bot": 6,
+     "Claude": 3,
+     "android": 3,
+     "droid": 2,
+     "AI": 2
+    },
+    {
+     "Robot": 14,
+     "Bot": 6,
+     "Android": 3,
+     "AI": 2,
+     "Droid": 2,
+     "Mech": 1,
+     "Cyborg": 1,
+     "Robo": 1
+    },
+    {
+     "Robot": 14,
+     "Bot": 6,
+     "Android": 3,
+     "AI": 2,
+     "Droid": 2,
+     "Chatbot": 1,
+     "Claude": 1,
+     "Mech": 1
+    }
+   ],
+   "score": {
+    "top": "robot",
+    "meaning": 84.4,
+    "intended": 98.9,
+    "agree": 98.9,
+    "sameIntended": true,
+    "word": 46.7
+   },
+   "model": {
+    "top": "robot",
+    "meaning": 98.9
+   },
+   "intended": 98.9,
+   "sameIntended": true,
+   "runIntended": [
+    100,
+    96.7,
+    100
+   ]
+  },
+  {
+   "name": "money",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown in the session summary showing token usage after a long conversation.",
+   "names": {
+    "coin": 33,
+    "dollar": 22,
+    "money": 13,
+    "token": 10,
+    "dollar sign": 3,
+    "gold": 3,
+    "gold coin": 2,
+    "currency": 2,
+    "cash": 2
+   },
+   "runs": [
+    {
+     "coin": 12,
+     "dollar": 8,
+     "money": 4,
+     "token": 3,
+     "dollar sign": 2,
+     "gold": 1
+    },
+    {
+     "coin": 12,
+     "dollar": 7,
+     "money": 4,
+     "token": 3,
+     "gold coin": 2,
+     "currency": 1,
+     "cash": 1
+    },
+    {
+     "coin": 9,
+     "dollar": 7,
+     "money": 5,
+     "token": 4,
+     "gold": 2,
+     "cash": 1,
+     "currency": 1,
+     "dollar sign": 1
+    }
+   ],
+   "score": {
+    "top": "coin",
+    "meaning": 50,
+    "intended": 85.6,
+    "agree": 85.6,
+    "sameIntended": true,
+    "word": 36.7
+   },
+   "model": {
+    "top": "coin",
+    "meaning": 85.6
+   },
+   "intended": 85.6,
+   "sameIntended": true,
+   "runIntended": [
+    86.7,
+    90,
+    80
+   ]
+  },
+  {
+   "name": "monitor",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown next to settings for how output appears on your local display.",
+   "names": {
+    "monitor": 38,
+    "computer": 14,
+    "display": 17,
+    "screen": 10,
+    "desktop": 6,
+    "window": 2,
+    "terminal": 3
+   },
+   "runs": [
+    {
+     "monitor": 12,
+     "computer": 6,
+     "display": 4,
+     "screen": 3,
+     "desktop": 2,
+     "window": 2,
+     "terminal": 1
+    },
+    {
+     "monitor": 14,
+     "display": 6,
+     "computer": 5,
+     "screen": 3,
+     "desktop": 2
+    },
+    {
+     "monitor": 12,
+     "display": 7,
+     "screen": 4,
+     "computer": 3,
+     "desktop": 2,
+     "terminal": 2
+    }
+   ],
+   "score": {
+    "top": "monitor",
+    "meaning": 72.2,
+    "intended": 94.4,
+    "agree": 94.4,
+    "sameIntended": true,
+    "word": 42.2
+   },
+   "model": {
+    "top": "monitor",
+    "meaning": 94.4
+   },
+   "intended": 94.4,
+   "sameIntended": true,
+   "runIntended": [
+    90,
+    100,
+    93.3
+   ]
+  },
+  {
+   "name": "moon",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown in the settings menu when switching the terminal theme for late-night work.",
+   "names": {
+    "moon": 45,
+    "crescent moon": 12,
+    "banana": 12,
+    "night mode": 6,
+    "crescent": 8,
+    "lemon": 3,
+    "yellow moon": 2,
+    "star": 1,
+    "night": 1
+   },
+   "runs": [
+    {
+     "moon": 14,
+     "crescent moon": 6,
+     "banana": 4,
+     "night mode": 3,
+     "crescent": 2,
+     "lemon": 1
+    },
+    {
+     "Moon": 14,
+     "Crescent moon": 6,
+     "Banana": 4,
+     "Night mode": 3,
+     "Lemon": 1,
+     "Yellow moon": 2
+    },
+    {
+     "Moon": 17,
+     "Crescent": 6,
+     "Banana": 4,
+     "Lemon": 1,
+     "Star": 1,
+     "Night": 1
+    }
+   ],
+   "score": {
+    "top": "moon",
+    "meaning": 74.4,
+    "intended": 82.2,
+    "agree": 82.2,
+    "sameIntended": true,
+    "word": 50
+   },
+   "model": {
+    "top": "moon",
+    "meaning": 82.2
+   },
+   "intended": 82.2,
+   "sameIntended": true,
+   "runIntended": [
+    83.3,
+    83.3,
+    80
+   ]
+  },
+  {
+   "name": "network",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside a log line when the assistant fetches data from a remote endpoint.",
+   "names": {
+    "network": 27,
+    "nodes": 18,
+    "connections": 10,
+    "graph": 4,
+    "hub": 7,
+    "share": 9,
+    "cluster": 4,
+    "spider": 3,
+    "bug": 3,
+    "fetch": 1,
+    "api": 3,
+    "sitemap": 1,
+    "sparkle": 1
+   },
+   "runs": [
+    {
+     "network": 9,
+     "nodes": 6,
+     "connections": 3,
+     "graph": 2,
+     "hub": 2,
+     "share": 2,
+     "cluster": 2,
+     "spider": 1,
+     "bug": 1,
+     "fetch": 1,
+     "api": 1,
+     "sitemap": 1
+    },
+    {
+     "network": 9,
+     "nodes": 6,
+     "share": 4,
+     "connections": 3,
+     "hub": 2,
+     "bug": 2,
+     "spider": 2,
+     "graph": 2
+    },
+    {
+     "network": 9,
+     "nodes": 6,
+     "connections": 4,
+     "hub": 3,
+     "share": 3,
+     "cluster": 2,
+     "api": 2,
+     "sparkle": 1
+    }
+   ],
+   "score": {
+    "top": "network",
+    "meaning": 60.4,
+    "intended": 78,
+    "agree": 78,
+    "sameIntended": true,
+    "word": 29.7
+   },
+   "model": {
+    "top": "network",
+    "meaning": 78
+   },
+   "intended": 78,
+   "sameIntended": true,
+   "runIntended": [
+    80.6,
+    73.3,
+    80
+   ]
+  },
+  {
+   "name": "next",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown at the bottom of a paginated list of suggested changes.",
+   "names": {
+    "right arrow": 24,
+    "arrow": 31,
+    "next": 12,
+    "forward": 6,
+    "play": 9,
+    "triangle": 4,
+    "pointer": 3,
+    "green arrow": 1
+   },
+   "runs": [
+    {
+     "right arrow": 12,
+     "arrow": 8,
+     "next": 5,
+     "forward": 2,
+     "play": 2,
+     "triangle": 1
+    },
+    {
+     "arrow": 12,
+     "right arrow": 6,
+     "play": 4,
+     "pointer": 3,
+     "forward": 2,
+     "next": 2,
+     "triangle": 1
+    },
+    {
+     "arrow": 11,
+     "right arrow": 6,
+     "next": 5,
+     "play": 3,
+     "forward": 2,
+     "triangle": 2,
+     "green arrow": 1
+    }
+   ],
+   "score": {
+    "top": "arrow",
+    "meaning": 65.6,
+    "intended": 82.2,
+    "agree": 82.2,
+    "sameIntended": true,
+    "word": 34.4
+   },
+   "model": {
+    "top": "arrow",
+    "meaning": 82.2
+   },
+   "intended": 82.2,
+   "sameIntended": true,
+   "runIntended": [
+    90,
+    73.3,
+    83.3
+   ]
+  },
+  {
+   "name": "notebook",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown next to a .ipynb file the assistant is editing cell by cell.",
+   "names": {
+    "notebook": 42,
+    "document": 15,
+    "file": 10,
+    "notes": 5,
+    "book": 2,
+    "list": 7,
+    "text": 4,
+    "paper": 1,
+    "pad": 1,
+    "note": 2,
+    "log": 1
+   },
+   "runs": [
+    {
+     "notebook": 14,
+     "document": 5,
+     "file": 4,
+     "notes": 3,
+     "book": 2,
+     "list": 2
+    },
+    {
+     "notebook": 14,
+     "document": 5,
+     "file": 3,
+     "text": 2,
+     "list": 2,
+     "notes": 2,
+     "paper": 1,
+     "pad": 1
+    },
+    {
+     "notebook": 14,
+     "document": 5,
+     "file": 3,
+     "list": 3,
+     "text": 2,
+     "note": 2,
+     "log": 1
+    }
+   ],
+   "score": {
+    "top": "notebook",
+    "meaning": 47.8,
+    "intended": 74.4,
+    "agree": 74.4,
+    "sameIntended": true,
+    "word": 46.7
+   },
+   "model": {
+    "top": "notebook",
+    "meaning": 74.4
+   },
+   "intended": 74.4,
+   "sameIntended": true,
+   "runIntended": [
+    80,
+    73.3,
+    70
+   ]
+  },
+  {
+   "name": "package",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside a line in the dependency list when installing from npm or pip.",
+   "names": {
+    "box": 38,
+    "package": 18,
+    "robot": 6,
+    "crate": 8,
+    "parcel": 7,
+    "cardboard": 2,
+    "face": 2,
+    "cardboard box": 6,
+    "gift": 2,
+    "carton": 1
+   },
+   "runs": [
+    {
+     "box": 12,
+     "package": 6,
+     "robot": 4,
+     "crate": 3,
+     "parcel": 2,
+     "cardboard": 2,
+     "face": 1
+    },
+    {
+     "box": 14,
+     "package": 6,
+     "crate": 3,
+     "cardboard box": 2,
+     "parcel": 2,
+     "robot": 2,
+     "face": 1
+    },
+    {
+     "box": 12,
+     "package": 6,
+     "cardboard box": 4,
+     "parcel": 3,
+     "crate": 2,
+     "gift": 2,
+     "carton": 1
+    }
+   ],
+   "score": {
+    "top": "box",
+    "meaning": 88.9,
+    "intended": 88.9,
+    "agree": 88.9,
+    "sameIntended": true,
+    "word": 42.2
+   },
+   "model": {
+    "top": "box",
+    "meaning": 88.9
+   },
+   "intended": 88.9,
+   "sameIntended": true,
+   "runIntended": [
+    83.3,
+    90,
+    93.3
+   ]
+  },
+  {
+   "name": "palette",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown in the settings panel where you choose terminal colors and themes.",
+   "names": {
+    "palette": 45,
+    "color palette": 6,
+    "paint palette": 16,
+    "colors": 9,
+    "theme": 5,
+    "art": 4,
+    "painting": 3,
+    "paint": 1,
+    "rainbow": 1
+   },
+   "runs": [
+    {
+     "palette": 14,
+     "color palette": 6,
+     "paint palette": 4,
+     "colors": 2,
+     "theme": 2,
+     "art": 1,
+     "painting": 1
+    },
+    {
+     "palette": 17,
+     "paint palette": 6,
+     "colors": 3,
+     "theme": 2,
+     "art": 1,
+     "paint": 1
+    },
+    {
+     "Palette": 14,
+     "Paint palette": 6,
+     "Colors": 4,
+     "Painting": 2,
+     "Art": 2,
+     "Theme": 1,
+     "Rainbow": 1
+    }
+   ],
+   "score": {
+    "top": "palette",
+    "meaning": 74.4,
+    "intended": 95.6,
+    "agree": 95.6,
+    "sameIntended": true,
+    "word": 50
+   },
+   "model": {
+    "top": "palette",
+    "meaning": 95.6
+   },
+   "intended": 95.6,
+   "sameIntended": true,
+   "runIntended": [
+    96.7,
+    100,
+    90
+   ]
+  },
+  {
+   "name": "paperclip",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown next to a screenshot or file you attached to your prompt.",
+   "names": {
+    "pants": 30,
+    "shorts": 15,
+    "trousers": 8,
+    "jeans": 10,
+    "shirt": 5,
+    "dress": 3,
+    "bag": 4,
+    "trash": 8,
+    "underwear": 1,
+    "garbage": 2,
+    "clothes": 3,
+    "file": 1
+   },
+   "runs": [
+    {
+     "pants": 9,
+     "shorts": 5,
+     "trousers": 3,
+     "jeans": 3,
+     "shirt": 3,
+     "dress": 2,
+     "bag": 2,
+     "trash": 2,
+     "underwear": 1
+    },
+    {
+     "pants": 9,
+     "trash": 6,
+     "shorts": 4,
+     "jeans": 3,
+     "trousers": 2,
+     "bag": 2,
+     "garbage": 2,
+     "dress": 1,
+     "clothes": 1
+    },
+    {
+     "pants": 12,
+     "shorts": 6,
+     "jeans": 4,
+     "trousers": 3,
+     "clothes": 2,
+     "shirt": 2,
+     "file": 1
+    }
+   ],
+   "score": {
+    "top": "pants",
+    "meaning": 53.3,
+    "intended": 0,
+    "agree": 53.3,
+    "sameIntended": false,
+    "word": 33.3
+   },
+   "model": {
+    "top": "pants",
+    "meaning": 53.3
+   },
+   "intended": 0,
+   "sameIntended": false,
+   "runIntended": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "pen",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside a file the assistant just modified in your project.",
+   "names": {
+    "pencil": 56,
+    "sword": 7,
+    "crayon": 5,
+    "marker": 4,
+    "stick": 1,
+    "pen": 7,
+    "edit": 7,
+    "brush": 2,
+    "highlighter": 1
+   },
+   "runs": [
+    {
+     "pencil": 21,
+     "sword": 4,
+     "crayon": 2,
+     "marker": 2,
+     "stick": 1
+    },
+    {
+     "pencil": 18,
+     "pen": 4,
+     "edit": 3,
+     "crayon": 2,
+     "brush": 1,
+     "sword": 1,
+     "marker": 1
+    },
+    {
+     "pencil": 17,
+     "edit": 4,
+     "pen": 3,
+     "sword": 2,
+     "crayon": 1,
+     "marker": 1,
+     "highlighter": 1,
+     "brush": 1
+    }
+   ],
+   "score": {
+    "top": "pencil",
+    "meaning": 62.2,
+    "intended": 83.3,
+    "agree": 83.3,
+    "sameIntended": true,
+    "word": 62.2
+   },
+   "model": {
+    "top": "pencil",
+    "meaning": 83.3
+   },
+   "intended": 83.3,
+   "sameIntended": true,
+   "runIntended": [
+    76.7,
+    86.7,
+    86.7
+   ]
+  },
+  {
+   "name": "people",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown in the shared workspace view listing everyone on your organization's account.",
+   "names": {
+    "twins": 15,
+    "two people": 4,
+    "minecraft": 7,
+    "steve": 7,
+    "brothers": 4,
+    "boys": 7,
+    "kids": 5,
+    "avatars": 5,
+    "orange and blue": 2,
+    "characters": 9,
+    "person": 6,
+    "avatar": 5,
+    "guys": 2,
+    "villagers": 4,
+    "men": 3,
+    "people": 3,
+    "users": 2,
+    "friends": 2,
+    "players": 2
+   },
+   "runs": [
+    {
+     "Twins": 6,
+     "Two people": 4,
+     "Minecraft": 4,
+     "Steve": 3,
+     "Brothers": 3,
+     "Boys": 2,
+     "Kids": 2,
+     "Avatars": 2,
+     "Orange and blue": 2,
+     "Characters": 2
+    },
+    {
+     "Person": 6,
+     "Avatar": 5,
+     "Steve": 4,
+     "Twins": 3,
+     "Characters": 3,
+     "Boys": 2,
+     "Guys": 2,
+     "Villagers": 2,
+     "Men": 2,
+     "Kids": 1
+    },
+    {
+     "Twins": 6,
+     "Characters": 4,
+     "Avatars": 3,
+     "People": 3,
+     "Boys": 3,
+     "Minecraft": 3,
+     "Villagers": 2,
+     "Users": 2,
+     "Friends": 2,
+     "Kids": 2,
+     "Players": 2,
+     "Brothers": 1,
+     "Men": 1
+    }
+   ],
+   "score": {
+    "top": "twins",
+    "meaning": 16,
+    "intended": 83,
+    "agree": 83,
+    "sameIntended": true,
+    "word": 16
+   },
+   "model": {
+    "top": "twins",
+    "meaning": 83
+   },
+   "intended": 83,
+   "sameIntended": true,
+   "runIntended": [
+    70,
+    86.7,
+    91.2
+   ]
+  },
+  {
+   "name": "percent",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown next to the context window usage indicator in the status bar.",
+   "names": {
+    "percent": 45,
+    "percentage": 17,
+    "modulo": 5,
+    "divide": 2,
+    "discount": 4,
+    "slash": 1,
+    "percent sign": 7,
+    "usage": 4,
+    "context": 2,
+    "plus": 3
+   },
+   "runs": [
+    {
+     "percent": 17,
+     "percentage": 5,
+     "modulo": 3,
+     "divide": 2,
+     "discount": 2,
+     "slash": 1
+    },
+    {
+     "percent": 14,
+     "percentage": 6,
+     "percent sign": 4,
+     "usage": 2,
+     "context": 2,
+     "modulo": 1,
+     "plus": 1
+    },
+    {
+     "percent": 14,
+     "percentage": 6,
+     "percent sign": 3,
+     "discount": 2,
+     "usage": 2,
+     "plus": 2,
+     "modulo": 1
+    }
+   ],
+   "score": {
+    "top": "percent",
+    "meaning": 76.7,
+    "intended": 86.7,
+    "agree": 86.7,
+    "sameIntended": true,
+    "word": 50
+   },
+   "model": {
+    "top": "percent",
+    "meaning": 86.7
+   },
+   "intended": 86.7,
+   "sameIntended": true,
+   "runIntended": [
+    90,
+    83.3,
+    86.7
+   ]
+  },
+  {
+   "name": "person",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside your own messages in the conversation history.",
+   "names": {
+    "person": 21,
+    "man": 23,
+    "avatar": 12,
+    "user": 12,
+    "boy": 8,
+    "guy": 7,
+    "developer": 3,
+    "pixel man": 2,
+    "kid": 1,
+    "default": 1
+   },
+   "runs": [
+    {
+     "person": 9,
+     "man": 5,
+     "avatar": 4,
+     "user": 4,
+     "boy": 3,
+     "guy": 2,
+     "developer": 2,
+     "pixel man": 1
+    },
+    {
+     "Man": 9,
+     "Person": 6,
+     "Avatar": 4,
+     "User": 3,
+     "Boy": 3,
+     "Guy": 2,
+     "Kid": 1,
+     "Developer": 1,
+     "Pixel man": 1
+    },
+    {
+     "man": 9,
+     "person": 6,
+     "user": 5,
+     "avatar": 4,
+     "guy": 3,
+     "boy": 2,
+     "default": 1
+    }
+   ],
+   "score": {
+    "top": "man",
+    "meaning": 56.7,
+    "intended": 98.9,
+    "agree": 98.9,
+    "sameIntended": true,
+    "word": 25.6
+   },
+   "model": {
+    "top": "man",
+    "meaning": 98.9
+   },
+   "intended": 98.9,
+   "sameIntended": true,
+   "runIntended": [
+    100,
+    100,
+    96.7
+   ]
+  },
+  {
+   "name": "phone",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown in settings when connecting the session to a mobile companion app.",
+   "names": {
+    "phone": 38,
+    "mobile": 20,
+    "smartphone": 14,
+    "document": 4,
+    "menu": 5,
+    "device": 3,
+    "remote": 2,
+    "battery": 2,
+    "list": 1,
+    "server": 1
+   },
+   "runs": [
+    {
+     "phone": 14,
+     "mobile": 6,
+     "smartphone": 4,
+     "document": 3,
+     "menu": 2,
+     "device": 1
+    },
+    {
+     "Phone": 12,
+     "Mobile": 8,
+     "Smartphone": 5,
+     "Remote": 2,
+     "Menu": 2,
+     "Document": 1
+    },
+    {
+     "phone": 12,
+     "mobile": 6,
+     "smartphone": 5,
+     "battery": 2,
+     "device": 2,
+     "menu": 1,
+     "list": 1,
+     "server": 1
+    }
+   ],
+   "score": {
+    "top": "phone",
+    "meaning": 80,
+    "intended": 83.3,
+    "agree": 83.3,
+    "sameIntended": true,
+    "word": 42.2
+   },
+   "model": {
+    "top": "phone",
+    "meaning": 83.3
+   },
+   "intended": 83.3,
+   "sameIntended": true,
+   "runIntended": [
+    83.3,
+    83.3,
+    83.3
+   ]
+  },
+  {
+   "name": "pie",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown in the usage dashboard breaking down tokens by category.",
+   "names": {
+    "windows": 32,
+    "microsoft": 9,
+    "pinwheel": 11,
+    "pie": 2,
+    "circle": 6,
+    "logo": 6,
+    "quadrants": 2,
+    "clover": 2,
+    "pie chart": 9,
+    "ball": 2,
+    "flower": 1,
+    "color wheel": 4,
+    "sun": 1,
+    "beach ball": 2,
+    "google": 1
+   },
+   "runs": [
+    {
+     "Windows": 14,
+     "Microsoft": 4,
+     "Pinwheel": 3,
+     "Pie": 2,
+     "Circle": 2,
+     "Logo": 2,
+     "Quadrants": 2,
+     "Clover": 1
+    },
+    {
+     "Windows": 9,
+     "Microsoft": 5,
+     "Pinwheel": 4,
+     "Pie chart": 3,
+     "Ball": 2,
+     "Circle": 2,
+     "Logo": 2,
+     "Flower": 1,
+     "Color wheel": 1,
+     "Sun": 1
+    },
+    {
+     "Windows": 9,
+     "Pie chart": 6,
+     "Pinwheel": 4,
+     "Color wheel": 3,
+     "Circle": 2,
+     "Beach ball": 2,
+     "Logo": 2,
+     "Google": 1,
+     "Clover": 1
+    }
+   ],
+   "score": {
+    "top": "windows",
+    "meaning": 35.6,
+    "intended": 12.2,
+    "agree": 35.6,
+    "sameIntended": false,
+    "word": 35.6
+   },
+   "model": {
+    "top": "windows",
+    "meaning": 35.6
+   },
+   "intended": 12.2,
+   "sameIntended": false,
+   "runIntended": [
+    6.7,
+    10,
+    20
+   ]
+  },
+  {
+   "name": "pin",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside the current working directory shown at session start.",
+   "names": {
+    "map pin": 30,
+    "location": 21,
+    "pin": 12,
+    "marker": 10,
+    "location pin": 5,
+    "gps": 5,
+    "map marker": 2,
+    "red pin": 1,
+    "target": 3,
+    "balloon": 1
+   },
+   "runs": [
+    {
+     "map pin": 9,
+     "location": 7,
+     "pin": 4,
+     "marker": 3,
+     "location pin": 2,
+     "gps": 2,
+     "map marker": 1,
+     "red pin": 1,
+     "target": 1
+    },
+    {
+     "map pin": 12,
+     "location": 8,
+     "pin": 4,
+     "marker": 3,
+     "map marker": 1,
+     "target": 1,
+     "gps": 1
+    },
+    {
+     "Map pin": 9,
+     "Location": 6,
+     "Pin": 4,
+     "Marker": 4,
+     "Location pin": 3,
+     "GPS": 2,
+     "Target": 1,
+     "Balloon": 1
+    }
+   ],
+   "score": {
+    "top": "map pin",
+    "meaning": 90,
+    "intended": 95.6,
+    "agree": 95.6,
+    "sameIntended": true,
+    "word": 33.3
+   },
+   "model": {
+    "top": "map pin",
+    "meaning": 95.6
+   },
+   "intended": 95.6,
+   "sameIntended": true,
+   "runIntended": [
+    96.7,
+    96.7,
+    93.3
+   ]
+  },
+  {
+   "name": "play",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown on a button to execute the test command the assistant proposed.",
+   "names": {
+    "play": 42,
+    "triangle": 18,
+    "arrow": 14,
+    "run": 7,
+    "right arrow": 2,
+    "fast forward": 2,
+    "megaphone": 2,
+    "pointer": 2,
+    "chevron": 1
+   },
+   "runs": [
+    {
+     "play": 14,
+     "triangle": 6,
+     "arrow": 5,
+     "run": 2,
+     "right arrow": 1,
+     "fast forward": 1,
+     "megaphone": 1
+    },
+    {
+     "play": 14,
+     "triangle": 6,
+     "arrow": 4,
+     "run": 3,
+     "megaphone": 1,
+     "fast forward": 1,
+     "pointer": 1
+    },
+    {
+     "play": 14,
+     "triangle": 6,
+     "arrow": 5,
+     "run": 2,
+     "right arrow": 1,
+     "pointer": 1,
+     "chevron": 1
+    }
+   ],
+   "score": {
+    "top": "play",
+    "meaning": 74.4,
+    "intended": 92.2,
+    "agree": 92.2,
+    "sameIntended": true,
+    "word": 46.7
+   },
+   "model": {
+    "top": "play",
+    "meaning": 92.2
+   },
+   "intended": 92.2,
+   "sameIntended": true,
+   "runIntended": [
+    93.3,
+    90,
+    93.3
+   ]
+  },
+  {
+   "name": "plug",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown next to the list of connected MCP servers in settings.",
+   "names": {
+    "plug": 45,
+    "power plug": 13,
+    "adapter": 9,
+    "connector": 9,
+    "electric plug": 5,
+    "charger": 2,
+    "funnel": 2,
+    "socket": 3,
+    "outlet": 1,
+    "usb": 1
+   },
+   "runs": [
+    {
+     "plug": 14,
+     "power plug": 5,
+     "adapter": 4,
+     "connector": 3,
+     "electric plug": 2,
+     "charger": 2
+    },
+    {
+     "plug": 17,
+     "power plug": 4,
+     "connector": 3,
+     "adapter": 2,
+     "funnel": 2,
+     "electric plug": 1,
+     "socket": 1
+    },
+    {
+     "plug": 14,
+     "power plug": 4,
+     "connector": 3,
+     "adapter": 3,
+     "electric plug": 2,
+     "socket": 2,
+     "outlet": 1,
+     "usb": 1
+    }
+   ],
+   "score": {
+    "top": "plug",
+    "meaning": 70,
+    "intended": 97.8,
+    "agree": 97.8,
+    "sameIntended": true,
+    "word": 50
+   },
+   "model": {
+    "top": "plug",
+    "meaning": 97.8
+   },
+   "intended": 97.8,
+   "sameIntended": true,
+   "runIntended": [
+    100,
+    93.3,
+    100
+   ]
+  },
+  {
+   "name": "plus",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown on a button to start a fresh conversation session.",
+   "names": {
+    "plus": 37,
+    "add": 20,
+    "new": 14,
+    "plus circle": 6,
+    "cross": 2,
+    "green plus": 6,
+    "plus sign": 2,
+    "create": 2,
+    "new session": 1
+   },
+   "runs": [
+    {
+     "plus": 12,
+     "add": 8,
+     "new": 5,
+     "plus circle": 3,
+     "cross": 1,
+     "green plus": 1
+    },
+    {
+     "plus": 14,
+     "add": 6,
+     "new": 4,
+     "green plus": 3,
+     "plus sign": 2,
+     "cross": 1
+    },
+    {
+     "plus": 11,
+     "add": 6,
+     "new": 5,
+     "plus circle": 3,
+     "create": 2,
+     "green plus": 2,
+     "new session": 1
+    }
+   ],
+   "score": {
+    "top": "plus",
+    "meaning": 72.2,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 41.1
+   },
+   "model": {
+    "top": "plus",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true,
+   "runIntended": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "name": "podium",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown on the benchmark results screen comparing top-scoring solutions.",
+   "names": {
+    "trophy": 62,
+    "award": 9,
+    "cup": 7,
+    "winner": 5,
+    "gold trophy": 4,
+    "medal": 1,
+    "champion": 1,
+    "prize": 1
+   },
+   "runs": [
+    {
+     "trophy": 22,
+     "award": 3,
+     "cup": 2,
+     "winner": 2,
+     "gold trophy": 1
+    },
+    {
+     "trophy": 22,
+     "gold trophy": 3,
+     "award": 2,
+     "cup": 2,
+     "winner": 1
+    },
+    {
+     "Trophy": 18,
+     "Award": 4,
+     "Cup": 3,
+     "Winner": 2,
+     "Medal": 1,
+     "Champion": 1,
+     "Prize": 1
+    }
+   ],
+   "score": {
+    "top": "trophy",
+    "meaning": 92.2,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 68.9
+   },
+   "model": {
+    "top": "trophy",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true,
+   "runIntended": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "name": "printer",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown in the export menu when saving the conversation transcript to paper.",
+   "names": {
+    "printer": 58,
+    "print": 13,
+    "fax": 8,
+    "paper": 3,
+    "scanner": 3,
+    "copier": 2,
+    "machine": 1,
+    "document": 1,
+    "output": 1
+   },
+   "runs": [
+    {
+     "printer": 22,
+     "print": 4,
+     "fax": 2,
+     "paper": 1,
+     "scanner": 1
+    },
+    {
+     "printer": 18,
+     "print": 4,
+     "fax": 3,
+     "copier": 2,
+     "scanner": 1,
+     "machine": 1,
+     "document": 1
+    },
+    {
+     "printer": 18,
+     "print": 5,
+     "fax": 3,
+     "paper": 2,
+     "output": 1,
+     "scanner": 1
+    }
+   ],
+   "score": {
+    "top": "printer",
+    "meaning": 78.9,
+    "intended": 81.1,
+    "agree": 81.1,
+    "sameIntended": true,
+    "word": 64.4
+   },
+   "model": {
+    "top": "printer",
+    "meaning": 81.1
+   },
+   "intended": 81.1,
+   "sameIntended": true,
+   "runIntended": [
+    86.7,
+    80,
+    76.7
+   ]
+  },
+  {
+   "name": "puzzle",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown in the extensions list showing installed MCP add-ons.",
+   "names": {
+    "puzzle piece": 36,
+    "puzzle": 20,
+    "plugin": 4,
+    "extension": 4,
+    "tetris": 4,
+    "blob": 5,
+    "lego": 2,
+    "ghost": 3,
+    "plug": 7,
+    "cross": 2,
+    "monster": 2,
+    "tree": 1
+   },
+   "runs": [
+    {
+     "puzzle piece": 12,
+     "puzzle": 6,
+     "plugin": 4,
+     "extension": 2,
+     "tetris": 2,
+     "blob": 2,
+     "lego": 1,
+     "ghost": 1
+    },
+    {
+     "puzzle piece": 12,
+     "puzzle": 6,
+     "plug": 4,
+     "extension": 2,
+     "tetris": 2,
+     "lego": 1,
+     "blob": 1,
+     "ghost": 1,
+     "cross": 1
+    },
+    {
+     "puzzle piece": 12,
+     "puzzle": 8,
+     "plug": 3,
+     "blob": 2,
+     "monster": 2,
+     "ghost": 1,
+     "tree": 1,
+     "cross": 1
+    }
+   ],
+   "score": {
+    "top": "puzzle piece",
+    "meaning": 62.2,
+    "intended": 75.6,
+    "agree": 75.6,
+    "sameIntended": true,
+    "word": 40
+   },
+   "model": {
+    "top": "puzzle piece",
+    "meaning": 75.6
+   },
+   "intended": 75.6,
+   "sameIntended": true,
+   "runIntended": [
+    86.7,
+    73.3,
+    66.7
+   ]
+  },
+  {
+   "name": "question",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown next to the slash command that shows available commands and tips.",
+   "names": {
+    "question mark": 39,
+    "help": 24,
+    "question": 10,
+    "info": 7,
+    "tips": 3,
+    "faq": 4,
+    "tooltip": 1,
+    "question circle": 2
+   },
+   "runs": [
+    {
+     "Question mark": 12,
+     "Help": 8,
+     "Question": 4,
+     "Info": 3,
+     "Tips": 2,
+     "FAQ": 1
+    },
+    {
+     "question mark": 13,
+     "help": 8,
+     "question": 3,
+     "info": 2,
+     "faq": 2,
+     "tooltip": 1,
+     "question circle": 1
+    },
+    {
+     "question mark": 14,
+     "help": 8,
+     "question": 3,
+     "info": 2,
+     "faq": 1,
+     "question circle": 1,
+     "tips": 1
+    }
+   ],
+   "score": {
+    "top": "question mark",
+    "meaning": 54.4,
+    "intended": 87.8,
+    "agree": 87.8,
+    "sameIntended": true,
+    "word": 43.3
+   },
+   "model": {
+    "top": "question mark",
+    "meaning": 87.8
+   },
+   "intended": 87.8,
+   "sameIntended": true,
+   "runIntended": [
+    83.3,
+    90,
+    90
+   ]
+  },
+  {
+   "name": "receipt",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown in the billing page listing past charges for your subscription.",
+   "names": {
+    "receipt": 39,
+    "invoice": 18,
+    "document": 10,
+    "bill": 9,
+    "file": 6,
+    "statement": 3,
+    "text": 1,
+    "payment": 2,
+    "paper": 2
+   },
+   "runs": [
+    {
+     "receipt": 11,
+     "invoice": 7,
+     "document": 4,
+     "bill": 3,
+     "file": 2,
+     "statement": 2,
+     "text": 1
+    },
+    {
+     "receipt": 14,
+     "invoice": 5,
+     "bill": 3,
+     "document": 3,
+     "file": 2,
+     "payment": 2,
+     "paper": 1
+    },
+    {
+     "receipt": 14,
+     "invoice": 6,
+     "document": 3,
+     "bill": 3,
+     "file": 2,
+     "paper": 1,
+     "statement": 1
+    }
+   ],
+   "score": {
+    "top": "receipt",
+    "meaning": 43.3,
+    "intended": 78.9,
+    "agree": 78.9,
+    "sameIntended": true,
+    "word": 43.3
+   },
+   "model": {
+    "top": "receipt",
+    "meaning": 78.9
+   },
+   "intended": 78.9,
+   "sameIntended": true,
+   "runIntended": [
+    76.7,
+    80,
+    80
+   ]
+  },
+  {
+   "name": "rocket",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside the deploy step after the build finishes successfully.",
+   "names": {
+    "rocket": 58,
+    "spaceship": 13,
+    "launch": 7,
+    "shuttle": 3,
+    "deploy": 2,
+    "ship": 3,
+    "rocket ship": 2,
+    "missile": 2
+   },
+   "runs": [
+    {
+     "rocket": 18,
+     "spaceship": 5,
+     "launch": 3,
+     "shuttle": 2,
+     "deploy": 1,
+     "ship": 1
+    },
+    {
+     "rocket": 18,
+     "spaceship": 4,
+     "launch": 3,
+     "rocket ship": 2,
+     "missile": 1,
+     "shuttle": 1,
+     "deploy": 1
+    },
+    {
+     "rocket": 22,
+     "spaceship": 4,
+     "ship": 2,
+     "launch": 1,
+     "missile": 1
+    }
+   ],
+   "score": {
+    "top": "rocket",
+    "meaning": 66.7,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 64.4
+   },
+   "model": {
+    "top": "rocket",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true,
+   "runIntended": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "name": "ruler",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown in the editor settings for line length and indentation width.",
+   "names": {
+    "ruler": 47,
+    "measure": 11,
+    "tape measure": 3,
+    "scale": 2,
+    "indent": 9,
+    "comb": 2,
+    "line length": 4,
+    "bars": 1,
+    "tabs": 4,
+    "guide": 1,
+    "width": 3,
+    "tab": 1,
+    "length": 1,
+    "tape": 1
+   },
+   "runs": [
+    {
+     "ruler": 14,
+     "measure": 5,
+     "tape measure": 3,
+     "scale": 2,
+     "indent": 2,
+     "comb": 2,
+     "line length": 1,
+     "bars": 1
+    },
+    {
+     "ruler": 15,
+     "indent": 5,
+     "tabs": 4,
+     "line length": 3,
+     "measure": 2,
+     "guide": 1
+    },
+    {
+     "ruler": 18,
+     "measure": 4,
+     "width": 3,
+     "indent": 2,
+     "tab": 1,
+     "length": 1,
+     "tape": 1
+    }
+   ],
+   "score": {
+    "top": "ruler",
+    "meaning": 52.2,
+    "intended": 77.8,
+    "agree": 77.8,
+    "sameIntended": true,
+    "word": 52.2
+   },
+   "model": {
+    "top": "ruler",
+    "meaning": 77.8
+   },
+   "intended": 77.8,
+   "sameIntended": true,
+   "runIntended": [
+    76.7,
+    66.7,
+    90
+   ]
+  },
+  {
+   "name": "safe",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown next to the stored API keys section in configuration.",
+   "names": {
+    "safe": 31,
+    "vault": 13,
+    "key": 21,
+    "lock": 13,
+    "secrets": 2,
+    "keychain": 3,
+    "password": 4,
+    "secret": 1,
+    "secure": 2
+   },
+   "runs": [
+    {
+     "safe": 12,
+     "vault": 6,
+     "key": 4,
+     "lock": 3,
+     "secrets": 2,
+     "keychain": 2,
+     "password": 1
+    },
+    {
+     "key": 14,
+     "safe": 6,
+     "lock": 4,
+     "vault": 3,
+     "password": 2,
+     "secret": 1
+    },
+    {
+     "safe": 13,
+     "lock": 6,
+     "vault": 4,
+     "key": 3,
+     "secure": 2,
+     "password": 1,
+     "keychain": 1
+    }
+   ],
+   "score": {
+    "top": "safe",
+    "meaning": 48.9,
+    "intended": 68.9,
+    "agree": 68.9,
+    "sameIntended": true,
+    "word": 34.4
+   },
+   "model": {
+    "top": "safe",
+    "meaning": 68.9
+   },
+   "intended": 68.9,
+   "sameIntended": true,
+   "runIntended": [
+    76.7,
+    46.7,
+    83.3
+   ]
+  },
+  {
+   "name": "scissors",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside a long tool output that was shortened to save context.",
+   "names": {
+    "glasses": 37,
+    "sunglasses": 19,
+    "goggles": 13,
+    "3d glasses": 8,
+    "spectacles": 5,
+    "mask": 4,
+    "crossed swords": 1,
+    "bowtie": 1,
+    "eyes": 1,
+    "binoculars": 1
+   },
+   "runs": [
+    {
+     "glasses": 13,
+     "sunglasses": 5,
+     "goggles": 4,
+     "3D glasses": 2,
+     "spectacles": 2,
+     "mask": 2,
+     "crossed swords": 1,
+     "bowtie": 1
+    },
+    {
+     "glasses": 12,
+     "sunglasses": 8,
+     "goggles": 4,
+     "3d glasses": 3,
+     "spectacles": 1,
+     "eyes": 1,
+     "mask": 1
+    },
+    {
+     "glasses": 12,
+     "sunglasses": 6,
+     "goggles": 5,
+     "3D glasses": 3,
+     "spectacles": 2,
+     "binoculars": 1,
+     "mask": 1
+    }
+   ],
+   "score": {
+    "top": "glasses",
+    "meaning": 46.7,
+    "intended": 0,
+    "agree": 46.7,
+    "sameIntended": false,
+    "word": 41.1
+   },
+   "model": {
+    "top": "glasses",
+    "meaning": 46.7
+   },
+   "intended": 0,
+   "sameIntended": false,
+   "runIntended": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "search",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside a log line when the assistant greps through your codebase.",
+   "names": {
+    "magnifying glass": 46,
+    "search": 23,
+    "magnifier": 8,
+    "zoom": 6,
+    "find": 4,
+    "lens": 3
+   },
+   "runs": [
+    {
+     "magnifying glass": 18,
+     "search": 6,
+     "magnifier": 2,
+     "zoom": 2,
+     "find": 1,
+     "lens": 1
+    },
+    {
+     "magnifying glass": 14,
+     "search": 8,
+     "magnifier": 3,
+     "zoom": 2,
+     "find": 2,
+     "lens": 1
+    },
+    {
+     "magnifying glass": 14,
+     "search": 9,
+     "magnifier": 3,
+     "zoom": 2,
+     "find": 1,
+     "lens": 1
+    }
+   ],
+   "score": {
+    "top": "magnifying glass",
+    "meaning": 96.7,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 51.1
+   },
+   "model": {
+    "top": "magnifying glass",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true,
+   "runIntended": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "name": "send",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown at the right end of the prompt input box.",
+   "names": {
+    "arrow": 42,
+    "right arrow": 15,
+    "send": 16,
+    "submit": 7,
+    "enter": 4,
+    "pointer": 1,
+    "forward": 3,
+    "next": 2
+   },
+   "runs": [
+    {
+     "arrow": 14,
+     "right arrow": 5,
+     "send": 5,
+     "submit": 3,
+     "enter": 2,
+     "pointer": 1
+    },
+    {
+     "arrow": 14,
+     "right arrow": 5,
+     "send": 6,
+     "submit": 2,
+     "forward": 2,
+     "next": 1
+    },
+    {
+     "arrow": 14,
+     "send": 5,
+     "right arrow": 5,
+     "submit": 2,
+     "enter": 2,
+     "next": 1,
+     "forward": 1
+    }
+   ],
+   "score": {
+    "top": "arrow",
+    "meaning": 64.4,
+    "intended": 96.7,
+    "agree": 96.7,
+    "sameIntended": true,
+    "word": 46.7
+   },
+   "model": {
+    "top": "arrow",
+    "meaning": 96.7
+   },
+   "intended": 96.7,
+   "sameIntended": true,
+   "runIntended": [
+    96.7,
+    96.7,
+    96.7
+   ]
+  },
+  {
+   "name": "server",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside the localhost process the assistant started for your app.",
+   "names": {
+    "server": 42,
+    "database": 18,
+    "stack": 7,
+    "rack": 8,
+    "hard drive": 3,
+    "storage": 4,
+    "computer": 3,
+    "servers": 2,
+    "network": 1,
+    "hardware": 1,
+    "drive": 1
+   },
+   "runs": [
+    {
+     "server": 14,
+     "database": 8,
+     "stack": 2,
+     "rack": 3,
+     "hard drive": 1,
+     "storage": 1,
+     "computer": 1
+    },
+    {
+     "Server": 14,
+     "Database": 4,
+     "Rack": 3,
+     "Servers": 2,
+     "Storage": 2,
+     "Stack": 2,
+     "Network": 1,
+     "Computer": 1,
+     "Hardware": 1
+    },
+    {
+     "server": 14,
+     "database": 6,
+     "stack": 3,
+     "rack": 2,
+     "hard drive": 2,
+     "drive": 1,
+     "computer": 1,
+     "storage": 1
+    }
+   ],
+   "score": {
+    "top": "server",
+    "meaning": 48.9,
+    "intended": 74.4,
+    "agree": 74.4,
+    "sameIntended": true,
+    "word": 46.7
+   },
+   "model": {
+    "top": "server",
+    "meaning": 74.4
+   },
+   "intended": 74.4,
+   "sameIntended": true,
+   "runIntended": [
+    70,
+    76.7,
+    76.7
+   ]
+  },
+  {
+   "name": "shield",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown in the permission prompt before the assistant runs a shell command.",
+   "names": {
+    "checkmark": 33,
+    "shield": 25,
+    "check": 11,
+    "verified": 8,
+    "approved": 6,
+    "security": 3,
+    "badge": 3,
+    "done": 1
+   },
+   "runs": [
+    {
+     "checkmark": 12,
+     "shield": 9,
+     "check": 3,
+     "verified": 2,
+     "approved": 2,
+     "security": 1,
+     "badge": 1
+    },
+    {
+     "checkmark": 12,
+     "shield": 8,
+     "check": 4,
+     "verified": 3,
+     "approved": 2,
+     "badge": 1
+    },
+    {
+     "checkmark": 9,
+     "shield": 8,
+     "check": 4,
+     "verified": 3,
+     "security": 2,
+     "approved": 2,
+     "badge": 1,
+     "done": 1
+    }
+   ],
+   "score": {
+    "top": "checkmark",
+    "meaning": 64.4,
+    "intended": 43.3,
+    "agree": 64.4,
+    "sameIntended": false,
+    "word": 36.7
+   },
+   "model": {
+    "top": "checkmark",
+    "meaning": 64.4
+   },
+   "intended": 43.3,
+   "sameIntended": false,
+   "runIntended": [
+    43.3,
+    40,
+    46.7
+   ]
+  },
+  {
+   "name": "shuffle",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown in test runner options that randomize test execution order.",
+   "names": {
+    "shuffle": 33,
+    "random": 18,
+    "noise": 10,
+    "scatter": 11,
+    "dice": 4,
+    "pixels": 6,
+    "static": 4,
+    "dots": 2,
+    "chaos": 2
+   },
+   "runs": [
+    {
+     "shuffle": 12,
+     "random": 6,
+     "noise": 4,
+     "scatter": 3,
+     "dice": 2,
+     "pixels": 2,
+     "static": 1
+    },
+    {
+     "shuffle": 12,
+     "random": 6,
+     "scatter": 4,
+     "noise": 3,
+     "dots": 2,
+     "pixels": 2,
+     "static": 1
+    },
+    {
+     "shuffle": 9,
+     "random": 6,
+     "scatter": 4,
+     "noise": 3,
+     "dice": 2,
+     "static": 2,
+     "chaos": 2,
+     "pixels": 2
+    }
+   ],
+   "score": {
+    "top": "shuffle",
+    "meaning": 56.7,
+    "intended": 61.1,
+    "agree": 61.1,
+    "sameIntended": true,
+    "word": 36.7
+   },
+   "model": {
+    "top": "shuffle",
+    "meaning": 61.1
+   },
+   "intended": 61.1,
+   "sameIntended": true,
+   "runIntended": [
+    66.7,
+    60,
+    56.7
+   ]
+  },
+  {
+   "name": "skull",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside a process that crashed or was forcibly killed.",
+   "names": {
+    "skull": 64,
+    "ghost": 6,
+    "alien": 4,
+    "death": 7,
+    "robot": 3,
+    "monster": 1,
+    "crash": 2,
+    "dead": 2,
+    "danger": 1
+   },
+   "runs": [
+    {
+     "skull": 22,
+     "ghost": 3,
+     "alien": 2,
+     "death": 1,
+     "robot": 1,
+     "monster": 1
+    },
+    {
+     "skull": 22,
+     "death": 3,
+     "ghost": 2,
+     "robot": 1,
+     "alien": 1,
+     "crash": 1
+    },
+    {
+     "skull": 20,
+     "death": 3,
+     "dead": 2,
+     "alien": 1,
+     "ghost": 1,
+     "robot": 1,
+     "danger": 1,
+     "crash": 1
+    }
+   ],
+   "score": {
+    "top": "skull",
+    "meaning": 71.1,
+    "intended": 82.2,
+    "agree": 82.2,
+    "sameIntended": true,
+    "word": 71.1
+   },
+   "model": {
+    "top": "skull",
+    "meaning": 82.2
+   },
+   "intended": 82.2,
+   "sameIntended": true,
+   "runIntended": [
+    76.7,
+    83.3,
+    86.7
+   ]
+  },
+  {
+   "name": "sliders",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown at the top of the settings panel for adjusting preferences.",
+   "names": {
+    "sliders": 40,
+    "settings": 18,
+    "slider": 11,
+    "filter": 7,
+    "equalizer": 8,
+    "controls": 3,
+    "adjust": 2,
+    "options": 1
+   },
+   "runs": [
+    {
+     "sliders": 14,
+     "settings": 6,
+     "slider": 4,
+     "filter": 3,
+     "equalizer": 2,
+     "controls": 1
+    },
+    {
+     "sliders": 12,
+     "settings": 6,
+     "slider": 3,
+     "equalizer": 3,
+     "filter": 2,
+     "adjust": 2,
+     "controls": 1,
+     "options": 1
+    },
+    {
+     "sliders": 14,
+     "settings": 6,
+     "slider": 4,
+     "equalizer": 3,
+     "filter": 2,
+     "controls": 1
+    }
+   ],
+   "score": {
+    "top": "sliders",
+    "meaning": 65.6,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 44.4
+   },
+   "model": {
+    "top": "sliders",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true,
+   "runIntended": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "name": "snowflake",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown next to a dependency version locked so it never updates.",
+   "names": {
+    "snowflake": 21,
+    "asterisk": 25,
+    "star": 15,
+    "sun": 7,
+    "sparkle": 7,
+    "flower": 5,
+    "burst": 6,
+    "gear": 2,
+    "splat": 1,
+    "spark": 1
+   },
+   "runs": [
+    {
+     "snowflake": 9,
+     "asterisk": 7,
+     "star": 5,
+     "sun": 3,
+     "sparkle": 2,
+     "flower": 2,
+     "burst": 2
+    },
+    {
+     "asterisk": 9,
+     "snowflake": 6,
+     "star": 5,
+     "sun": 3,
+     "sparkle": 2,
+     "burst": 2,
+     "flower": 1,
+     "gear": 1,
+     "splat": 1
+    },
+    {
+     "asterisk": 9,
+     "snowflake": 6,
+     "star": 5,
+     "sparkle": 3,
+     "burst": 2,
+     "flower": 2,
+     "spark": 1,
+     "sun": 1,
+     "gear": 1
+    }
+   ],
+   "score": {
+    "top": "asterisk",
+    "meaning": 28.9,
+    "intended": 23.3,
+    "agree": 28.9,
+    "sameIntended": false,
+    "word": 27.8
+   },
+   "model": {
+    "top": "asterisk",
+    "meaning": 28.9
+   },
+   "intended": 23.3,
+   "sameIntended": false,
+   "runIntended": [
+    30,
+    20,
+    20
+   ]
+  },
+  {
+   "name": "sort",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown at the column header of the file list in the sidebar.",
+   "names": {
+    "download": 18,
+    "arrow down": 5,
+    "sort": 20,
+    "import": 3,
+    "database": 6,
+    "filter": 8,
+    "stack": 6,
+    "down": 3,
+    "arrow": 9,
+    "layers": 2,
+    "list": 4,
+    "file": 1,
+    "down arrow": 3,
+    "menu": 2
+   },
+   "runs": [
+    {
+     "download": 9,
+     "arrow down": 5,
+     "sort": 4,
+     "import": 3,
+     "database": 3,
+     "filter": 2,
+     "stack": 2,
+     "down": 2
+    },
+    {
+     "sort": 7,
+     "download": 5,
+     "arrow": 4,
+     "filter": 3,
+     "database": 3,
+     "stack": 2,
+     "layers": 2,
+     "list": 2,
+     "file": 1,
+     "down": 1
+    },
+    {
+     "sort": 9,
+     "arrow": 5,
+     "download": 4,
+     "down arrow": 3,
+     "filter": 3,
+     "list": 2,
+     "stack": 2,
+     "menu": 2
+    }
+   ],
+   "score": {
+    "top": "sort",
+    "meaning": 22.2,
+    "intended": 31.1,
+    "agree": 31.1,
+    "sameIntended": true,
+    "word": 22.2
+   },
+   "model": {
+    "top": "sort",
+    "meaning": 31.1
+   },
+   "intended": 31.1,
+   "sameIntended": true,
+   "runIntended": [
+    30,
+    23.3,
+    40
+   ]
+  },
+  {
+   "name": "speaker",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown in settings for the chime when a long task finishes.",
+   "names": {
+    "speaker": 36,
+    "sound": 16,
+    "volume": 16,
+    "audio": 9,
+    "unmute": 2,
+    "notification": 4,
+    "bell": 1,
+    "megaphone": 2,
+    "mute": 3,
+    "chime": 1
+   },
+   "runs": [
+    {
+     "speaker": 12,
+     "sound": 6,
+     "volume": 5,
+     "audio": 3,
+     "unmute": 2,
+     "notification": 1,
+     "bell": 1
+    },
+    {
+     "speaker": 12,
+     "volume": 6,
+     "sound": 4,
+     "audio": 3,
+     "megaphone": 2,
+     "notification": 2,
+     "mute": 1
+    },
+    {
+     "speaker": 12,
+     "sound": 6,
+     "volume": 5,
+     "audio": 3,
+     "mute": 2,
+     "chime": 1,
+     "notification": 1
+    }
+   ],
+   "score": {
+    "top": "speaker",
+    "meaning": 85.6,
+    "intended": 91.1,
+    "agree": 91.1,
+    "sameIntended": true,
+    "word": 40
+   },
+   "model": {
+    "top": "speaker",
+    "meaning": 91.1
+   },
+   "intended": 91.1,
+   "sameIntended": true,
+   "runIntended": [
+    93.3,
+    86.7,
+    93.3
+   ]
+  },
+  {
+   "name": "spider",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside the debugger panel while hunting a failing test.",
+   "names": {
+    "bug": 51,
+    "spider": 19,
+    "beetle": 7,
+    "virus": 4,
+    "alien": 4,
+    "insect": 4,
+    "glitch": 1
+   },
+   "runs": [
+    {
+     "bug": 19,
+     "spider": 6,
+     "beetle": 2,
+     "virus": 2,
+     "alien": 1
+    },
+    {
+     "bug": 18,
+     "spider": 6,
+     "beetle": 2,
+     "alien": 2,
+     "insect": 2
+    },
+    {
+     "bug": 14,
+     "spider": 7,
+     "beetle": 3,
+     "insect": 2,
+     "virus": 2,
+     "alien": 1,
+     "glitch": 1
+    }
+   ],
+   "score": {
+    "top": "bug",
+    "meaning": 56.7,
+    "intended": 82.2,
+    "agree": 82.2,
+    "sameIntended": true,
+    "word": 56.7
+   },
+   "model": {
+    "top": "bug",
+    "meaning": 82.2
+   },
+   "intended": 82.2,
+   "sameIntended": true,
+   "runIntended": [
+    83.3,
+    86.7,
+    76.7
+   ]
+  },
+  {
+   "name": "stamp",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside a pull request after a reviewer formally approves the AI's changes.",
+   "names": {
+    "stamp": 28,
+    "gavel": 11,
+    "cake": 15,
+    "trophy": 8,
+    "hammer": 6,
+    "bell": 8,
+    "approval stamp": 2,
+    "seal": 2,
+    "mushroom": 4,
+    "lamp": 3,
+    "button": 1,
+    "pedestal": 2
+   },
+   "runs": [
+    {
+     "stamp": 9,
+     "gavel": 5,
+     "cake": 4,
+     "trophy": 3,
+     "hammer": 3,
+     "bell": 2,
+     "approval stamp": 2,
+     "seal": 2
+    },
+    {
+     "stamp": 12,
+     "cake": 6,
+     "gavel": 3,
+     "bell": 2,
+     "mushroom": 2,
+     "trophy": 2,
+     "hammer": 1,
+     "lamp": 1,
+     "button": 1
+    },
+    {
+     "stamp": 7,
+     "cake": 5,
+     "bell": 4,
+     "trophy": 3,
+     "gavel": 3,
+     "mushroom": 2,
+     "lamp": 2,
+     "hammer": 2,
+     "pedestal": 2
+    }
+   ],
+   "score": {
+    "top": "stamp",
+    "meaning": 35.6,
+    "intended": 35.6,
+    "agree": 35.6,
+    "sameIntended": true,
+    "word": 31.1
+   },
+   "model": {
+    "top": "stamp",
+    "meaning": 35.6
+   },
+   "intended": 35.6,
+   "sameIntended": true,
+   "runIntended": [
+    43.3,
+    40,
+    23.3
+   ]
+  },
+  {
+   "name": "star",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown next to a repository you marked as a favorite in the project list.",
+   "names": {
+    "star": 66,
+    "gold star": 7,
+    "favorite": 9,
+    "bookmark": 4,
+    "sun": 1,
+    "yellow star": 3
+   },
+   "runs": [
+    {
+     "star": 22,
+     "gold star": 3,
+     "favorite": 2,
+     "bookmark": 2,
+     "sun": 1
+    },
+    {
+     "star": 22,
+     "favorite": 3,
+     "gold star": 2,
+     "yellow star": 2,
+     "bookmark": 1
+    },
+    {
+     "star": 22,
+     "favorite": 4,
+     "gold star": 2,
+     "bookmark": 1,
+     "yellow star": 1
+    }
+   ],
+   "score": {
+    "top": "star",
+    "meaning": 94.4,
+    "intended": 94.4,
+    "agree": 94.4,
+    "sameIntended": true,
+    "word": 73.3
+   },
+   "model": {
+    "top": "star",
+    "meaning": 94.4
+   },
+   "intended": 94.4,
+   "sameIntended": true,
+   "runIntended": [
+    90,
+    96.7,
+    96.7
+   ]
+  },
+  {
+   "name": "stop",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown in a message when the AI hits its usage cap and cannot continue.",
+   "names": {
+    "stop": 27,
+    "no entry": 25,
+    "do not enter": 6,
+    "error": 6,
+    "prohibited": 4,
+    "forbidden": 3,
+    "blocked": 3,
+    "minus": 2,
+    "stop sign": 12,
+    "block": 1,
+    "limit reached": 1
+   },
+   "runs": [
+    {
+     "Stop": 12,
+     "No entry": 8,
+     "Do not enter": 3,
+     "Error": 2,
+     "Prohibited": 2,
+     "Forbidden": 1,
+     "Blocked": 1,
+     "Minus": 1
+    },
+    {
+     "Stop sign": 12,
+     "No entry": 9,
+     "Stop": 3,
+     "Prohibited": 2,
+     "Error": 2,
+     "Block": 1,
+     "Forbidden": 1
+    },
+    {
+     "Stop": 12,
+     "No entry": 8,
+     "Do not enter": 3,
+     "Error": 2,
+     "Blocked": 2,
+     "Minus": 1,
+     "Forbidden": 1,
+     "Limit reached": 1
+    }
+   ],
+   "score": {
+    "top": "stop",
+    "meaning": 43.3,
+    "intended": 91.1,
+    "agree": 91.1,
+    "sameIntended": true,
+    "word": 30
+   },
+   "model": {
+    "top": "stop",
+    "meaning": 91.1
+   },
+   "intended": 91.1,
+   "sameIntended": true,
+   "runIntended": [
+    90,
+    93.3,
+    90
+   ]
+  },
+  {
+   "name": "stopwatch",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside a benchmark result showing how long a function took to run.",
+   "names": {
+    "stopwatch": 44,
+    "timer": 24,
+    "clock": 12,
+    "alarm": 4,
+    "hourglass": 1,
+    "watch": 4,
+    "time": 1
+   },
+   "runs": [
+    {
+     "stopwatch": 16,
+     "timer": 8,
+     "clock": 3,
+     "alarm": 2,
+     "hourglass": 1
+    },
+    {
+     "stopwatch": 14,
+     "timer": 8,
+     "clock": 4,
+     "watch": 2,
+     "alarm": 1,
+     "time": 1
+    },
+    {
+     "stopwatch": 14,
+     "timer": 8,
+     "clock": 5,
+     "watch": 2,
+     "alarm": 1
+    }
+   ],
+   "score": {
+    "top": "stopwatch",
+    "meaning": 75.6,
+    "intended": 94.4,
+    "agree": 94.4,
+    "sameIntended": true,
+    "word": 48.9
+   },
+   "model": {
+    "top": "stopwatch",
+    "meaning": 94.4
+   },
+   "intended": 94.4,
+   "sameIntended": true,
+   "runIntended": [
+    90,
+    96.7,
+    96.7
+   ]
+  },
+  {
+   "name": "sun",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown in the settings menu when switching the app to its light appearance.",
+   "names": {
+    "sun": 65,
+    "light mode": 4,
+    "brightness": 5,
+    "sunny": 8,
+    "star": 5,
+    "day": 1,
+    "light": 2
+   },
+   "runs": [
+    {
+     "sun": 21,
+     "light mode": 3,
+     "brightness": 2,
+     "sunny": 2,
+     "star": 1,
+     "day": 1
+    },
+    {
+     "Sun": 22,
+     "Sunny": 3,
+     "Star": 2,
+     "Brightness": 2,
+     "Light mode": 1
+    },
+    {
+     "Sun": 22,
+     "Sunny": 3,
+     "Light": 2,
+     "Star": 2,
+     "Brightness": 1
+    }
+   ],
+   "score": {
+    "top": "sun",
+    "meaning": 81.1,
+    "intended": 94.4,
+    "agree": 94.4,
+    "sameIntended": true,
+    "word": 72.2
+   },
+   "model": {
+    "top": "sun",
+    "meaning": 94.4
+   },
+   "intended": 94.4,
+   "sameIntended": true,
+   "runIntended": [
+    96.7,
+    93.3,
+    93.3
+   ]
+  },
+  {
+   "name": "sync",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown in the status bar while local changes are pulled from the remote branch.",
+   "names": {
+    "swap": 27,
+    "sync": 22,
+    "exchange": 11,
+    "arrows": 10,
+    "transfer": 7,
+    "refresh": 6,
+    "switch": 5,
+    "pull": 1,
+    "left right": 1
+   },
+   "runs": [
+    {
+     "swap": 9,
+     "sync": 7,
+     "exchange": 4,
+     "arrows": 3,
+     "transfer": 2,
+     "refresh": 2,
+     "switch": 2,
+     "pull": 1
+    },
+    {
+     "swap": 9,
+     "sync": 8,
+     "arrows": 4,
+     "exchange": 3,
+     "transfer": 3,
+     "refresh": 2,
+     "switch": 1
+    },
+    {
+     "swap": 9,
+     "sync": 7,
+     "exchange": 4,
+     "arrows": 3,
+     "transfer": 2,
+     "switch": 2,
+     "refresh": 2,
+     "left right": 1
+    }
+   ],
+   "score": {
+    "top": "swap",
+    "meaning": 56.7,
+    "intended": 93.3,
+    "agree": 93.3,
+    "sameIntended": true,
+    "word": 30
+   },
+   "model": {
+    "top": "swap",
+    "meaning": 93.3
+   },
+   "intended": 93.3,
+   "sameIntended": true,
+   "runIntended": [
+    90,
+    96.7,
+    93.3
+   ]
+  },
+  {
+   "name": "table",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown in the sidebar listing schemas and records for a Postgres connection.",
+   "names": {
+    "table": 42,
+    "grid": 18,
+    "spreadsheet": 12,
+    "database": 9,
+    "layout": 5,
+    "calendar": 1,
+    "schema": 3
+   },
+   "runs": [
+    {
+     "table": 14,
+     "grid": 6,
+     "spreadsheet": 4,
+     "database": 3,
+     "layout": 2,
+     "calendar": 1
+    },
+    {
+     "table": 14,
+     "grid": 6,
+     "spreadsheet": 4,
+     "database": 3,
+     "layout": 2,
+     "schema": 1
+    },
+    {
+     "table": 14,
+     "grid": 6,
+     "spreadsheet": 4,
+     "database": 3,
+     "schema": 2,
+     "layout": 1
+    }
+   ],
+   "score": {
+    "top": "table",
+    "meaning": 46.7,
+    "intended": 80,
+    "agree": 80,
+    "sameIntended": true,
+    "word": 46.7
+   },
+   "model": {
+    "top": "table",
+    "meaning": 80
+   },
+   "intended": 80,
+   "sameIntended": true,
+   "runIntended": [
+    80,
+    80,
+    80
+   ]
+  },
+  {
+   "name": "tag",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown next to a commit marking it as a release version like v2.1.0.",
+   "names": {
+    "robot": 23,
+    "ghost": 9,
+    "bottle": 3,
+    "monster": 10,
+    "cat": 3,
+    "alien": 8,
+    "pumpkin": 3,
+    "jar": 3,
+    "box": 2,
+    "tooth": 1,
+    "lantern": 1,
+    "shirt": 1,
+    "orange": 1,
+    "bug": 2,
+    "mascot": 2,
+    "cup": 2,
+    "creature": 3,
+    "block": 1,
+    "bot": 4,
+    "claude": 3,
+    "clawd": 3,
+    "blob": 2,
+    "orange guy": 2,
+    "pixel man": 1
+   },
+   "runs": [
+    {
+     "robot": 7,
+     "ghost": 4,
+     "bottle": 3,
+     "monster": 3,
+     "cat": 2,
+     "alien": 2,
+     "pumpkin": 2,
+     "jar": 2,
+     "box": 2,
+     "tooth": 1,
+     "lantern": 1,
+     "shirt": 1,
+     "orange": 1
+    },
+    {
+     "robot": 9,
+     "monster": 5,
+     "ghost": 3,
+     "alien": 3,
+     "bug": 2,
+     "mascot": 2,
+     "cup": 2,
+     "pumpkin": 1,
+     "creature": 1,
+     "jar": 1,
+     "block": 1
+    },
+    {
+     "robot": 7,
+     "bot": 4,
+     "Claude": 3,
+     "Clawd": 3,
+     "alien": 3,
+     "ghost": 2,
+     "monster": 2,
+     "blob": 2,
+     "orange guy": 2,
+     "creature": 2,
+     "pixel man": 1,
+     "cat": 1
+    }
+   ],
+   "score": {
+    "top": "robot",
+    "meaning": 32.3,
+    "intended": 0,
+    "agree": 32.3,
+    "sameIntended": false,
+    "word": 24.7
+   },
+   "model": {
+    "top": "robot",
+    "meaning": 32.3
+   },
+   "intended": 0,
+   "sameIntended": false,
+   "runIntended": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "target",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside the specific line the AI focuses on when fixing a bug.",
+   "names": {
+    "target": 28,
+    "bullseye": 19,
+    "circle": 9,
+    "record": 8,
+    "sun": 6,
+    "stop": 2,
+    "loading": 1,
+    "spinner": 1,
+    "gear": 2,
+    "radar": 1,
+    "crosshair": 9,
+    "donut": 1,
+    "pixel circle": 1,
+    "ring": 1,
+    "eye": 1
+   },
+   "runs": [
+    {
+     "Target": 9,
+     "Bullseye": 7,
+     "Circle": 4,
+     "Record": 3,
+     "Sun": 2,
+     "Stop": 1,
+     "Loading": 1,
+     "Spinner": 1,
+     "Gear": 1,
+     "Radar": 1
+    },
+    {
+     "Target": 9,
+     "Bullseye": 6,
+     "Crosshair": 5,
+     "Record": 3,
+     "Sun": 2,
+     "Circle": 2,
+     "Donut": 1,
+     "Stop": 1,
+     "Pixel circle": 1
+    },
+    {
+     "target": 10,
+     "bullseye": 6,
+     "crosshair": 4,
+     "circle": 3,
+     "sun": 2,
+     "record": 2,
+     "ring": 1,
+     "gear": 1,
+     "eye": 1
+    }
+   ],
+   "score": {
+    "top": "target",
+    "meaning": 62.2,
+    "intended": 63.3,
+    "agree": 63.3,
+    "sameIntended": true,
+    "word": 31.1
+   },
+   "model": {
+    "top": "target",
+    "meaning": 63.3
+   },
+   "intended": 63.3,
+   "sameIntended": true,
+   "runIntended": [
+    53.3,
+    66.7,
+    70
+   ]
+  },
+  {
+   "name": "terminal",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown before a line the AI runs in bash, like npm install.",
+   "names": {
+    "terminal": 42,
+    "command prompt": 5,
+    "console": 12,
+    "shell": 9,
+    "cmd": 2,
+    "greater than": 2,
+    "arrow": 1,
+    "prompt": 9,
+    "command line": 2,
+    "cli": 3,
+    "run": 1,
+    "command": 1,
+    "bash": 1
+   },
+   "runs": [
+    {
+     "terminal": 14,
+     "command prompt": 5,
+     "console": 4,
+     "shell": 3,
+     "cmd": 2,
+     "greater than": 1,
+     "arrow": 1
+    },
+    {
+     "Terminal": 14,
+     "Prompt": 5,
+     "Console": 3,
+     "Shell": 3,
+     "Command line": 2,
+     "CLI": 1,
+     "Greater than": 1,
+     "Run": 1
+    },
+    {
+     "Terminal": 14,
+     "Console": 5,
+     "Prompt": 4,
+     "Shell": 3,
+     "CLI": 2,
+     "Command": 1,
+     "Bash": 1
+    }
+   ],
+   "score": {
+    "top": "terminal",
+    "meaning": 83.3,
+    "intended": 97.8,
+    "agree": 97.8,
+    "sameIntended": true,
+    "word": 46.7
+   },
+   "model": {
+    "top": "terminal",
+    "meaning": 97.8
+   },
+   "intended": 97.8,
+   "sameIntended": true,
+   "runIntended": [
+    96.7,
+    96.7,
+    100
+   ]
+  },
+  {
+   "name": "test",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown next to a spec file while the AI runs a suite of checks.",
+   "names": {
+    "checkmark": 42,
+    "check": 18,
+    "tick": 9,
+    "success": 9,
+    "done": 6,
+    "pass": 6
+   },
+   "runs": [
+    {
+     "checkmark": 14,
+     "check": 6,
+     "tick": 3,
+     "success": 3,
+     "done": 2,
+     "pass": 2
+    },
+    {
+     "checkmark": 14,
+     "check": 6,
+     "tick": 3,
+     "success": 3,
+     "done": 2,
+     "pass": 2
+    },
+    {
+     "checkmark": 14,
+     "check": 6,
+     "tick": 3,
+     "success": 3,
+     "done": 2,
+     "pass": 2
+    }
+   ],
+   "score": {
+    "top": "checkmark",
+    "meaning": 76.7,
+    "intended": 83.3,
+    "agree": 83.3,
+    "sameIntended": true,
+    "word": 46.7
+   },
+   "model": {
+    "top": "checkmark",
+    "meaning": 83.3
+   },
+   "intended": 83.3,
+   "sameIntended": true,
+   "runIntended": [
+    83.3,
+    83.3,
+    83.3
+   ]
+  },
+  {
+   "name": "thumbdown",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown under an AI reply, for telling the assistant its answer was unhelpful.",
+   "names": {
+    "thumbs down": 42,
+    "thumbs-down": 4,
+    "dislike": 13,
+    "downvote": 11,
+    "hand": 7,
+    "thumb": 4,
+    "fist": 3,
+    "bad": 4,
+    "red thumbs down": 1,
+    "pixel hand": 1
+   },
+   "runs": [
+    {
+     "thumbs down": 14,
+     "thumbs-down": 4,
+     "dislike": 4,
+     "downvote": 3,
+     "hand": 2,
+     "thumb": 2,
+     "fist": 1
+    },
+    {
+     "thumbs down": 14,
+     "dislike": 5,
+     "downvote": 4,
+     "hand": 3,
+     "bad": 2,
+     "fist": 2
+    },
+    {
+     "thumbs down": 14,
+     "dislike": 4,
+     "downvote": 4,
+     "thumb": 2,
+     "hand": 2,
+     "bad": 2,
+     "red thumbs down": 1,
+     "pixel hand": 1
+    }
+   ],
+   "score": {
+    "top": "thumbs down",
+    "meaning": 78.9,
+    "intended": 87.8,
+    "agree": 87.8,
+    "sameIntended": true,
+    "word": 46.7
+   },
+   "model": {
+    "top": "thumbs down",
+    "meaning": 87.8
+   },
+   "intended": 87.8,
+   "sameIntended": true,
+   "runIntended": [
+    90,
+    83.3,
+    90
+   ]
+  },
+  {
+   "name": "thumbup",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown under an AI reply, for telling the assistant its answer was helpful.",
+   "names": {
+    "thumbs up": 66,
+    "like": 10,
+    "hand": 4,
+    "approve": 4,
+    "yes": 2,
+    "thumb": 3,
+    "ok": 1
+   },
+   "runs": [
+    {
+     "thumbs up": 22,
+     "like": 3,
+     "hand": 2,
+     "approve": 1,
+     "yes": 1,
+     "thumb": 1
+    },
+    {
+     "thumbs up": 22,
+     "like": 4,
+     "hand": 2,
+     "yes": 1,
+     "approve": 1
+    },
+    {
+     "thumbs up": 22,
+     "like": 3,
+     "approve": 2,
+     "thumb": 2,
+     "ok": 1
+    }
+   ],
+   "score": {
+    "top": "thumbs up",
+    "meaning": 90,
+    "intended": 95.6,
+    "agree": 95.6,
+    "sameIntended": true,
+    "word": 73.3
+   },
+   "model": {
+    "top": "thumbs up",
+    "meaning": 95.6
+   },
+   "intended": 95.6,
+   "sameIntended": true,
+   "runIntended": [
+    93.3,
+    93.3,
+    100
+   ]
+  },
+  {
+   "name": "time",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside a job queued to run nightly at 2 AM.",
+   "names": {
+    "clock": 57,
+    "timer": 11,
+    "schedule": 6,
+    "time": 8,
+    "alarm": 5,
+    "watch": 2,
+    "stopwatch": 1
+   },
+   "runs": [
+    {
+     "clock": 17,
+     "timer": 4,
+     "schedule": 3,
+     "time": 2,
+     "alarm": 2,
+     "watch": 1,
+     "stopwatch": 1
+    },
+    {
+     "clock": 22,
+     "time": 3,
+     "timer": 2,
+     "schedule": 1,
+     "alarm": 1,
+     "watch": 1
+    },
+    {
+     "clock": 18,
+     "timer": 5,
+     "time": 3,
+     "schedule": 2,
+     "alarm": 2
+    }
+   ],
+   "score": {
+    "top": "clock",
+    "meaning": 77.8,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 63.3
+   },
+   "model": {
+    "top": "clock",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true,
+   "runIntended": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "name": "toggle",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown in settings next to an on/off option like auto-accept edits.",
+   "names": {
+    "toggle": 27,
+    "switch": 20,
+    "toggles": 4,
+    "on off": 6,
+    "sliders": 6,
+    "settings": 2,
+    "toggle switch": 2,
+    "swap": 6,
+    "arrows": 5,
+    "sync": 2,
+    "shuffle": 4,
+    "exchange": 2,
+    "refresh": 1,
+    "flip": 1,
+    "green": 1,
+    "blocks": 1,
+    "bars": 1
+   },
+   "runs": [
+    {
+     "toggle": 9,
+     "switch": 7,
+     "toggles": 4,
+     "on off": 3,
+     "sliders": 3,
+     "settings": 2,
+     "toggle switch": 2
+    },
+    {
+     "toggle": 9,
+     "switch": 7,
+     "swap": 4,
+     "arrows": 3,
+     "sync": 2,
+     "shuffle": 2,
+     "exchange": 2,
+     "refresh": 1
+    },
+    {
+     "toggle": 9,
+     "switch": 6,
+     "on off": 3,
+     "sliders": 3,
+     "swap": 2,
+     "arrows": 2,
+     "shuffle": 2,
+     "flip": 1,
+     "green": 1,
+     "blocks": 1,
+     "bars": 1
+    }
+   ],
+   "score": {
+    "top": "toggle",
+    "meaning": 64.8,
+    "intended": 65.9,
+    "agree": 65.9,
+    "sameIntended": true,
+    "word": 29.7
+   },
+   "model": {
+    "top": "toggle",
+    "meaning": 65.9
+   },
+   "intended": 65.9,
+   "sameIntended": true,
+   "runIntended": [
+    83.3,
+    53.3,
+    61.3
+   ]
+  },
+  {
+   "name": "traffic",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown in a deploy dashboard showing red, yellow, or green pipeline stages.",
+   "names": {
+    "traffic light": 50,
+    "stoplight": 17,
+    "traffic signal": 7,
+    "signal": 4,
+    "semaphore": 2,
+    "stop light": 1,
+    "status light": 5,
+    "build status": 2,
+    "lights": 1,
+    "pipeline status": 1
+   },
+   "runs": [
+    {
+     "traffic light": 17,
+     "stoplight": 6,
+     "traffic signal": 3,
+     "signal": 2,
+     "semaphore": 1,
+     "stop light": 1
+    },
+    {
+     "traffic light": 19,
+     "stoplight": 5,
+     "status light": 3,
+     "signal": 2,
+     "traffic signal": 1
+    },
+    {
+     "traffic light": 14,
+     "stoplight": 6,
+     "traffic signal": 3,
+     "status light": 2,
+     "build status": 2,
+     "lights": 1,
+     "semaphore": 1,
+     "pipeline status": 1
+    }
+   ],
+   "score": {
+    "top": "traffic light",
+    "meaning": 85.6,
+    "intended": 96.7,
+    "agree": 96.7,
+    "sameIntended": true,
+    "word": 55.6
+   },
+   "model": {
+    "top": "traffic light",
+    "meaning": 96.7
+   },
+   "intended": 96.7,
+   "sameIntended": true,
+   "runIntended": [
+    100,
+    100,
+    90
+   ]
+  },
+  {
+   "name": "trash",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside an unused file the AI suggests removing from the project.",
+   "names": {
+    "trash": 58,
+    "trash can": 15,
+    "delete": 7,
+    "bin": 5,
+    "garbage": 3,
+    "recycle bin": 1,
+    "waste basket": 1
+   },
+   "runs": [
+    {
+     "trash": 22,
+     "trash can": 4,
+     "delete": 2,
+     "bin": 1,
+     "garbage": 1
+    },
+    {
+     "trash": 14,
+     "trash can": 8,
+     "delete": 3,
+     "bin": 2,
+     "garbage": 1,
+     "recycle bin": 1,
+     "waste basket": 1
+    },
+    {
+     "trash": 22,
+     "trash can": 3,
+     "delete": 2,
+     "bin": 2,
+     "garbage": 1
+    }
+   ],
+   "score": {
+    "top": "trash",
+    "meaning": 92.2,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 64.4
+   },
+   "model": {
+    "top": "trash",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true,
+   "runIntended": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "name": "tree",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown in the sidebar showing nested folders and files of the project.",
+   "names": {
+    "tree": 64,
+    "oak": 3,
+    "bush": 6,
+    "plant": 5,
+    "broccoli": 4,
+    "forest": 2,
+    "nature": 2,
+    "lollipop": 1,
+    "oak tree": 3
+   },
+   "runs": [
+    {
+     "Tree": 20,
+     "Oak": 3,
+     "Bush": 2,
+     "Plant": 2,
+     "Broccoli": 1,
+     "Forest": 1,
+     "Nature": 1
+    },
+    {
+     "Tree": 22,
+     "Bush": 2,
+     "Plant": 2,
+     "Broccoli": 1,
+     "Forest": 1,
+     "Nature": 1,
+     "Lollipop": 1
+    },
+    {
+     "tree": 22,
+     "oak tree": 3,
+     "bush": 2,
+     "broccoli": 2,
+     "plant": 1
+    }
+   ],
+   "score": {
+    "top": "tree",
+    "meaning": 74.4,
+    "intended": 85.6,
+    "agree": 85.6,
+    "sameIntended": true,
+    "word": 71.1
+   },
+   "model": {
+    "top": "tree",
+    "meaning": 85.6
+   },
+   "intended": 85.6,
+   "sameIntended": true,
+   "runIntended": [
+    86.7,
+    83.3,
+    86.7
+   ]
+  },
+  {
+   "name": "trend",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown on a chart showing code coverage rising over recent commits.",
+   "names": {
+    "chart": 27,
+    "graph": 18,
+    "trend": 14,
+    "growth": 11,
+    "line graph": 8,
+    "arrow": 4,
+    "stats": 3,
+    "progress": 1,
+    "analytics": 1,
+    "stock": 2,
+    "zigzag": 1
+   },
+   "runs": [
+    {
+     "chart": 9,
+     "graph": 6,
+     "trend": 4,
+     "growth": 3,
+     "line graph": 2,
+     "arrow": 2,
+     "stats": 2,
+     "progress": 1,
+     "analytics": 1
+    },
+    {
+     "chart": 9,
+     "graph": 6,
+     "trend": 5,
+     "growth": 4,
+     "line graph": 3,
+     "stock": 2,
+     "zigzag": 1
+    },
+    {
+     "chart": 9,
+     "graph": 6,
+     "trend": 5,
+     "growth": 4,
+     "line graph": 3,
+     "arrow": 2,
+     "stats": 1
+    }
+   ],
+   "score": {
+    "top": "chart",
+    "meaning": 58.9,
+    "intended": 94.4,
+    "agree": 94.4,
+    "sameIntended": true,
+    "word": 30
+   },
+   "model": {
+    "top": "chart",
+    "meaning": 94.4
+   },
+   "intended": 94.4,
+   "sameIntended": true,
+   "runIntended": [
+    90,
+    100,
+    93.3
+   ]
+  },
+  {
+   "name": "trenddown",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown on a chart showing bundle size shrinking after a refactor.",
+   "names": {
+    "decline": 14,
+    "downward trend": 5,
+    "line graph": 7,
+    "chart": 16,
+    "stairs": 8,
+    "graph": 17,
+    "zigzag": 8,
+    "arrow": 1,
+    "drop": 1,
+    "downtrend": 3,
+    "staircase": 2,
+    "down arrow": 1,
+    "down": 3,
+    "decrease": 3,
+    "trend": 1
+   },
+   "runs": [
+    {
+     "Decline": 6,
+     "Downward trend": 5,
+     "Line graph": 5,
+     "Chart": 4,
+     "Stairs": 3,
+     "Graph": 3,
+     "Zigzag": 2,
+     "Arrow": 1,
+     "Drop": 1
+    },
+    {
+     "graph": 9,
+     "chart": 6,
+     "decline": 4,
+     "downtrend": 3,
+     "stairs": 3,
+     "zigzag": 2,
+     "staircase": 2,
+     "down arrow": 1
+    },
+    {
+     "chart": 6,
+     "graph": 5,
+     "decline": 4,
+     "zigzag": 4,
+     "down": 3,
+     "decrease": 3,
+     "stairs": 2,
+     "line graph": 2,
+     "trend": 1
+    }
+   ],
+   "score": {
+    "top": "graph",
+    "meaning": 44.4,
+    "intended": 77.8,
+    "agree": 77.8,
+    "sameIntended": true,
+    "word": 18.9
+   },
+   "model": {
+    "top": "graph",
+    "meaning": 77.8
+   },
+   "intended": 77.8,
+   "sameIntended": true,
+   "runIntended": [
+    80,
+    76.7,
+    76.7
+   ]
+  },
+  {
+   "name": "trophy",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside the fastest run on a performance leaderboard after optimization.",
+   "names": {
+    "trophy": 66,
+    "cup": 12,
+    "gold trophy": 6,
+    "winner": 3,
+    "prize": 1,
+    "award": 2
+   },
+   "runs": [
+    {
+     "trophy": 22,
+     "cup": 4,
+     "gold trophy": 2,
+     "winner": 1,
+     "prize": 1
+    },
+    {
+     "trophy": 22,
+     "cup": 4,
+     "gold trophy": 2,
+     "award": 1,
+     "winner": 1
+    },
+    {
+     "trophy": 22,
+     "cup": 4,
+     "gold trophy": 2,
+     "award": 1,
+     "winner": 1
+    }
+   ],
+   "score": {
+    "top": "trophy",
+    "meaning": 96.7,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 73.3
+   },
+   "model": {
+    "top": "trophy",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true,
+   "runIntended": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "name": "truck",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown next to a release being shipped out to production servers.",
+   "names": {
+    "truck": 42,
+    "delivery truck": 12,
+    "van": 9,
+    "shipping": 4,
+    "deploy": 8,
+    "box truck": 4,
+    "lorry": 3,
+    "package": 3,
+    "cargo truck": 2,
+    "vehicle": 1,
+    "transport": 0,
+    "shipping truck": 3
+   },
+   "runs": [
+    {
+     "truck": 14,
+     "delivery truck": 4,
+     "van": 3,
+     "shipping": 2,
+     "deploy": 3,
+     "box truck": 2,
+     "lorry": 1,
+     "package": 1
+    },
+    {
+     "truck": 14,
+     "delivery truck": 4,
+     "van": 3,
+     "shipping": 2,
+     "deploy": 3,
+     "lorry": 1,
+     "package": 1,
+     "cargo truck": 2,
+     "vehicle": 1,
+     "transport": 0
+    },
+    {
+     "truck": 14,
+     "delivery truck": 4,
+     "shipping truck": 3,
+     "van": 3,
+     "lorry": 1,
+     "box truck": 2,
+     "deploy": 2,
+     "package": 1
+    }
+   ],
+   "score": {
+    "top": "truck",
+    "meaning": 72.5,
+    "intended": 87.9,
+    "agree": 87.9,
+    "sameIntended": true,
+    "word": 46.2
+   },
+   "model": {
+    "top": "truck",
+    "meaning": 87.9
+   },
+   "intended": 87.9,
+   "sameIntended": true,
+   "runIntended": [
+    86.7,
+    87.1,
+    90
+   ]
+  },
+  {
+   "name": "umbrella",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside a coverage report showing which code paths the suite protects.",
+   "names": {
+    "umbrella": 76,
+    "parasol": 4,
+    "protection": 3,
+    "rain": 3,
+    "shield": 2,
+    "coverage": 1,
+    "beach umbrella": 1
+   },
+   "runs": [
+    {
+     "umbrella": 24,
+     "parasol": 2,
+     "protection": 2,
+     "rain": 2
+    },
+    {
+     "umbrella": 26,
+     "shield": 2,
+     "coverage": 1,
+     "protection": 1
+    },
+    {
+     "umbrella": 26,
+     "parasol": 2,
+     "rain": 1,
+     "beach umbrella": 1
+    }
+   ],
+   "score": {
+    "top": "umbrella",
+    "meaning": 90,
+    "intended": 94.4,
+    "agree": 94.4,
+    "sameIntended": true,
+    "word": 84.4
+   },
+   "model": {
+    "top": "umbrella",
+    "meaning": 94.4
+   },
+   "intended": 94.4,
+   "sameIntended": true,
+   "runIntended": [
+    93.3,
+    93.3,
+    96.7
+   ]
+  },
+  {
+   "name": "undo",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown on a button next to an edit the AI just made to a file.",
+   "names": {
+    "undo": 40,
+    "return": 13,
+    "back": 13,
+    "reply": 7,
+    "arrow": 8,
+    "revert": 7,
+    "enter": 1,
+    "curved arrow": 1
+   },
+   "runs": [
+    {
+     "undo": 12,
+     "return": 6,
+     "back": 4,
+     "reply": 3,
+     "arrow": 3,
+     "revert": 2
+    },
+    {
+     "undo": 14,
+     "back": 5,
+     "return": 4,
+     "revert": 3,
+     "arrow": 2,
+     "reply": 2
+    },
+    {
+     "undo": 14,
+     "back": 4,
+     "return": 3,
+     "arrow": 3,
+     "revert": 2,
+     "reply": 2,
+     "enter": 1,
+     "curved arrow": 1
+    }
+   ],
+   "score": {
+    "top": "undo",
+    "meaning": 53.3,
+    "intended": 82.2,
+    "agree": 82.2,
+    "sameIntended": true,
+    "word": 44.4
+   },
+   "model": {
+    "top": "undo",
+    "meaning": 82.2
+   },
+   "intended": 82.2,
+   "sameIntended": true,
+   "runIntended": [
+    80,
+    86.7,
+    80
+   ]
+  },
+  {
+   "name": "upload",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown next to a file being pushed from your laptop to a remote server.",
+   "names": {
+    "upload": 44,
+    "push": 17,
+    "arrow up": 9,
+    "export": 7,
+    "deploy": 3,
+    "send": 5,
+    "share": 1,
+    "publish": 2,
+    "eject": 2
+   },
+   "runs": [
+    {
+     "upload": 14,
+     "push": 6,
+     "arrow up": 4,
+     "export": 2,
+     "deploy": 2,
+     "send": 1,
+     "share": 1
+    },
+    {
+     "upload": 16,
+     "push": 5,
+     "arrow up": 3,
+     "export": 2,
+     "send": 2,
+     "publish": 1,
+     "eject": 1
+    },
+    {
+     "upload": 14,
+     "push": 6,
+     "export": 3,
+     "send": 2,
+     "arrow up": 2,
+     "publish": 1,
+     "deploy": 1,
+     "eject": 1
+    }
+   ],
+   "score": {
+    "top": "upload",
+    "meaning": 48.9,
+    "intended": 96.7,
+    "agree": 96.7,
+    "sameIntended": true,
+    "word": 48.9
+   },
+   "model": {
+    "top": "upload",
+    "meaning": 96.7
+   },
+   "intended": 96.7,
+   "sameIntended": true,
+   "runIntended": [
+    96.7,
+    96.7,
+    96.7
+   ]
+  },
+  {
+   "name": "warning",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside a line the linter flags as possibly unsafe but not broken.",
+   "names": {
+    "warning": 72,
+    "alert": 8,
+    "caution": 6,
+    "exclamation": 3,
+    "danger": 1
+   },
+   "runs": [
+    {
+     "warning": 24,
+     "alert": 3,
+     "caution": 2,
+     "exclamation": 1
+    },
+    {
+     "warning": 24,
+     "alert": 2,
+     "caution": 2,
+     "exclamation": 1,
+     "danger": 1
+    },
+    {
+     "warning": 24,
+     "alert": 3,
+     "caution": 2,
+     "exclamation": 1
+    }
+   ],
+   "score": {
+    "top": "warning",
+    "meaning": 95.6,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 80
+   },
+   "model": {
+    "top": "warning",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true,
+   "runIntended": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "name": "wifi",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown in the status bar showing whether the app is connected online.",
+   "names": {
+    "wifi": 60,
+    "signal": 11,
+    "network": 7,
+    "connection": 5,
+    "broadcast": 2,
+    "antenna": 1,
+    "internet": 4
+   },
+   "runs": [
+    {
+     "wifi": 20,
+     "signal": 4,
+     "network": 2,
+     "connection": 2,
+     "broadcast": 1,
+     "antenna": 1
+    },
+    {
+     "wifi": 19,
+     "signal": 4,
+     "network": 3,
+     "internet": 2,
+     "connection": 2
+    },
+    {
+     "wifi": 21,
+     "signal": 3,
+     "network": 2,
+     "internet": 2,
+     "connection": 1,
+     "broadcast": 1
+    }
+   ],
+   "score": {
+    "top": "wifi",
+    "meaning": 66.7,
+    "intended": 100,
+    "agree": 100,
+    "sameIntended": true,
+    "word": 66.7
+   },
+   "model": {
+    "top": "wifi",
+    "meaning": 100
+   },
+   "intended": 100,
+   "sameIntended": true,
+   "runIntended": [
+    100,
+    100,
+    100
+   ]
+  },
+  {
+   "name": "wrench",
+   "context": "The icon appears in Claude Code, a terminal app where developers write code with an AI assistant. This icon is shown beside project configuration options for build and editor preferences.",
+   "names": {
+    "wrench": 64,
+    "spanner": 9,
+    "tool": 8,
+    "hammer": 4,
+    "screwdriver": 2,
+    "key": 3
+   },
+   "runs": [
+    {
+     "wrench": 18,
+     "spanner": 4,
+     "tool": 3,
+     "hammer": 2,
+     "screwdriver": 2,
+     "key": 1
+    },
+    {
+     "wrench": 24,
+     "spanner": 2,
+     "tool": 2,
+     "hammer": 1,
+     "key": 1
+    },
+    {
+     "wrench": 22,
+     "spanner": 3,
+     "tool": 3,
+     "hammer": 1,
+     "key": 1
+    }
+   ],
+   "score": {
+    "top": "wrench",
+    "meaning": 81.1,
+    "intended": 90,
+    "agree": 90,
+    "sameIntended": true,
+    "word": 71.1
+   },
+   "model": {
+    "top": "wrench",
+    "meaning": 90
+   },
+   "intended": 90,
+   "sameIntended": true,
+   "runIntended": [
+    83.3,
+    93.3,
+    93.3
+   ]
+  }
+ ]
+}

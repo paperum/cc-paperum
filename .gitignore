@@ -11,3 +11,4 @@ evals/blind/
 
 # ZOOM eval: real session text and model replies
 evals/zoom/data/
+__pycache__/

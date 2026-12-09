@@ -6,7 +6,8 @@ try: from halfblock import cells as emoji_cells  # only for the emoji copies in 
 except ImportError: emoji_cells = None
 
 PAL = {'R': 196, 'G': 40, 'W': 255, 'K': 245, 'k': 240, 'S': 223, 'B': 33, 'Y': 220, 'D': 136, 'C': 51, 'O': 208,
-       'L': 250, 'z': 236, 'n': 180, 'N': 94, 'c': 30, 'l': 117, 'P': 135, 'b': 25, 'g': 28}
+       'L': 250, 'z': 236, 'n': 180, 'N': 94, 'c': 30, 'l': 117, 'P': 135, 'b': 25, 'g': 28,
+       'p': 211, 'r': 124, 'm': 201, 'y': 229, 'a': 153, 'E': 118, 'q': 130, 'h': 253, 'u': 99, 'e': 34, 'T': 37}
 ICONS = {
  'done': ['............', '..........GG', '.........GGG', '........GGG.', '.......GGG..', 'GG....GGG...', 'GGG..GGG....', '.GGGGGG.....', '..GGGG......', '...GG.......', '............', '............'],
  'fail': ['RR........RR', 'RRR......RRR', '.RRR....RRR.', '..RRR..RRR..', '...RRRRRR...', '....RRRR....', '....RRRR....', '...RRRRRR...', '..RRR..RRR..', '.RRR....RRR.', 'RRR......RRR', 'RR........RR'],
@@ -57,6 +58,8 @@ ICONS = {
  'people': ['.NNN....DDD.', 'NSSSN..DSSSD', 'SzSzS..SzSzS', '.SSS....SSS.', '............', '.OOO....BBB.', 'OOOOO..BBBBB', 'OOOOO..BBBBB', 'OOOOO..BBBBB', 'OOOOO..BBBBB', 'OOOOO..BBBBB', '............'],
  'keyboard': ['............', '............', 'KKKKKKKKKKKK', 'KWKWKWKWKWKK', 'KKKKKKKKKKKK', 'KKWKWKWKWKWK', 'KKKKKKKKKKKK', 'KWKWWWWWWKWK', 'KKKKKKKKKKKK', '............', '............', '............'],
 }
+try: from more import MORE; ICONS.update(MORE)  # the second set of pictures, icons/more.py
+except ImportError: pass
 EMOJI = {'done': '✅', 'fail': '❌', 'stop': '🛑', 'doc': '📄', 'person': '🧑', 'model': '🤖', 'loop': '🔁', 'money': '💰', 'bug': '🐛', 'fire': '🔥', 'time': '⏰', 'gear': '⚙️'}
 
 def flat(bm):
