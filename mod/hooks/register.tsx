@@ -2,8 +2,8 @@ import type { CoreEngineInterface, Register } from 'claude-code'
 
 import { Canvas } from './canvas.js'
 import { bgOf, colorOf, hex, rows } from './cells.js'
+import { svgPage } from './svgpage.js'
 import type { ZoomProps } from './zoomclient.js'
-import { scenes } from './scenes.js'
 import { checkMech, repeatsWhat, fitCover, fitMap, fitMech, fitShow, keepSourced, mapPrompt, mechShowPrompt, MECH_H, mechCoverPrompt, mechFrames, mechPrompt, mechRepairPrompt, mechScene, mechSystem, MECH_W } from './mech.js'
 import type { Mech } from './mech.js'
 import { fitZoom2, zoom2Prompt, zoom2RepairPrompt, ZOOM2_DRAW } from './zoom2.js'
@@ -14,7 +14,6 @@ import type { Page } from './page.js'
 import { ACCENTS, accent, busiestPart, doingScene, pageHeight, PAGE_W, pageScene, partOf, plainStep, pageLayout, sameThing, setAccent, waitScene, ZOOM_X, zoomRows } from './page.js'
 import { fitProductFlow, productFlowPrompt, productFrames, productScene, productSize, refitProduct } from './product.js'
 import type { Product } from './product.js'
-import { tasks } from './tasks.js'
 import { MEME_H, MEME_W, MEMES } from './memes.js'
 import { memeStoryStill, SAMPLE_STORY, STORY_H, STORY_W, type MemeStory } from './memestory.js'
 import { fitPick, memePickPrompt } from './memepick.js'
@@ -44,9 +43,9 @@ type Pic = { story: Mech; secs: string; pick?: MemeStory }
 const PICK_FRAMES = 40 // the picture, then its labels and caption come in over 2 s, then it holds
 // All frames of the task picture: the mechanism, then its meme when there is one.
 const picFrames = (p: Pic): number => mechFrames(p.story) + (p.pick ? PICK_FRAMES : 0)
-const SAMPLE_FRAMES = 90
-// The last frame of what plays now: the task picture, else a sample.
-const endFrame = (): number => (live && !samples ? picFrames(live) : SAMPLE_FRAMES)
+const IDLE_FRAMES = 90
+// The last frame of what plays now: the task picture, else the idle length.
+const endFrame = (): number => (live ? picFrames(live) : IDLE_FRAMES)
 let lastPick: MemeStory | undefined // the last real meme of this session, for /motion story
 let taskPic: Pic | undefined
 // Level 2: the map of the thing the current task builds, still, under the session row.
@@ -92,9 +91,6 @@ const MEME_FRAMES = 60
 let hold = false // a demo picture from the .show file stays until the next prompt
 let wordsOnly = '' // set when the model chose no picture for the current task: words explain it better
 let history: string[] = [] // earlier asks and answers of this session
-let samples = false // true after /motion: play the 20 ready samples
-let sample = 0
-let pinned = false
 let still = false // true after /motion stop: show the end frame only, nothing moves
 let shown = '' // the cells on screen now
 let frameNo = 0
@@ -135,6 +131,7 @@ const endZoomPlay = (): void => {
   shown = ''
 }
 let zoomBand: { y: number; h: number; story: Mech } | undefined // set by grid(): where the Client sits
+let svgDraw = false // true while the desktop app draws the pane: one SVG picture, no Client (NJJ-122)
 const ZOOM_REST = 60 // 3 s on the end frame
 let zoomFor: Mech | undefined // the picture zoomH was measured for
 let zoomH = 0
@@ -240,16 +237,14 @@ function grid(): Canvas {
   if (flows) return flows
   if (story) return storyCanvas()
   if (memes) return memeCanvas()
-  const one = samples ? (tasks[sample] ?? tasks[0]!) : undefined
-  // A sample, a demo picture or the comic: one big picture with its title, not the page.
-  if (one || (live && hold) || (showComic && comic)) {
+  // A demo picture or the comic: one big picture with its title, not the page.
+  if ((live && hold) || (showComic && comic)) {
     const cv = new Canvas(PAGE_W, MECH_H + 2)
-    const t = one ? Math.min(1, frameNo / SAMPLE_FRAMES) : live ? Math.min(1, frameNo / mechFrames(live.story)) : 1
-    const title = one ? one.prompt : live ? live.story.title : 'the session so far'
+    const t = live ? Math.min(1, frameNo / mechFrames(live.story)) : 1
+    const title = live ? live.story.title : 'the session so far'
     cv.put(0, 0, title.slice(0, PAGE_W), 'bold')
     const sub = new Canvas(MECH_W, MECH_H)
-    if (one) scenes[one.scene]?.(sub, t, one.params || {})
-    else if (live) mechScene(sub, t, live.story)
+    if (live) mechScene(sub, t, live.story)
     else mangaScene(sub, 1, comic!)
     for (let y = 0; y < MECH_H; y++) for (let x = 0; x < MECH_W; x++) cv.g[y + 2]![x + 1] = sub.g[y]![x]!
     return cv
@@ -257,7 +252,8 @@ function grid(): Canvas {
   // ZOOM is as tall as its picture, so the page fits the screen.
   const zs = live?.story
   if (zs && zoomFor !== zs) { zoomFor = zs; zoomH = zoomRows((c, t) => mechScene(c, t, zs)) }
-  const client = !!zs && zoomH > 2
+  // The desktop draws the page as one picture, ZOOM in it: no Client there.
+  const client = !!zs && zoomH > 2 && !svgDraw
   const page: Page = {
     cols: bodyCols, // the pane's width: WHAT moves left in a narrower pane
     whole: bigPic?.story,
@@ -462,7 +458,6 @@ function draw($: Pick<CoreEngineInterface, 'model' | 'ui' | 'clock' | 'state' | 
         zoomEpoch++
         save($)
       }
-      samples = false
       if (!closed) void openPane($)
     }
     try {
@@ -717,7 +712,7 @@ export const register: Register = on => {
     homeDir = (await $.env.get('HOME').catch(() => undefined)) || '.'
     await $.command.register({
       name: 'motion',
-      description: 'Moving explainer pane. /motion memes shows the meme pictures, /motion story shows the meme of the current task (else a sample). /motion stop shows still end frames, /motion play moves again; /motion plays 20 samples, /motion task goes back, /motion comic shows the session comic, /motion cost shows what the pane cost, /motion close closes the pane, /motion flows shows the flow language and its 15 families',
+      description: 'Moving explainer pane. /motion memes shows the meme pictures, /motion story shows the meme of the current task (else a sample). /motion stop shows still end frames, /motion play moves again; /motion shows the current task, /motion comic shows the session comic, /motion cost shows what the pane cost, /motion close closes the pane, /motion flows shows the flow language and its 15 families',
     })
     // This session's accent color (the transcript file name is unique per session).
     // Not awaited: the pane opens first, the color comes a moment later (waiting here made tab switches slow).
@@ -776,7 +771,6 @@ export const register: Register = on => {
       try {
         live = { story: (JSON.parse(ask) as { story: Mech }).story, secs: 'demo' }
         hold = true
-        samples = false
         frameNo = 0
       } catch { /* not a picture */ }
     }
@@ -785,10 +779,10 @@ export const register: Register = on => {
     $.clock.every(FLOW_MS, () => nextFlows($))
     $.clock.every(TICK_MS, () => {
       const last = endFrame()
-      // A picture plays once and then stays on its end frame. Only the samples loop.
+      // A picture plays once and then stays on its end frame. Only the meme views loop.
       if (!still) {
         // The waiting ☺ walks for as long as the picture is on the way.
-        if (frameNo < last || samples || memes || story || (!live && drawing > 0)) frameNo++
+        if (frameNo < last || memes || story || (!live && drawing > 0)) frameNo++
         // WHAT and ZOOM take turns, so only one panel moves at a time: WHAT plays, then ZOOM plays and rests
         // on its end frame, then WHAT plays again. With no ZOOM picture, WHAT rests ZOOM_REST and plays again.
         const pf = product ? productFrames(product.p) : 0
@@ -810,10 +804,6 @@ export const register: Register = on => {
           else if (product) prodNo = 0
           else zoomNo = 0
         } else if (product && ++prodNo > pf + ZOOM_REST) prodNo = 0
-        if (samples && frameNo > last + HOLD) {
-          frameNo = 0
-          if (!pinned) sample = (sample + 1) % tasks.length
-        }
       }
       const now = key(grid()) + zoomSig()
       if (now === shown) return
@@ -916,7 +906,7 @@ export const register: Register = on => {
     if (flows) {
       shown = ''
       if (!flowBatch) nextFlows($)
-      return { text: `Showing the flow language: 20 symbols and 15 flow families from 573 real episodes. On top, NOW reads this session ${FLOW_BATCH} steps at a time and shows the families that end in them; the next batch every 30 s. It stays while Claude works; /motion task goes back.` }
+      return { text: `Showing the flow language: 20 symbols and 15 flow families from 573 real episodes. On top, NOW reads this session ${FLOW_BATCH} steps at a time and shows the families that end in them; the next batch every 30 s. It stays while Claude works; /motion goes back.` }
     }
     if (id === 'stop' || id === 'play') {
       still = id === 'stop'
@@ -932,7 +922,6 @@ export const register: Register = on => {
     }
     story = id === 'story'
     if (story) {
-      samples = false
       memes = false
       await openPane($, STORY_H + 2)
       const s = live?.pick ?? lastPick
@@ -940,32 +929,22 @@ export const register: Register = on => {
     }
     memes = id === 'memes'
     if (memes) {
-      samples = false
       await openPane($, MEME_H + 2)
-      return { text: `Showing ${MEMES.length} meme pictures, 3 s each, in full color. /motion task goes back.` }
+      return { text: `Showing ${MEMES.length} meme pictures, 3 s each, in full color. /motion goes back.` }
     }
     if (id === 'comic') {
-      samples = false
       live = undefined
       showComic = true
 
       return { text: comic ? 'Showing the session comic. Your next picture replaces it.' : 'No comic yet: it is made when a turn ends.' }
     }
-    if (id === 'task') {
-      samples = false
-      showComic = false
-
-      return { text: 'Showing the picture of your current task.' }
+    // Plain /motion shows the current task (`task` is kept as an old name for it).
+    if (id && id !== 'task') {
+      return { text: `Unknown option "${id}". Use: /motion, or /motion stop, play, comic, memes, story, flows, cost, close` }
     }
-    const found = tasks.findIndex(t => t.id === id)
-    if (id && found < 0) {
-      return { text: `Unknown id "${id}". Use: task, or one of ${tasks.map(t => t.id).join(', ')}` }
-    }
-    samples = true
-    pinned = found >= 0
-    if (pinned) sample = found
+    showComic = false
 
-    return { text: pinned ? `Playing sample "${id}".` : 'Playing the 20 samples. Your next task switches back to its own picture.' }
+    return { text: 'Showing the picture of your current task.' }
    })()
     const pane = (await $.ui.panes()).find(p => p.id === PANE)
     const why = pane && 'reason' in pane ? String((pane as { reason?: unknown }).reason ?? '') : ''
@@ -1004,12 +983,25 @@ export const register: Register = on => {
 
   on('ui.render', { component: 'Pane', requestId: PANE }, async ($, e) => {
     seen = { surface: e.surface, placement: String((e.props as { placement?: unknown }).placement ?? '?'), cols: e.props.bodyColumns, rows: e.props.scroll?.bodyRows ?? 0, n: seen.n + 1 }
-    if (e.surface !== 'terminal') {
+    if (e.surface !== 'terminal' && e.surface !== 'desktop') {
       const { Text } = $.ui.resolve(e)
 
-      return <Text>cc-paperum draws in the terminal only.</Text>
+      return <Text>cc-paperum draws in the terminal and the desktop app only.</Text>
+    }
+    if (e.surface === 'desktop') {
+      // The desktop: the whole pane as one picture that fits the panel's width.
+      const { Box, Button, Svg } = $.ui.resolve(e)
+      svgDraw = true
+      bodyCols = e.props.bodyColumns
+      return (
+        <Box flexDirection="column">
+          <Svg key="view" source={svgPage(grid())} alt="cc-paperum: pictures of the current task" />
+          <Button key="freeze" hotkey="p" plain onPress={() => { still = !still; shown = '' }}>freeze / play</Button>
+        </Box>
+      )
     }
     const { Box, Button, Client, Text } = $.ui.resolve(e)
+    svgDraw = false
     const textRows = (c: Canvas) => rows(c).map((spans, y) => (
       <Text key={String(y)} wrap="clip">
         {spans.map((s, i) => {
