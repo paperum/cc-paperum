@@ -186,47 +186,29 @@ function alignStems(g) {
   }
 }
 
-// No emoji in a box row (user, 2026-12-10): in the live pane every line after an emoji on its row moved 1 column
-// right, so box lines broke. An emoji in a box row, or with a line after it, leaves its cells (inside a box the
-// text closes up and the right border stays). It goes to the row above its box, else the row below, right of any
-// line there and not past the box's right edge. With no room it is dropped (the stop's caption shows its sign).
+// An emoji with a line after it on its row leaves (user, 2026-12-10). The live pane draws an emoji 2, 3 or 4
+// cells wide (measured), so every line after it moved and box lines broke. Moving it above or below its box put it
+// out of place. Its cells become spaces, so all else keeps its column; the stop's caption still shows its sign.
 const PICT = /\p{Extended_Pictographic}/u;
 const LINE = (n) => (n >= 0x2190 && n <= 0x21ff) || (n >= 0x2500 && n <= 0x25ff);
 const isEmoji = (ch) => !!ch && (isWide(ch) || (ch.codePointAt(0) >= 0x1f000 && PICT.test(ch)));
-const lastLine = (row) => { let l = -1; row.forEach((ch, x) => { if (ch && LINE(ch.codePointAt(0))) l = x; }); return l; };
-function emojiAway(g, boxes) {
-  const boxRow = (y) => boxes.some((bx) => y >= bx.y0 && y <= bx.y1);
-  const taken = [];
-  for (let y = 0; y < g.length; y++) {
-    const row = g[y];
+function emojiDrop(g) {
+  for (const row of g) {
+    let line = false;
     for (let x = row.length - 1; x >= 0; x--) {
-      if (!isEmoji(row[x]) || !(boxRow(y) || lastLine(row) > x)) continue;
-      const inner = boxes.find((bx) => y > bx.y0 && y < bx.y1 && x > bx.a && x < bx.b && VERT.has(row[bx.b]));
-      const home = inner ?? boxes.find((bx) => y >= bx.y0 && y <= bx.y1 && x >= bx.a - 3 && x <= bx.b + 3);
-      let n = row[x + 1] === '' ? 2 : 1;
-      if (inner && row[x + n] === ' ' && x + n < inner.b) n++;
-      taken.push({ ch: row[x], x, y, home });
-      if (inner) { row.splice(x, n); row.splice(inner.b - n, 0, ...Array(n).fill(' ')); }
-      else row.splice(x, n, ...Array(n).fill(' '));
+      if (row[x] && LINE(row[x].codePointAt(0))) line = true;
+      else if (line && isEmoji(row[x])) {
+        // The text after it closes up; the spaces go just before the next line, which keeps its column.
+        let n = row[x + 1] === '' ? 2 : 1;
+        for (let k = 0; k < 2 && row[x + n] === ' '; k++) n++;
+        row.splice(x, n);
+        let at = x;
+        while (at < row.length && !(row[at] && LINE(row[at].codePointAt(0)))) at++;
+        row.splice(at, 0, ...Array(n).fill(' '));
+      }
     }
+    while (row.length && row[row.length - 1] === ' ') row.pop();
   }
-  for (const { ch, x, y, home } of taken) {
-    const w = isWide(ch) ? 2 : 1;
-    for (const ty of home ? [home.y0 - 1, home.y1 + 1] : [y - 1, y + 1]) {
-      if (ty < 0 || ty > g.length || (ty === g.length && g.length >= ROWS) || boxRow(ty)) continue;
-      if (ty === g.length) g.push([]);
-      const row = g[ty];
-      const x0 = Math.max(home ? home.a + 1 : x, lastLine(row) + 2);
-      const end = home ? home.b + 1 : COLS;
-      if (x0 + w > end) continue;
-      while (row.length < x0 + w) row.push(' ');
-      if (row.slice(x0 - 1, x0 + w + 1).some((c) => c !== undefined && c !== ' ')) continue;
-      row.splice(x0, w, ...(w === 2 ? [ch, ''] : [ch]));
-      break;
-    }
-  }
-  for (const row of g) while (row.length && row[row.length - 1] === ' ') row.pop();
-  while (g.length && !g[g.length - 1].length) g.pop();
 }
 
 function findBoxes(g) {
@@ -272,7 +254,7 @@ function snapBoxes(rows) {
     boxes = findBoxes(g);
   }
   alignStems(g);
-  emojiAway(g, boxes);
+  emojiDrop(g);
   boxes.sort((p, q) => p.b - p.a - (q.b - q.a));
   for (const box of boxes) {
     const { y0, y1, a, line } = box;
