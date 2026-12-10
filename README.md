@@ -10,6 +10,10 @@ cc-paperum is an independent open-source project created and maintained by Ran T
 
 You do not need to read source code to follow your agent. You watch a small picture of the problem instead.
 
+<p align="center"><img src="docs/media/real-claude-code.gif" alt="Screen recording of real Claude Code: the chat on the left builds tic tac toe, the cc-paperum panels on the right draw the same work" width="860"></p>
+
+*Real Claude Code, one task: "create tic tac toe as one index.html file, then test the win check with node". Left: the chat. Right: WHAT draws the game, ZOOM shows how the win check works, NOW lists the steps.*
+
 ## Why "Paperum"?
 
 The *Biblia pauperum* ("poor man's Bible") was a picture Bible for people who could not read.
