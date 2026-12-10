@@ -121,6 +121,19 @@ let zoomNo = 0
 // A picture of 2 rows or less has no Client: it is drawn in the text, frame by frame.
 let zoomPlay = false
 let zoomEpoch = 0
+// A Client that overruns its 1 s on the drawing thread (a busy machine) is unmounted and never posts { done },
+// so ZOOM stayed stuck (NJJ-121). zoomGen is part of its key: a new value mounts a new Client. zoomAt is when
+// the play started; a play with no { done } long after its end is ended here.
+let zoomGen = 0
+let zoomAt = 0
+const zoomKey = (): string => `zoom-${zoomGen}`
+const ZOOM_SPARE_MS = 5000
+const endZoomPlay = (): void => {
+  zoomPlay = false
+  zoomNo = product && live ? mechFrames(live.story) + 1 : 0
+  if (product) prodNo = 0
+  shown = ''
+}
 let zoomBand: { y: number; h: number; story: Mech } | undefined // set by grid(): where the Client sits
 const ZOOM_REST = 60 // 3 s on the end frame
 let zoomFor: Mech | undefined // the picture zoomH was measured for
@@ -339,7 +352,7 @@ const zoomProps = (b: { story: Mech; h: number }): ZoomProps =>
     }),
   )
 // What the Client is told, as one string: when it changes the pane is drawn again.
-const zoomSig = (): string => (zoomBand ? `${zoomPlay && !still}|${zoomEpoch}|${still ? 'end' : zoomNo}` : '')
+const zoomSig = (): string => (zoomBand ? `${zoomGen}|${zoomPlay && !still}|${zoomEpoch}|${still ? 'end' : zoomNo}` : '')
 const key = (cv: Canvas): string => cv.g.map(r => r.map(([ch, c]) => ch + c).join('|')).join('\n')
 
 // The meme view: each picture centered in MEME_W x MEME_H (clipped to the pane); the last row names it.
@@ -783,8 +796,13 @@ export const register: Register = on => {
           if (++prodNo > pf) zoomNo = 0
         } else if (live && !hold && zoomBand) {
           // The Client plays ZOOM and posts { done } (ui.message below). Only the start is decided here.
-          if (zoomPlay) { /* playing */ }
-          else if (zoomNo === 0) { zoomPlay = true; zoomEpoch++ }
+          if (zoomPlay) {
+            // No { done } long after the play should have ended: the Client is gone. Mount a new one, go on.
+            if (Date.now() - zoomAt > (mechFrames(live.story) + ZOOM_REST) * TICK_MS + ZOOM_SPARE_MS) {
+              zoomGen++
+              endZoomPlay()
+            }
+          } else if (zoomNo === 0) { zoomPlay = true; zoomEpoch++; zoomAt = Date.now() }
           else if (product) prodNo = 0
           else zoomNo = 0
         } else if (live && !hold) {
@@ -959,11 +977,8 @@ export const register: Register = on => {
   // The ZOOM Client says its picture and rest have played: WHAT plays again (or ZOOM, with no WHAT).
   on('ui.message', async ($, e, next) => {
     const d = e.data as { done?: number } | null
-    if (e.element === 'zoom' && d && typeof d === 'object' && d.done === zoomEpoch && zoomPlay) {
-      zoomPlay = false
-      zoomNo = product && live ? mechFrames(live.story) + 1 : 0
-      if (product) prodNo = 0
-      shown = ''
+    if (e.element === zoomKey() && d && typeof d === 'object' && d.done === zoomEpoch && zoomPlay) {
+      endZoomPlay()
       void $.ui.invalidate('ui.render')
     }
     return next(e)
@@ -977,7 +992,13 @@ export const register: Register = on => {
     faults.push(line)
     $.ui.log(line)
     void $.fs.write(file('faults.txt'), faults.slice(-50).join('\n') + '\n').catch(() => undefined)
-    if (e.element === 'zoom') void $.clock.sleep(1000).then(() => $.ui.invalidate('ui.render')).catch(() => undefined)
+    // The engine unmounted that Client and does not mount it again under the same key: a new key mounts a new
+    // one, and the play it was in is over (it will never post { done }). The wait lets a busy machine settle.
+    if (e.element === zoomKey()) {
+      zoomGen++
+      if (zoomPlay) endZoomPlay()
+      void $.clock.sleep(1000).then(() => $.ui.invalidate('ui.render')).catch(() => undefined)
+    }
     return next(e)
   })
 
@@ -1028,7 +1049,7 @@ export const register: Register = on => {
                       {textRows(part(cv, 0, w, 0, band.y))}
                       <Box flexDirection="row">
                         <Box flexDirection="column">{textRows(part(cv, 0, ZOOM_X, band.y, end))}</Box>
-                        <Client key="zoom" module="./zoomclient.tsx" props={zoomProps(band)} width={MECH_W} height={band.h} />
+                        <Client key={zoomKey()} module="./zoomclient.tsx" props={zoomProps(band)} width={MECH_W} height={band.h} />
                         <Box flexDirection="column">{textRows(part(cv, ZOOM_X + MECH_W, w, band.y, end))}</Box>
                       </Box>
                       {textRows(part(cv, 0, w, end, cv.g.length))}
