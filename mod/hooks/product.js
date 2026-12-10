@@ -59,6 +59,9 @@ function fitRow(s) {
     if (w + cw > COLS) break;
     out += ch;
     w += cw;
+    // A text-style emoji (🗺 🖼 🖥): the model counts it 2 cells, Terminal draws it in 1 with its picture spilling
+    // over the next. A space after it makes the 2 cells: the picture spills into the space.
+    if (ch.codePointAt(0) >= 0x1f000 && PICT.test(ch) && !isWide(ch) && w < COLS) { out += ' '; w++; }
   }
   return out.trimEnd();
 }
@@ -85,7 +88,8 @@ export function fitProductFlow(text) {
   while (rows.length && !rows.at(-1).trim()) rows.pop();
   while (rows.length && !rows.at(-1).trim()) rows.pop();
   while (rows.length && !rows[0].trim()) rows.shift();
-  const path = (Array.isArray(raw.path) ? raw.path : []).flatMap((s) => {
+  rows = snapBoxes(rows);
+  const path =(Array.isArray(raw.path) ? raw.path : []).flatMap((s) => {
     const at = typeof s?.at === 'string' ? s.at.trim() : '';
     if (!at) return [];
     const y = rows.findIndex((r) => r.includes(at));
@@ -101,6 +105,208 @@ export function fitProductFlow(text) {
   if (!rows.length) throw new Error('no picture');
   if (path.length < 2) throw new Error(`${path.length} stop found in the picture`);
   return { title: clean(typeof raw.title === 'string' ? raw.title : '', 40), rows, path, paint };
+}
+
+/** A saved picture read again by fitProductFlow; the saved one as it is when that fails. */
+export function refitProduct(p) {
+  try {
+    return fitProductFlow(JSON.stringify({ title: p.title, rows: p.rows, paint: p.paint, path: p.path.map((s) => ({ at: s.at, say: s.say, sign: s.sign })) }));
+  } catch { return p; }
+}
+
+// Box right lines: the model miscounts emoji and long text, so a row's right line ends 1-8 columns off its box's
+// corner and the line breaks (2026-12-10). Each box (┌ ┐ on one row, └ under the ┌) is mended, smallest first:
+// a line too far right loses spaces before it; when text fills that room, the box is widened to hold it; a line
+// too far left gets spaces before it. The rows are worked on as cells, an emoji being two (its char, then '').
+const TL = new Set(['┌', '╭', '┏', '╔']), TR = new Set(['┐', '╮', '┓', '╗']), BL = new Set(['└', '╰', '┗', '╚']);
+const VERT = new Set(['│', '┃', '║', '┤', '┨', '╢']), BR = new Set(['┘', '╯', '┛', '╝']);
+const BOX = new Set([...TL, ...TR, ...BL, ...VERT, ...BR, '─', '━', '═', '┬', '┴', '┼', '├']);
+const HLINE = { '┌': '─', '╭': '─', '┏': '━', '╔': '═' };
+// One miscounted cell (an emoji, text one too long) moves every line after it in that row, left lines of later
+// boxes too (2026-12-10 game pictures). Each row inside boxes is set again segment by segment: each box line the
+// row should have (its box's left and right columns) is matched to the nearest vertical line near it, and the
+// segment before that line gives or takes cells to put the line on its column: spaces first, then line cells
+// (─ of an arrow). Words are never pushed together: a box whose text does not fit is reported, to be widened.
+const HORIZ = new Set(['─', '━', '═']);
+function realign(g, boxes) {
+  const over = new Map();
+  g.forEach((row, y) => {
+    const here = boxes.filter((bx) => bx.y0 < y && y < bx.y1);
+    // Boxes that cross each other on purpose (one sticking out of another): the row is left as drawn.
+    if (here.some((p) => here.some((q) => p.a < q.a && q.a < p.b && p.b < q.b))) return;
+    const edges = here.flatMap((bx) => [{ x: bx.a, bx }, { x: bx.b, bx }]).sort((p, q) => p.x - q.x);
+    if (!edges.length) return;
+    const out = [];
+    let cur = 0, drift = 0;
+    for (const { x: e, bx } of edges) {
+      let v = -1;
+      for (let d = 0; d <= 8 && v < 0; d++) {
+        for (const x of [e + drift + d, e + drift - d]) if (v < 0 && x >= cur && VERT.has(row[x])) v = x;
+      }
+      if (v < 0) continue;
+      const seg = row.slice(cur, v);
+      let need = e - (out.length + seg.length);
+      // Too short: an arrow (──▶) gets longer in its line, any other segment gets spaces at its end.
+      if (need > 0) {
+        let h = seg.length - 1;
+        while (h >= 0 && !HORIZ.has(seg[h])) h--;
+        if (h >= 0) seg.splice(h, 0, ...Array(need).fill(seg[h]));
+        else seg.push(...Array(need).fill(' '));
+      }
+      // Too long: spaces from the right end, one kept before the line; then cells of a line (an arrow's ─).
+      for (const ok of [(i) => seg[i] === ' ' && seg[i - 1] === ' ', (i) => HORIZ.has(seg[i]) && HORIZ.has(seg[i - 1])]) {
+        for (let i = seg.length - 1; i > 0 && need < 0; i--) if (ok(i)) { seg.splice(i, 1); need++; }
+      }
+      if (need < 0 && e === bx.b) over.set(bx, Math.max(over.get(bx) ?? 0, -need));
+      out.push(...seg, row[v]);
+      drift = out.length - 1 - e;
+      cur = v + 1;
+    }
+    g[y] = [...out, ...row.slice(cur)];
+  });
+  return over;
+}
+
+// Lines outside boxes: a vertical line (or a corner it ends in) after an emoji, one or two columns right of the
+// line it continues in the row above, is moved back: spaces or ─ cells are taken from just before it.
+const DOWN = new Set(['│', '┃', '║', '┐', '┬', '┼', '┤', '├', '╮', '▼']);
+const ENDS = new Set([...VERT, '┘', '└', '┴', '┼', '├', '╯', '╰', '▼', '▲']);
+function alignStems(g) {
+  for (let y = 1; y < g.length; y++) {
+    const row = g[y], up = g[y - 1];
+    let wide = 0;
+    for (let x = 0; x < row.length; x++) {
+      if (row[x] === '') { wide++; continue; }
+      if (!wide || !ENDS.has(row[x]) || DOWN.has(up[x])) continue;
+      const k = [1, 2].find((d) => d <= wide && DOWN.has(up[x - d]));
+      if (!k) continue;
+      const before = row.slice(x - k - 1, x);
+      if (before.every((ch) => ch === ' ') || before.every((ch) => HORIZ.has(ch))) { row.splice(x - k, k); x -= k; wide -= k; }
+    }
+  }
+}
+
+// No emoji in a box row (user, 2026-12-10): in the live pane every line after an emoji on its row moved 1 column
+// right, so box lines broke. An emoji in a box row, or with a line after it, leaves its cells (inside a box the
+// text closes up and the right border stays). It goes to the row above its box, else the row below, right of any
+// line there and not past the box's right edge. With no room it is dropped (the stop's caption shows its sign).
+const PICT = /\p{Extended_Pictographic}/u;
+const LINE = (n) => (n >= 0x2190 && n <= 0x21ff) || (n >= 0x2500 && n <= 0x25ff);
+const isEmoji = (ch) => !!ch && (isWide(ch) || (ch.codePointAt(0) >= 0x1f000 && PICT.test(ch)));
+const lastLine = (row) => { let l = -1; row.forEach((ch, x) => { if (ch && LINE(ch.codePointAt(0))) l = x; }); return l; };
+function emojiAway(g, boxes) {
+  const boxRow = (y) => boxes.some((bx) => y >= bx.y0 && y <= bx.y1);
+  const taken = [];
+  for (let y = 0; y < g.length; y++) {
+    const row = g[y];
+    for (let x = row.length - 1; x >= 0; x--) {
+      if (!isEmoji(row[x]) || !(boxRow(y) || lastLine(row) > x)) continue;
+      const inner = boxes.find((bx) => y > bx.y0 && y < bx.y1 && x > bx.a && x < bx.b && VERT.has(row[bx.b]));
+      const home = inner ?? boxes.find((bx) => y >= bx.y0 && y <= bx.y1 && x >= bx.a - 3 && x <= bx.b + 3);
+      let n = row[x + 1] === '' ? 2 : 1;
+      if (inner && row[x + n] === ' ' && x + n < inner.b) n++;
+      taken.push({ ch: row[x], x, y, home });
+      if (inner) { row.splice(x, n); row.splice(inner.b - n, 0, ...Array(n).fill(' ')); }
+      else row.splice(x, n, ...Array(n).fill(' '));
+    }
+  }
+  for (const { ch, x, y, home } of taken) {
+    const w = isWide(ch) ? 2 : 1;
+    for (const ty of home ? [home.y0 - 1, home.y1 + 1] : [y - 1, y + 1]) {
+      if (ty < 0 || ty > g.length || (ty === g.length && g.length >= ROWS) || boxRow(ty)) continue;
+      if (ty === g.length) g.push([]);
+      const row = g[ty];
+      const x0 = Math.max(home ? home.a + 1 : x, lastLine(row) + 2);
+      const end = home ? home.b + 1 : COLS;
+      if (x0 + w > end) continue;
+      while (row.length < x0 + w) row.push(' ');
+      if (row.slice(x0 - 1, x0 + w + 1).some((c) => c !== undefined && c !== ' ')) continue;
+      row.splice(x0, w, ...(w === 2 ? [ch, ''] : [ch]));
+      break;
+    }
+  }
+  for (const row of g) while (row.length && row[row.length - 1] === ' ') row.pop();
+  while (g.length && !g[g.length - 1].length) g.pop();
+}
+
+function findBoxes(g) {
+  const boxes = [];
+  g.forEach((row, y) => row.forEach((ch, a) => {
+    if (!TL.has(ch)) return;
+    let b = a + 1;
+    while (b < row.length && !TR.has(row[b]) && !TL.has(row[b])) b++;
+    if (!TR.has(row[b])) return;
+    let y1 = y + 1;
+    while (y1 < g.length && !BL.has(g[y1][a])) y1++;
+    boxes.push({ y0: y, y1, a, b, line: HLINE[ch] });
+  }));
+  return boxes;
+}
+
+function snapBoxes(rows) {
+  const g = rows.map((r) => Array.from(r).flatMap((ch) => (width(ch) === 2 ? [ch, ''] : width(ch) ? [ch] : [])));
+  let boxes = findBoxes(g);
+  // A box left open at the bottom of the picture gets its bottom row.
+  const open = boxes.filter((bx) => bx.y1 === g.length && bx.y0 < g.length - 1);
+  if (open.length && g.length < ROWS) {
+    const bottom = [];
+    for (const bx of open) {
+      while (bottom.length < bx.a) bottom.push(' ');
+      bottom.push({ '┌': '└', '╭': '╰', '┏': '┗', '╔': '╚' }[g[bx.y0][bx.a]], ...Array(bx.b - bx.a - 1).fill(bx.line), { '┐': '┘', '╮': '╯', '┓': '┛', '╗': '╝' }[g[bx.y0][bx.b]]);
+    }
+    g.push(bottom);
+    boxes = findBoxes(g);
+  }
+  // A box whose text does not fit is widened on its top and bottom rows, and the rows are set again.
+  for (let pass = 0; pass < 4; pass++) {
+    const over = realign(g, boxes);
+    if (!over.size) break;
+    for (const [bx, k] of [...over].sort((p, q) => q[0].b - p[0].b)) {
+      // The gap after the box gives the room when it can, so what stands right of the box keeps its place.
+      for (const y of [bx.y0, bx.y1]) if (g[y]) {
+        g[y].splice(bx.b, 0, ...Array(k).fill(bx.line));
+        const gap = g[y].slice(bx.b + k + 1, bx.b + 2 * k + 2);
+        if (gap.length === k + 1 && gap.every((ch) => ch === ' ')) g[y].splice(bx.b + k + 1, k);
+      }
+    }
+    boxes = findBoxes(g);
+  }
+  alignStems(g);
+  emojiAway(g, boxes);
+  boxes.sort((p, q) => p.b - p.a - (q.b - q.a));
+  for (const box of boxes) {
+    const { y0, y1, a, line } = box;
+    for (let y = y0 + 1; y < y1; y++) {
+      const row = g[y], b = box.b;
+      if (VERT.has(row[b])) continue;
+      // This row's right line: the nearest vertical line from 4 columns left of the corner to 8 right of it.
+      let c = -1;
+      for (let d = 1; d <= 8 && c < 0; d++) { if (VERT.has(row[b + d])) c = b + d; else if (d <= 4 && b - d > a && VERT.has(row[b - d])) c = b - d; }
+      if (c < 0) continue;
+      if (c < b) { row.splice(c, 0, ...Array(b - c).fill(' ')); continue; }
+      const k = c - b;
+      // Keep one space before the line: take k spaces from the run just before it.
+      let s = 0;
+      while (s < k + 1 && row[c - 1 - s] === ' ') s++;
+      if (s >= k + 1) { row.splice(c - k, k); continue; }
+      // Another box on this row: the line found may be its edge, and a box crossing this one's edge is drawn on
+      // purpose; the row is left as it is.
+      if (row.slice(a + 1, c).some((ch) => BOX.has(ch))) continue;
+      // The text fills the box: widen it by k, on its top, its bottom and every row already in line.
+      g[y0].splice(b, 0, ...Array(k).fill(line));
+      g[y1].splice(b, 0, ...Array(k).fill(line));
+      for (let yy = y0 + 1; yy < y1; yy++) if (yy !== y && VERT.has(g[yy][b])) g[yy].splice(b, 0, ...Array(k).fill(' '));
+      box.b = b + k;
+    }
+    // The bottom-right corner onto the line: line cells taken away or added just before it.
+    const bot = g[y1], b = box.b;
+    if (!bot || BR.has(bot[b])) continue;
+    let c = -1;
+    for (let d = 1; d <= 8 && c < 0; d++) { if (BR.has(bot[b + d])) c = b + d; else if (d <= 4 && b - d > a && BR.has(bot[b - d])) c = b - d; }
+    if (c > b && bot.slice(b, c).every((ch) => ch === line)) bot.splice(b, c - b);
+    else if (c >= 0 && c < b) bot.splice(c, 0, ...Array(b - c).fill(line));
+  }
+  return g.map((row) => row.join(''));
 }
 
 const word = (ch) => /[\p{L}\p{N}]/u.test(ch ?? '');

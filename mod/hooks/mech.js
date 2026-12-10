@@ -468,6 +468,15 @@ export function fitMech(text, map = false) {
     const g = guessPic(parts[0].label, undefined, parts[0].icon);
     if (g && !(parts[0].kind === 'verdict' && (g === 'done' || g === 'fail'))) parts[0].pic = g;
   }
+  // A compare row sets one thing side by side: a picture on one side only reads as a difference that is not there.
+  // A part with no picture takes the picture of its row (the same role number), so both sides look alike.
+  if (tpl?.name === 'compare') {
+    const rowOf = (p) => String(p.role ?? '').slice(-1);
+    for (const p of parts) if (!p.pic) {
+      const mate = parts.find((q) => q !== p && q.pic && rowOf(q) === rowOf(p));
+      if (mate) p.pic = mate.pic;
+    }
+  }
   const cartoon = map ? undefined : fitCartoon(raw.cartoon, parts, tpl, notes);
   const here = parts.find((p) => p.id === raw.here || p.label === raw.here)?.id;
   // Track names and the word that links them; a compare without them is before → after.

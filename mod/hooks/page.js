@@ -17,10 +17,13 @@ export const ZOOM_X = 1; // the column where ZOOM's picture starts, inside its f
 const ZOOM_ROWS = 10; // the rows ZOOM takes when no picture says otherwise (the steps list)
 // Where things go: WHAT is as big as its picture (whatSize), the strip left of it holds ZOOM's words, and
 // ZOOM's picture starts under the taller of the two, after one blank row. top = that row.
+// In a pane narrower than the page (page.cols), WHAT moves left so its right edge stays in view; the strip keeps
+// at least 12 columns, so in a very narrow pane WHAT can still be cut.
 export function pageLayout(page) {
   const { w, h } = page.whatSize ?? WAIT_SIZE;
-  const sw = PAGE_W - w - 2;
-  return { ww: w, wh: h, wx: PAGE_W - w, sx: 0, sw, top: 1 + Math.max(h, stripText(page, sw).length) + 1 };
+  const wx = Math.max(Math.min(PAGE_W, page.cols ?? PAGE_W) - w, Math.min(PAGE_W - w, 14));
+  const sw = wx - 2;
+  return { ww: w, wh: h, wx, sx: 0, sw, top: 1 + Math.max(h, stripText(page, sw).length) + 1 };
 }
 // ZOOM is as tall as its picture, not MECH_H, so the page fits the screen.
 export const pageHeight = (zoomRows = ZOOM_ROWS, top = pageLayout({}).top) => top + zoomRows + 1; // + the frame's bottom

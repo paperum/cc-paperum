@@ -14,6 +14,6 @@ export function doingScene(cv: Canvas, doing: string[], drawing: boolean, state?
 export function busiestPart(whole: Mech | undefined, changed?: string[]): string | undefined
 export function sameThing(a: string, b: string): boolean
 export function waitScene(cv: Canvas, part: string, drawing: boolean, tick?: number): void
-export type Page = { whole?: Mech; tasks?: string[]; changed?: string[]; title?: string; step?: string; note?: string; zoom?: boolean; drawWhat?: (c: Canvas) => void; drawZoom?: (c: Canvas) => void; zoomTitle?: string; zoomPoint?: string; zoomFacts?: string[]; zoomCaption?: boolean; memeReady?: boolean; whatSize?: { w: number; h: number } }
+export type Page = { cols?: number; whole?: Mech; tasks?: string[]; changed?: string[]; title?: string; step?: string; note?: string; zoom?: boolean; drawWhat?: (c: Canvas) => void; drawZoom?: (c: Canvas) => void; zoomTitle?: string; zoomPoint?: string; zoomFacts?: string[]; zoomCaption?: boolean; memeReady?: boolean; whatSize?: { w: number; h: number } }
 export function pageScene(cv: Canvas, page: Page): void
 export function pageLayout(page: Page): { ww: number; wh: number; wx: number; sx: number; sw: number; top: number }

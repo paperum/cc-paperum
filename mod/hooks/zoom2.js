@@ -7,8 +7,8 @@
 // The prompt, the reader and the repair are v1's; only the placing and the model differ.
 import { fitMech, mechPrompt, mechRepairPrompt } from './mech.js';
 
-// The drawing call: Opus, as WHAT. Limits as WHAT's call in register.tsx.
-export const ZOOM2_DRAW = { model: 'opus', ms: 120000, tokens: 4000 };
+// The drawing call: Sonnet with v1's limits. Opus (120 s, 4000 tokens) was tested on 2026-12-09: no clearer, +$0.12 and +12 s a picture.
+export const ZOOM2_DRAW = { model: 'sonnet', ms: 30000, tokens: 1500 };
 export const zoom2Prompt = mechPrompt;
 export const zoom2RepairPrompt = mechRepairPrompt;
 

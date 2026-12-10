@@ -22,9 +22,10 @@ export function paint(s, color, on = true) {
 }
 
 /** True for an emoji, which a terminal draws two cells wide. */
-// Below U+1F300 only the symbols with emoji presentation (Unicode Emoji_Presentation) are wide.
-const WIDE_LOW = new Set([...'⌚⌛⏩⏪⏫⏬⏰⏳◽◾☔☕♈♉♊♋♌♍♎♏♐♑♒♓♿⚓⚡⚪⚫⚽⚾⛄⛅⛎⛔⛪⛲⛳⛵⛺⛽✅✊✋✨❌❎❓❔❕❗➕➖➗➰➿⬛⬜⭐⭕'].map((c) => c.codePointAt(0)));
-export const isWide = (ch) => { const n = ch.codePointAt(0) ?? 0; return (n >= 0x1f300 && n <= 0x1faff) || WIDE_LOW.has(n); };
+// Only emoji with emoji presentation (Unicode Emoji_Presentation) are wide. Apple Terminal draws a text-style emoji
+// (🖼 🗺 🖥) one cell wide even with U+FE0F, its picture spilling over the next cell (tested 2026-12-10).
+const EMOJI = /\p{Emoji_Presentation}/u;
+export const isWide = (ch) => EMOJI.test(String.fromCodePoint(ch.codePointAt(0) ?? 0x20));
 
 export class Canvas {
   constructor(w = 64, h = 7) {
@@ -39,9 +40,9 @@ export class Canvas {
     if (y < 0 || y >= this.h) return;
     for (const ch of String(s)) {
       if (ch === '\ufe0f') continue;
-      // An emoji carries U+FE0F: 🖥 🗄 🛣 are text-style by default and Terminal drew them 1 cell wide,
-      // which moved the rest of the row. U+FE0F asks for the 2-cell emoji; it changes nothing on 🎲.
-      if (x >= 0 && x < this.w) this.g[y][x] = [isWide(ch) ? ch + '️' : ch, c];
+      // No U+FE0F: Claude Code's renderer counted it as one more cell, so each emoji took 3 cells and moved the
+      // rest of its row right (WHAT box lines broke, 2026-12-10). Terminal draws an emoji 2 cells without it.
+      if (x >= 0 && x < this.w) this.g[y][x] = [ch, c];
       x++;
       // An emoji is two cells wide in a terminal: the second cell is empty text.
       if (isWide(ch)) { if (x >= 0 && x < this.w) this.g[y][x] = ['', c]; x++; }

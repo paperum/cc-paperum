@@ -12,7 +12,7 @@ import type { Manga } from './manga.js'
 import { milestones } from './milestones.js'
 import type { Page } from './page.js'
 import { ACCENTS, accent, busiestPart, doingScene, pageHeight, PAGE_W, pageScene, partOf, plainStep, pageLayout, sameThing, setAccent, waitScene, ZOOM_X, zoomRows } from './page.js'
-import { fitProductFlow, productFlowPrompt, productFrames, productScene, productSize } from './product.js'
+import { fitProductFlow, productFlowPrompt, productFrames, productScene, productSize, refitProduct } from './product.js'
 import type { Product } from './product.js'
 import { tasks } from './tasks.js'
 import { MEME_H, MEME_W, MEMES } from './memes.js'
@@ -246,6 +246,7 @@ function grid(): Canvas {
   if (zs && zoomFor !== zs) { zoomFor = zs; zoomH = zoomRows((c, t) => mechScene(c, t, zs)) }
   const client = !!zs && zoomH > 2
   const page: Page = {
+    cols: bodyCols, // the pane's width: WHAT moves left in a narrower pane
     whole: bigPic?.story,
     tasks: things,
     changed: changedSteps(),
@@ -426,7 +427,7 @@ function draw($: Pick<CoreEngineInterface, 'model' | 'ui' | 'clock' | 'state' | 
         if (!things.length || (story.isNew && newFor !== input.task && !same)) {
           things = [...things.slice(-11), name]
           // A new thing: its own WHAT picture, not the last thing's.
-          if (things.length > 1) drawProduct($)
+          if (things.length > 1 && changedSteps().length) drawProduct($)
           newFor = input.task
         } else things = [...things.slice(0, -1), name]
         save($)
@@ -649,7 +650,8 @@ function drawComic($: Pick<CoreEngineInterface, 'model' | 'ui' | 'state' | 'fs'>
 }
 
 // 1 WHAT: the product as the person who uses it sees it. One at a time; an ask that comes while one is
-// drawn runs once after it, with the latest steps. A broken answer is asked once more.
+// drawn runs once after it, with the latest steps. A failed call or a broken answer is asked once more:
+// without that, a timed-out call left WHAT empty until the next turn end (NJJ-118).
 function drawProduct($: Pick<CoreEngineInterface, 'model' | 'ui' | 'clock' | 'state' | 'fs' | 'http' | 'env' | 'session'>, answer = ''): void {
   if (prodBusy) {
     prodAgain = answer || prodAgain || ''
@@ -667,7 +669,12 @@ function drawProduct($: Pick<CoreEngineInterface, 'model' | 'ui' | 'clock' | 'st
       for (const last of [false, true]) {
         // Opus for WHAT: about $0.03 a task at list price. Opus 5.5 always thinks: maxTokens leaves room for it.
         const r = await complete($, 'product', { model: 'opus', prompt: productFlowPrompt(input), system: mechSystem, effort: 'low', maxTokens: 8000, timeoutMs: 120000 })
-        if (!r.isAnswered) return void $.ui.log(`no product picture (${r.reason})`)
+        if (!r.isAnswered) {
+          if (!last) continue
+          return void $.ui.log(`no product picture (${r.reason})`)
+        }
+        // The last reply as the model wrote it, so a picture drawn wrong can be checked against its raw rows.
+        void $.fs.write(file('what-answer.txt'), `${new Date().toISOString()}\n${r.text}\n`).catch(() => undefined)
         try {
           product = { p: fitProductFlow(r.text), secs: (((await $.clock.now()) - t0) / 1000).toFixed(1) }
           prodNo = 0
@@ -715,7 +722,8 @@ export const register: Register = on => {
       bigPic = value.big as unknown as Pic | undefined
       things = value.tasks ?? []
       // A saved picture of the old kind (frames, no path) is drawn again as one picture with its flow.
-      if (value.product?.path) product = { p: value.product as Product, secs: 'before' }
+      // It is read again, so a fix in the reader (fitProductFlow) mends a picture saved before it.
+      if (value.product?.path) product = { p: refitProduct(value.product as Product), secs: 'before' }
       else if (value.product && task) drawProduct($)
       // ZOOM keeps its picture over a reload, shown still at its last frame; WHAT and ZOOM do not play again.
       if (value.zoom) {
@@ -860,8 +868,9 @@ export const register: Register = on => {
     if (e.agentId === undefined && e.reason === 'answer' && task && e.answer.trim().length > 20) {
       draw($, e.answer, true)
       // The product changed when the turn changed a file. Then ZOOM waits for the new WHAT and is drawn once,
-      // after it (drawProduct draws it), so it can add to WHAT; else it is drawn now.
-      if (!product || changedSteps().length) drawProduct($, e.answer)
+      // after it (drawProduct draws it), so it can add to WHAT; else it is drawn now. A turn that changed no
+      // file (a question) asks no WHAT: with no product to draw, Opus drew the chat itself (NJJ-118).
+      if (changedSteps().length) drawProduct($, e.answer)
       else draw($, e.answer)
       void drawComic($, e.answer)
       history.push('ANSWERED: ' + e.answer.trim().slice(0, 600))
