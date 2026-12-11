@@ -3,7 +3,7 @@
 // may hold. The model writes the machine; this file checks it and draws it.
 import { clean } from './slots.js';
 import { cl, ez, isWide, lerp, ph } from './canvas.js';
-import { big, bigWidth, chip, icon, stamp } from './visual.js';
+import { big, bigWidth, chip, stamp } from './visual.js';
 import { fitPic, guessPic, pic, picList, PIC_W } from './pic.js';
 
 const STATES = { hide: null, off: ['○', 'dim'], on: ['●', ''], new: ['+', 'cyan'], ok: ['✓', 'green'], bad: ['✗', 'red'] };
@@ -738,8 +738,9 @@ const DRAW = {
     });
   },
   thing(cv, x, y, v, f, c) {
-    icon(cv, x, y, v.icon, c === 'dim' ? 'dim' : `bold ${c || 'cyan'}`);
-    cv.put(x + 4, y + 1, v.text, hi(c));
+    // The 3 x 3 box sign of v.icon read as a blank frame (NJJ-126). The color picture beside the part, picked
+    // from v.icon by guessPic, shows the thing; here only its text.
+    cv.put(x, y + 1, v.text, hi(c));
   },
   box(cv, x, y, v, f, c) {
     if (!v.text) return;

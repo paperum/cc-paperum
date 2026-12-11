@@ -157,6 +157,8 @@ export const PICS = {
   wifi: 'a wifi signal: connected, online, network; seen in the status bar showing whether the app is connected online',
   wrench: 'a gray wrench with yellow tip: settings, configure, tools, fix; seen beside project configuration options for build and editor preferences',
 };
+// A picture not shipped in icons.js (icons/icons.py DROPPED, NJJ-126) is left out of the prompt and of every lookup.
+for (const k of Object.keys(PICS)) if (!ICONS[k]) delete PICS[k];
 export const picList = Object.entries(PICS).map(([k, v]) => `${k} (${v})`).join(', ');
 // Words the model often writes for a picture under another name.
 const ALIAS = {
@@ -174,7 +176,7 @@ const ALIAS = {
 export const fitPic = (v) => {
   if (typeof v !== 'string') return undefined;
   const k = v.trim().toLowerCase();
-  return k in PICS ? k : ALIAS[k];
+  return k in PICS ? k : ALIAS[k] in PICS ? ALIAS[k] : undefined;
 };
 
 // Words in part names that point at a picture, beyond PICS and ALIAS.
@@ -186,7 +188,7 @@ const KIND_PIC = { box: 'package', tank: 'database', belt: 'list', gate: 'lock',
 export function guessPic(label, kind, icon) {
   const words = String(label ?? '').replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase().match(/[a-z]+/g) ?? [];
   for (const w of words) {
-    const k = fitPic(w) ?? WORDS[w] ?? (w.length > 3 && w.endsWith('s') ? fitPic(w.slice(0, -1)) ?? WORDS[w.slice(0, -1)] : undefined);
+    const k = fitPic(w) ?? fitPic(WORDS[w]) ?? (w.length > 3 && w.endsWith('s') ? fitPic(w.slice(0, -1)) ?? fitPic(WORDS[w.slice(0, -1)]) : undefined);
     // A check's result is drawn by its state; a ✓ or ✗ from its name could say the opposite.
     if (k && ICONS[k] && !(kind === 'verdict' && (k === 'done' || k === 'fail'))) return k;
   }

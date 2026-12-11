@@ -60,7 +60,13 @@ ICONS = {
 }
 try: from more import MORE; ICONS.update(MORE)  # the second set of pictures, icons/more.py
 except ImportError: pass
-EMOJI = {'done': '✅', 'fail': '❌', 'stop': '🛑', 'doc': '📄', 'person': '🧑', 'model': '🤖', 'loop': '🔁', 'money': '💰', 'bug': '🐛', 'fire': '🔥', 'time': '⏰', 'gear': '⚙️'}
+# Not shipped (NJJ-126): a viewer cannot tell what they are at pane size, from the recognition eval
+# (evals/recognize/results/icons-score.json, icons-recheck.json) and a look at all of them on a light background.
+# Too faint, a blob, or read as something else. The drawings stay here; a part with none gets its name in a box.
+DROPPED = ('cloud', 'paperclip', 'link', 'bookmark', 'fingerprint', 'sort', 'shuffle', 'tag', 'stamp', 'pie', 'compass',
+           'merge', 'commit', 'atom', 'bandage', 'brush', 'cart', 'archive', 'diff', 'podium', 'test', 'receipt', 'toggle', 'scissors')
+SHIPPED = {k: v for k, v in ICONS.items() if k not in DROPPED}
+EMOJI ={'done': '✅', 'fail': '❌', 'stop': '🛑', 'doc': '📄', 'person': '🧑', 'model': '🤖', 'loop': '🔁', 'money': '💰', 'bug': '🐛', 'fire': '🔥', 'time': '⏰', 'gear': '⚙️'}
 
 def flat(bm):
     # Each cell: top pixel and bottom pixel; -1 = empty. Hex: 2 digits each, ff = empty.
@@ -87,7 +93,7 @@ def from_emoji(ch):
 
 if __name__ == '__main__':
     here = os.path.dirname(os.path.abspath(__file__))
-    data = {'flat': {k: flat(v) for k, v in ICONS.items()}, 'emoji': {k: from_emoji(e) for k, e in EMOJI.items()}}
+    data = {'flat': {k: flat(v) for k, v in SHIPPED.items()}, 'emoji': {k: from_emoji(e) for k, e in EMOJI.items()}}
     json.dump(data, open(os.path.join(here, 'icons.json'), 'w'))
     js = ('// Color icons for the pane, 12 cells x 6 rows (12 x 12 pixels as half-blocks). Written by icons/icons.py.\n'
           '// Each row is hex, 4 digits a cell: the 256-color index of the top pixel, then of the bottom pixel; 00 = empty.\n'
