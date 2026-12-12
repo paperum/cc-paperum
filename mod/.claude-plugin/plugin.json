@@ -1,6 +1,20 @@
 {
  "name": "cc-paperum",
  "version": "0.1.0",
- "description": "A pane that plays a small moving diagram explaining one point of a Claude Code task",
+ "description": "See what your AI agent is doing, without reading the code: moving panels beside the Claude Code chat that show the product, the part that changes, and a plain-words log",
+ "author": {
+  "name": "Ran Tene"
+ },
+ "homepage": "https://github.com/paperum/cc-paperum",
+ "repository": "https://github.com/paperum/cc-paperum",
+ "license": "MIT",
+ "keywords": [
+  "visualization",
+  "terminal",
+  "explain",
+  "tui",
+  "claude-code",
+  "ai-agents"
+ ],
  "types": "./types/index.d.ts"
 }

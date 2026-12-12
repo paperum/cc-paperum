@@ -1,0 +1,17 @@
+{
+  "name": "paperum",
+  "owner": {
+    "name": "Ran Tene"
+  },
+  "metadata": {
+    "description": "cc-paperum: see what your AI agent is doing, without reading the code"
+  },
+  "plugins": [
+    {
+      "name": "cc-paperum",
+      "source": "./mod",
+      "description": "Moving panels beside the Claude Code chat that show what the task is doing",
+      "homepage": "https://github.com/paperum/cc-paperum"
+    }
+  ]
+}

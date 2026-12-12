@@ -1,5 +1,7 @@
 # cc-paperum
 
+**See what your AI agent is doing, without reading the code.**
+
 A Claude Code mod. It draws small moving panels beside the chat that explain what the current task is doing. It uses terminal text cells only, so it works in Apple Terminal.
 
 **Created and maintained by Ran Tene.**
@@ -55,6 +57,17 @@ The three GIFs below show one task, `create tic tac toe`. The mod's own renderer
 
 You need Claude Code and Node 20 or newer. The mod has no runtime dependencies.
 
+**One command, inside Claude Code:**
+
+```
+/plugin marketplace add paperum/cc-paperum
+/plugin install cc-paperum@paperum
+```
+
+Then restart Claude Code. The pane needs a wide terminal (about 110 columns or more).
+
+**Or from a clone:**
+
 1. Clone the repo:
 
    ```sh
@@ -90,6 +103,8 @@ The mod makes its own small model calls. They count as extra tokens next to your
 
 
 Cache reads cost 0.1x and cache writes 1.25x of the input price.
+
+**What it sends:** the mod's model calls go through Claude Code's own model access, on your login. It sends no data to any other service.
 
 **One short sample session:** 5 calls, 5.0k tokens in, 973 tokens out, **$0.0065** in total. About 85% of that was one NOW call.
 
